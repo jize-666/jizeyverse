@@ -11,8 +11,9 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 | Task list | `docs/CHECKLIST.md` |
 | Data source (read-only) | `portofolio-zefan-codespaces.zip` in this repo → `content/portfolio.json`, `public/assets/` (photo, garden-notes image) |
 | Extra data source (read-only) | `jize-666/web-porto` (only "Surakarta, Indonesia" is used) |
-| Closing VO takes | `assets/audio/voice/` (A1, A2 = Deep Ray; B1, B2 = Final Boss) |
-| SFX session ids | `docs/sfx-sessions.txt` (`key session1 session2 session3 session4`) |
+| Closing VO takes | Round 1 takes in `assets/audio/voice/` are **superseded** (tempo spike). Round 2 options live in the picker artifact |
+| SFX/VO generation ids | `docs/sfx-sessions.txt` (round 2: `key opt session generation`) |
+| Picker (round 2) | Artifact "The Descent — pilih SFX & VO": https://claude.ai/artifact/1nqswWJfeW144RiAZvjUK8 |
 | Cloud environment | personal env **"jizeyverse portfolio"**: allows `elevenlabsusercontent.com` for audio downloads |
 
 ## Rules that came from Zefan
@@ -24,15 +25,16 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 
 ## State right now
 - ✅ PRD v4 done and pushed.
-- ✅ Audio generated in ElevenLabs flow **`VuL2HY6v6y2JANI5vV3Q`**: https://elevenlabs.io/app/flows/VuL2HY6v6y2JANI5vV3Q
-  - 2 VO nodes × 2 takes, 49 SFX nodes × 4 variations (only #49 has 3).
-  - Every node is labelled `NN key · chapter` (numbers match PRD §6b).
-- ⏳ **Waiting on Zefan:** VO pick + one variation per SFX (format `03: 2, 10: 4`; unlisted = 1).
+- ✅ Round 1 audio rejected by Zefan; **round 2 regenerated everything** (4 Dec 2026) in ElevenLabs flow **`VuL2HY6v6y2JANI5vV3Q`**: https://elevenlabs.io/app/flows/VuL2HY6v6y2JANI5vV3Q
+  - VO brief: deep, slow, sharp from the first word, **no tempo spike**. Prompt `[deep voice] [slowly] You scrolled this deep... [long pause] Still think it's basic?`, stability 0.85, similarity 0.85, no mid-line tags.
+  - VO options per voice: 1–2 = raw takes; 3–4 = takes 1–2 processed with `ffmpeg -af asetrate=44100*0.94,aresample=44100,atempo=0.904` (~15% slower, ~1 semitone lower, even tempo).
+  - SFX: 49 × 4 options, except #43 core_drone_loop (3 options).
+- ⏳ **Waiting on Zefan:** picks from the picker (format `VO: A3` + `03: 2, 10: 4, 17: x`; unlisted = 1, `x` = regenerate).
 - ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
 
 ## Next steps
-1. When Zefan sends picks: fetch the chosen generation URLs (`creative_get_flow_run_status` with the session ids from `docs/sfx-sessions.txt`), download to `assets/audio/sfx/<key>.mp3`, trim and normalise, commit.
-   - Signed URLs expire. Always fetch fresh ones. The status output is large (~2 KB per generation), so query only the chosen sessions.
+1. When Zefan sends picks: fetch the chosen generation URLs (`creative_get_generations`, up to 4 generation ids per call, ids from `docs/sfx-sessions.txt`), download to `assets/audio/sfx/<key>.mp3` and `assets/audio/voice/closing.mp3`, trim and normalise, delete the old round-1 VO takes, commit. Regenerate anything marked `x`.
+   - Download URL = the generation's `preview_url` path with `content.mp3` (signed; fetch fresh). VO options 3–4 are not in ElevenLabs: rebuild them from takes 1–2 with the ffmpeg line above.
 2. Start **Phase 1** (engine + Act I); see CHECKLIST §2.
 3. Stop for Zefan's review at the end of each phase.
 

@@ -14,15 +14,16 @@ Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 - [x] Mini-games: yes · Phones: full experience · Act I: clean & plain
 
 ## 1. Audio (ElevenLabs)
-- [x] 4 closing-voice takes generated and saved (`assets/audio/voice/`)
-- [x] 49 SFX × 4 variations generated (49 `surface_return` has 3)
-- [x] Flow nodes labelled `NN key · chapter` for preview
-- [~] Zefan picks the VO take (A1 / A2 / B1 / B2)
-- [~] Zefan picks one variation per SFX (unlisted = option 1)
+- [x] Round 1 (4 VO takes, 49 SFX × 4) generated; rejected: VO had a tempo spike, revise all
+- [x] Round 2: VO regenerated (deep, slow, sharp from the start, even tempo), 2 voices × 4 options
+- [x] Round 2: 49 SFX × 4 options regenerated (#43 `core_drone_loop` has 3)
+- [x] Picker artifact with labelled options per SFX and VO (https://claude.ai/artifact/1nqswWJfeW144RiAZvjUK8)
+- [~] Zefan picks the VO (A1–A4 / B1–B4)
+- [~] Zefan picks one option per SFX (unlisted = option 1, `x` = regenerate)
 - [ ] Re-generate any SFX Zefan rejects
 - [ ] Download chosen SFX → `assets/audio/sfx/<key>.mp3`
 - [ ] Trim / normalise loudness; make loops seamless; compress (mp3 ~96–128 kbps)
-- [ ] Remove unused voice takes once VO is chosen
+- [ ] Remove round-1 voice takes once VO is chosen
 
 ## 2. Phase 1 — Engine + Act I (Surface)
 - [ ] File structure: `index.html`, `css/`, `js/`, `assets/`, `content/en.json`, `content/id.json`
