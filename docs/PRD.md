@@ -1,6 +1,6 @@
 # PRD — Zefan's Portfolio: *The Descent*
 
-Status: **Draft v3, waiting for approval** · 4 Dec 2026
+Status: **v4 · open questions answered** · 4 Dec 2026
 Owner: Zefan (Zefanya Abrar Aditya Putra)
 
 ## 1. Summary
@@ -25,15 +25,15 @@ Potential clients and collaborators, recruiters, and the dev/creative community.
 - **English** by default, **Bahasa Indonesia** as the second option (EN/ID toggle in the nav, choice remembered on the device).
 - All copy is stored in one data file per language.
 
-## 5. The Descent: a long journey (6 acts, 18 chapters)
-The site is **not a page, it's a trip**: about **35–45 screens of scroll, 5–8 minutes** for someone who explores. Each chapter is its own scene with its own visual idea; the visual level climbs act by act. The story runs on two axes at once:
+## 5. The Descent: a long journey (6 acts, 21 chapters + 2 interludes)
+The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 minutes** for someone who explores. Each chapter is its own scene with its own visual idea; the visual level climbs act by act. The story runs on two axes at once:
 - **Depth:** from the surface down to the Earth's core.
 - **Time:** from 2012 (school) to 2021 (first job) to 2026 (first line of code) to now.
 
 **Always on screen (it appears gradually):**
 - **Depth gauge:** starts at `0 m` and shows up from Act II, counting down to `-6,371 km` at the Core. It speeds up in the abyss.
 - **Chapter marker:** a small `II.4 · Little Tiam` that changes per chapter.
-- **Journey map:** a tiny vertical minimap of all 18 chapters. Click a chapter to jump there.
+- **Journey map:** a tiny vertical minimap of all chapters. Click a chapter to jump there.
 - **Resume:** remembers the last chapter on this device ("Continue from II.4?").
 - **Skip to contact:** a small link for recruiters in a hurry.
 
@@ -51,8 +51,13 @@ The site is **not a page, it's a trip**: about **35–45 screens of scroll, 5–
 | II.2 | Burjo · 2021 | Night-shift waiter during the pandemic, online school in the morning | Illustrated night warung, warm lamp, 2D parallax; a **day/night toggle** shows school by day and the shift by night. |
 | II.3 | J&T · 2024 | Freelance package sorting during school holidays | **Mini-game:** packages slide down a conveyor and the visitor drags them into the right bin. Score is optional and can be skipped. |
 | II.4 | Little Tiam · 2024–25 | Waiter → barista → kitchen → vice captain in under a year | A **ladder** you climb by scrolling, one rung per role; a coffee pour animation at the barista step. |
-| II.5 | Cultivia · 2025–now | Garden staff with 7 responsibilities | A **garden that grows**: 7 plants, one per responsibility, sprout as you scroll. An animated **distillation still** drips essential oil. |
-| II.6 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
+| II.5 | Cultivia · Garden · 2025–now | Farmer, plant census & parameters, livestock | A **garden that grows** as you scroll; measure a plant with the cursor; poultry and a cow wander in the back. |
+| II.6 | Cultivia · The Still | Distillation operator: garden material → essential oil | An animated **distillation still**: steam rises, the condenser cools, and oil drips drop by drop with scroll. |
+| II.7 | Cultivia · Field Ledger | Documenter, purchasing, cash records; the garden-notes case study lives here | An **interactive field notebook**: flip pages for daily progress, shopping list, and cash book (blank template, never real Cultivia data). |
+| II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
+
+### Interlude · Water Table
+No text. An underground river of light flows sideways; the sound of water (if sound is on). A breath between the story of work and the story of code.
 
 ### Act III · Bedrock (`-40 m` → `-2 km`), the turn to digital
 | # | Chapter | Content | Visual / interaction |
@@ -64,9 +69,12 @@ The site is **not a page, it's a trip**: about **35–45 screens of scroll, 5–
 ### Act IV · Deep (`-2 km` → `-35 km`), the work
 | # | Chapter | Content | Visual / interaction |
 |---|---|---|---|
-| IV.1 | The Shaft | Projects: this portfolio and the garden-notes case study | The camera **descends a 3D mine shaft**; project cards hang in space and open into detail panels. |
+| IV.1 | The Shaft | Projects: this portfolio (the garden-notes case study links back to II.7) | The camera **descends a 3D mine shaft**; project cards hang in space and open into detail panels. |
 | IV.2 | Sealed Chambers | Upcoming projects and certificates (Zefan adds more later) | Locked 3D chambers that open as new items are added to the data file. No fake content: an empty chamber just stays sealed. |
 | IV.3 | Method | How I work: field habits applied to code (document everything, honest numbers, team first) | ASCII starts **leaking** into the scene edges; the scene is half 3D, half characters. |
+
+### Interlude · Pressure
+No text. The page **compresses**: margins squeeze in, the letters get crushed into ASCII, and the 3D scene shrinks to a point before Act V opens.
 
 ### Act V · Abyss (`-35 km` → `-5,000 km`)
 | # | Chapter | Content | Visual / interaction |
@@ -126,24 +134,24 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 
 ## 9. Phases
 1. **Engine + Act I:** scroll/depth engine, depth gauge, chapter marker, journey map, resume, EN/ID, the plain surface.
-2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, the Cultivia garden + still, Fossils.
+2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, Cultivia (Garden, Still, Field Ledger), Fossils, the Water Table interlude.
 3. **Acts III–IV:** the Seed, skill crystals, roots, the 3D shaft, sealed chambers, the ASCII leak.
-4. **Acts V–VI:** Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend.
+4. **Acts V–VI:** the Pressure interlude, Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend.
 5. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.
 
 Zefan reviews at the end of each phase.
 
 ## 10. Acceptance criteria
 - Every section uses real data, with no placeholders.
-- All 18 chapters are present; the first impression (Act I) honestly looks basic, and by Act VI nobody would call it basic.
-- A full scroll takes 5–8 minutes; the journey map, resume, and skip-to-contact all work.
+- All 21 chapters and both interludes are present; the first impression (Act I) honestly looks basic, and by Act VI nobody would call it basic.
+- A full scroll takes about 10 minutes; the journey map, resume, and skip-to-contact all work.
 - The eye follows the cursor/touch, blinks, wakes on scroll, goes into overdrive on click, shows the name, and plays sound after a click with mute available.
 - Desktop at 60 fps on the eye; playable on a mid-range phone.
 - No horizontal scroll at 360px; no console errors; the EN/ID toggle switches all copy.
 
-## 11. Open questions
-1. **Closing line at the Core:** what should the eye "say"? Proposal: *"You scrolled this deep. Still think it's basic?"* or something quieter and humble.
-2. **How basic is Act I?** Clean-and-plain (proposal), or deliberately cringe ("Welcome to my website!!")?
-3. **Eye colour:** keep crimson exactly as in the video, or tie it to the soil/green story (for example a crimson iris with a green glitch)?
-4. **Journey length:** is 18 chapters / 5–8 minutes the right length, or longer still?
-5. **Mini-games:** OK to have small playable moments (sorting packages, brushing fossils), or keep it scroll-only?
+## 11. Decisions (answered by Zefan)
+1. **Closing line at the Core:** *"You scrolled this deep. Still think it's basic?"*
+2. **Act I:** clean and plain, not cringe.
+3. **Eye colour:** crimson, exactly as in the reference video.
+4. **Length:** about 10 minutes, hence 21 chapters + 2 interludes.
+5. **Mini-games:** yes (package sorting, fossil brushing, plant measuring, notebook).
