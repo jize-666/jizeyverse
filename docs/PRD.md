@@ -1,86 +1,103 @@
-# PRD — Website Portofolio Zefan (versi baru)
+# PRD — Zefan's Portfolio: *The Descent*
 
-Status: **Draf, menunggu persetujuan** · 4 Des 2026
+Status: **Draft v2, waiting for approval** · 4 Dec 2026
+Owner: Zefan (Zefanya Abrar Aditya Putra)
 
-## 1. Ringkasan
-Website portofolio pribadi satu halaman untuk **Zefan (Zefanya Abrar Aditya Putra)**, dibangun **dari nol** dengan desain baru.
-Repo lama (`web-porto` dan zip `portofolio-zefan-codespaces` di `jizeyverse`) **hanya dipakai sebagai sumber data**, bukan acuan desain, struktur, atau kode.
+## 1. Summary
+A new single-page portfolio, built from scratch. The old repos (`web-porto`, the zip in `jizeyverse`) are **data sources only**, not design or code references.
 
-## 2. Tujuan
-1. Menceritakan perjalanan "dari lapangan ke dunia digital": kerja di kebun, F&B, dan logistik, lalu belajar web & AI sejak Feb 2026.
-2. Menampilkan skill secara **jujur** (coding = level dasar, skill kerja = praktik langsung).
-3. Memudahkan orang menghubungi Zefan (WhatsApp, email, TikTok, CV).
+The site is built as a **descent**. The first screen looks like a plain beginner portfolio. Every scroll goes one layer deeper: texture, then motion, then 3D, then full interactive scenes. At the very bottom, the deepest point, a **3D ASCII eye** stares back at the visitor.
 
-**Bukan tujuan (v1):** blog, CMS, login, backend, AI chatbot, buku tamu.
+> Target reaction: from *"basic portfolio, must be a beginner"* to *"okay… this guy is a master being humble."*
 
-## 3. Target pengunjung
-- Calon klien / kolaborator project kecil.
-- Perekrut atau HRD (butuh ringkasan pengalaman + CV).
-- Teman dan komunitas belajar ngoding.
+## 2. Goals
+1. **Subvert expectations:** a deliberately plain start, with skill revealed gradually by scrolling.
+2. Tell the real story: from fieldwork (garden, F&B, logistics) to the digital world (learning web & AI since Feb 2026).
+3. Make the final section (the Core) the most memorable thing on the site.
+4. Make it easy to reach Zefan (WhatsApp, email, TikTok).
 
-## 4. Konsep desain
-- **Ide:** penampang tanah. Tiap pekerjaan lama jadi satu lapisan tanah (2021 → 2025), dan Web & AI 2026 jadi **tunas** yang baru menembus permukaan; daunnya berubah jadi piksel.
-- **Warna:** hijau daun pekat (dominan), cokelat lapisan tanah (pendukung), hijau limau (aksen tunas). Ada mode terang & gelap (ikut setelan perangkat).
-- **Huruf:** Archivo (versi lebar untuk judul, normal untuk isi).
-- **Gerak:** tunas tumbuh saat halaman dibuka, section muncul pelan saat di-scroll; semuanya mati kalau pengguna memilih "kurangi gerakan".
+**Not in v1:** blog, CMS, backend, AI chatbot, visitor wall, background music, manual theme toggle (music and theme are for the finishing phase).
 
-## 5. Struktur halaman & konten
-| Section | Isi |
+## 3. Audience
+Potential clients and collaborators, recruiters, and the dev/creative community. Recruiters in a hurry get a small "skip to contact" link at the top.
+
+## 4. Language
+- **English** by default, **Bahasa Indonesia** as the second option (EN/ID toggle in the nav, choice remembered on the device).
+- All copy is stored in one data file per language.
+
+## 5. The Descent: depth levels
+Depth increases continuously with scroll progress. There is no hard cut; each level bleeds into the next.
+
+| Depth | Section | Look | Feel |
+|---|---|---|---|
+| L0 · Surface | Hero | White background, default-looking fonts, plain text links, small photo. Looks like a first-week HTML template, but neat. | "Basic." |
+| L1 · Topsoil | About | Still plain. Small hints: a letter that flickers, the cursor leaves a faint trail, a hairline crack on the page edge. | "Hm?" |
+| L2 · Soil | Journey | The background shifts into earth tones. The 5 jobs are **soil strata** (Burjo 2021 → Cultivia 2025), with 2D parallax, roots growing on scroll, and filters. | "Oh, that's nice." |
+| L3 · Bedrock | Skills | The first real 3D: skill objects (Three.js) that float, rotate, and react to the cursor. Levels are still shown honestly ("Basic"). | "Wait, that's 3D." |
+| L4 · Deep | Projects + Education | A full 3D scene: the camera moves down a shaft, and project cards hang in 3D space. ASCII starts leaking into the scene's edges. | "This isn't basic." |
+| L5 · Abyss | Contact | Near-black. Contact links rendered as ASCII/3D text; the scene dissolves into characters. | "…" |
+| **L6 · The Core** | Finale | **The ASCII eye.** See §6. | "Master being humble." |
+
+The page keeps getting darker the deeper you go: L0 white → L2 soil brown → L4 dark → L6 black/crimson.
+
+## 6. The Core: 3D ASCII eye (top priority, maximum effort)
+Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
+
+**Look**
+- A 3D spherical eyeball rendered live in WebGL, then converted to **ASCII characters** by a shader (a character ramp such as ` .:-=+*#%@$&W`).
+- 3-tone palette: **black, crimson, white**, plus **cyan** only during a glitch (red-cyan split).
+- Layers: sclera with veins, a radial-fibre crimson iris, a black pupil with a highlight, upper and lower eyelids, and noisy ASCII "skin" around it.
+- **Name & identity:** "ZEFAN" appears in ASCII, inside or around the iris, together with a short closing line.
+- A small terminal-style HUD in the corner, a nod to the reference: `[ENGINE] Eye · Crimson :: 3D Spherical ASCII · 60 FPS`, `[MOUSE] yaw=+0.12 pitch=-0.04 pupil=1.02`, `[OVERDRIVE]`.
+
+**Interaction**
+| Trigger | Response |
 |---|---|
-| Navigasi | Logo "zefan" + tautan ke tiap section (sticky, bisa di-scroll di HP) |
-| Hero | Nama besar, nama lengkap, headline "Dari lapangan, ke dunia digital.", intro, 3 peran, tombol "Lihat perjalanan" & "Hubungi aku", ilustrasi tunas, penampang tanah berisi 4 pekerjaan |
-| Tentang | Foto, bio, pendekatan belajar, fakta singkat (nama lengkap, lokasi, mulai kerja 2021, belajar tech 2026, email, status) |
-| Perjalanan | Timeline 5 pengalaman + filter (Semua / Tech / Profesional / Freelance), durasi dihitung otomatis; Cultivia menampilkan 7 tanggung jawab, Little Tiam menampilkan progres peran |
-| Skill | 3 grup: Frontend, Backend & bahasa, Skill kerja, masing-masing dengan label level |
-| Karya | 2 kartu: "Website portofolio ini" dan "Catatan progres harian kebun" (studi kasus, contoh disamarkan) |
-| Pendidikan | SMK, SMP, SD (Kartasura) |
-| Kontak | Email besar, WhatsApp, TikTok, CV (draf PDF), form yang membuka draf email |
-| Footer | Hak cipta + catatan privasi |
+| Arriving at the section (scroll) | The eye **wakes up**: the lids slowly open, the pupil focuses, and it locks onto the visitor. |
+| Cursor / finger moves | The eye **follows** (yaw/pitch with easing). The pupil dilates or constricts with distance and speed. On phones it follows touch, and also tilt if the visitor allows it. |
+| Idle | Random natural blinks and small saccades. |
+| Click / tap | **OVERDRIVE**: a glitch, red-cyan split, characters scramble, the pupil snaps small, slight screen shake, about 1 second. |
+| Sound | Starts only after the first click: a low ambient hum plus glitch sounds (generated with Web Audio). Mute button always visible. |
 
-## 6. Sumber data
-| Data | Sumber |
+**Quality bar:** desktop at 60 fps; phones run the **full experience** too (Zefan's choice). Rendering resolution adapts to keep frame rate up, but the effect itself is not simplified.
+
+## 7. Content & data sources
+| Data | Source |
 |---|---|
-| Profil, pengalaman, skill, karya, pendidikan, kontak | `content/portfolio.json` (zip di `jizeyverse`) |
-| Lokasi "Surakarta, Indonesia" | `web-porto/index.html` |
-| Foto profil, gambar catatan kebun, CV draf | `public/assets/` (zip) |
+| Profile, journey, skills, projects, education | `content/portfolio.json` (zip in `jizeyverse`), translated to English |
+| Location "Surakarta, Indonesia" | `web-porto` (approved for display) |
+| Photo, garden-notes image | zip `public/assets/` |
+| Contact | WhatsApp +62 821-3590-2520, email zeyvee116@gmail.com, TikTok @tanzuyuuu |
 
-**Tidak dipakai:** angka statistik di `web-porto` (28 project, 42 digital creations, 7 AI experiments, 1 tahun pengalaman), award placeholder, sertifikat yang filenya tidak ada, musik, dan visitor wall. Alasannya: angka-angka itu tidak cocok dengan data di `portfolio.json`, dan bagian lainnya butuh backend.
+**Excluded:** the CV (not ready to publish), the statistics from the old site (28 projects etc., which don't match the real data), placeholder awards and certificates, and GitHub (added once it's tidied up). More projects and certificates will come later, so the data structure must make them easy to add.
 
-## 7. Kebutuhan fungsional
-- F1. Filter timeline bekerja tanpa reload; status tombol terbaca screen reader (`aria-pressed`).
-- F2. Durasi kerja dihitung dari tanggal mulai–selesai; "sekarang" memakai tanggal hari ini.
-- F3. Form kontak memvalidasi isian lalu membuka draf `mailto:`; **tidak mengklaim pesan terkirim**.
-- F4. Penanda section aktif di navigasi mengikuti posisi scroll.
-- F5. Tautan luar (WhatsApp, TikTok, CV) dibuka di tab baru.
+**Honesty rule:** skill levels stay true ("Basic", "Learning", "Work practice"). The craft of the site itself is the proof of skill; nothing gets inflated.
 
-## 8. Kebutuhan non-fungsional
-- Statis: HTML + CSS + JS biasa, tanpa build step dan tanpa framework.
-- Responsif dari 360px sampai desktop; di bawah 600px tata letak jadi satu kolom.
-- Aksesibilitas: kontras cukup, fokus keyboard terlihat, target sentuh minimal 44px, alt text di semua gambar.
-- Performa: gambar WebP dengan lazy-load, satu font dari Google Fonts, tidak ada library JS.
-- Privasi: tanpa analitik dan tanpa cookie pelacak.
+## 8. Technical approach
+- Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
+- **Three.js** (pinned version, vendored into the repo) for the L3–L6 scenes; custom GLSL shaders for the ASCII pass and the eye.
+- Scroll drives one global `depth` value (0–1) that every layer reads.
+- A 3D scene only renders while it is on screen.
+- If WebGL isn't available, show a static ASCII image of the eye plus plain content.
+- `prefers-reduced-motion`: the content is still fully readable, and heavy motion is toned down.
+- **Hosting:** GitHub Pages from the `jizeyverse` repo; custom domain (.com or .id) later.
 
-## 9. Struktur file
-```
-index.html            halaman, CSS & JS inline
-assets/profile.webp
-assets/garden-notes.webp
-assets/CV-Draf-Zefan.pdf
-docs/PRD.md
-```
+## 9. Phases
+1. **Surface → Soil (L0–L2):** structure, data, EN/ID, plain hero, strata journey.
+2. **Bedrock → Abyss (L3–L5):** Three.js skills, 3D project shaft, ASCII leak, contact.
+3. **The Core (L6):** the ASCII eye with all interactions and sound. This is the biggest phase.
+4. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.
 
-## 10. Kriteria selesai
-- Semua section di §5 tampil dengan data dari §6, tanpa placeholder.
-- Tidak ada scroll horizontal di lebar 360px; dicek lewat screenshot di 360, 768, dan 1440px.
-- Tidak ada error di console.
-- Filter, nav aktif, dan form berjalan.
+Zefan reviews at the end of each phase.
 
-## 11. Pertanyaan terbuka (perlu jawaban Zefan)
-1. **Repo tujuan:** website baru ditaruh di `jizeyverse` (usulan) atau di `web-porto` (menimpa yang lama)?
-2. **Lokasi:** boleh tampilkan "Surakarta, Indonesia"? Catatan lama sempat bilang domisili tidak ditampilkan.
-3. **Bahasa:** cukup Bahasa Indonesia, atau perlu versi Inggris juga?
-4. **Link tambahan:** ada GitHub, LinkedIn, atau Instagram yang mau dipasang?
-5. **Karya:** ada project lain atau sertifikat asli yang mau ditambahkan?
-6. **CV:** apakah CV draf sudah final dan boleh dipublikasikan?
-7. **Fitur lama:** mau ada pemutar musik, tombol ganti tema manual, atau asisten AI lagi? (Usulan: tidak di v1.)
-8. **Hosting:** GitHub Pages, Vercel, atau lainnya?
+## 10. Acceptance criteria
+- Every section uses real data, with no placeholders.
+- First impression (L0) honestly looks basic; by L6 nobody would call it basic.
+- The eye follows the cursor/touch, blinks, wakes on scroll, goes into overdrive on click, shows the name, and plays sound after a click with mute available.
+- Desktop at 60 fps on the eye; playable on a mid-range phone.
+- No horizontal scroll at 360px; no console errors; the EN/ID toggle switches all copy.
+
+## 11. Open questions
+1. **Closing line at the Core:** what should the eye "say"? Proposal: *"You scrolled this deep. Still think it's basic?"* or something quieter and humble.
+2. **How basic is L0?** Clean-and-plain (proposal), or deliberately cringe ("Welcome to my website!!")?
+3. **Eye colour:** keep crimson exactly as in the video, or tie it to the soil/green story (for example a crimson iris with a green glitch)?
