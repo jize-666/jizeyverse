@@ -29,6 +29,8 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
   - VO brief: deep, slow, sharp from the first word, **no tempo spike**. Prompt `[deep voice] [slowly] You scrolled this deep... [long pause] Still think it's basic?`, stability 0.85, similarity 0.85, no mid-line tags.
   - VO options per voice: 1–2 = raw takes; 3–4 = takes 1–2 processed with `ffmpeg -af asetrate=44100*0.94,aresample=44100,atempo=0.904` (~15% slower, ~1 semitone lower, even tempo).
   - SFX: 49 × 4 options, except #43 core_drone_loop (3 options).
+- ✅ **Round 3 (Zefan's call, 4 Dec):** SFX cut to 7: 02 ui_click, 03 chapter_change, the Eye (44 eye_open, 45 blink, 46 overdrive, 47 pupil_snap) plus a NEW tense Eye ambience `43 eye_tension_loop` (node `j9QBQpcAqIr7jOxdqQyH`, replaces core_drone). Everything else in PRD §6b is dropped (PRD table still to be trimmed).
+  - VO round 3: `eleven_multilingual_v2`, speed 0.7, stability 1, style 0, text `You scrolled this deep. <break time="1.2s" /> Still think it's basic.` (period, so no rising end). Each phrase is then time-stretched and pitch-matched with `scratchpad tools/vo_fix.py` (rubberband) to the same syllable rate and f0 (1.8 syl/s @ 95 Hz or 1.5 syl/s @ 85 Hz), plus presence EQ, compression, loudnorm -16 LUFS.
 - ⏳ **Waiting on Zefan:** picks from the picker (format `VO: A3` + `03: 2, 10: 4, 17: x`; unlisted = 1, `x` = regenerate).
 - ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
 
