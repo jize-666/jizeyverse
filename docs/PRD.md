@@ -1,6 +1,6 @@
 # PRD — Zefan's Portfolio: *The Descent*
 
-Status: **Draft v2, waiting for approval** · 4 Dec 2026
+Status: **Draft v3, waiting for approval** · 4 Dec 2026
 Owner: Zefan (Zefanya Abrar Aditya Putra)
 
 ## 1. Summary
@@ -25,22 +25,64 @@ Potential clients and collaborators, recruiters, and the dev/creative community.
 - **English** by default, **Bahasa Indonesia** as the second option (EN/ID toggle in the nav, choice remembered on the device).
 - All copy is stored in one data file per language.
 
-## 5. The Descent: depth levels
-Depth increases continuously with scroll progress. There is no hard cut; each level bleeds into the next.
+## 5. The Descent: a long journey (6 acts, 18 chapters)
+The site is **not a page, it's a trip**: about **35–45 screens of scroll, 5–8 minutes** for someone who explores. Each chapter is its own scene with its own visual idea; the visual level climbs act by act. The story runs on two axes at once:
+- **Depth:** from the surface down to the Earth's core.
+- **Time:** from 2012 (school) to 2021 (first job) to 2026 (first line of code) to now.
 
-| Depth | Section | Look | Feel |
+**Always on screen (it appears gradually):**
+- **Depth gauge:** starts at `0 m` and shows up from Act II, counting down to `-6,371 km` at the Core. It speeds up in the abyss.
+- **Chapter marker:** a small `II.4 · Little Tiam` that changes per chapter.
+- **Journey map:** a tiny vertical minimap of all 18 chapters. Click a chapter to jump there.
+- **Resume:** remembers the last chapter on this device ("Continue from II.4?").
+- **Skip to contact:** a small link for recruiters in a hurry.
+
+### Act I · Surface (`0 m`), looks basic
+| # | Chapter | Content | Visual |
 |---|---|---|---|
-| L0 · Surface | Hero | White background, default-looking fonts, plain text links, small photo. Looks like a first-week HTML template, but neat. | "Basic." |
-| L1 · Topsoil | About | Still plain. Small hints: a letter that flickers, the cursor leaves a faint trail, a hairline crack on the page edge. | "Hm?" |
-| L2 · Soil | Journey | The background shifts into earth tones. The 5 jobs are **soil strata** (Burjo 2021 → Cultivia 2025), with 2D parallax, roots growing on scroll, and filters. | "Oh, that's nice." |
-| L3 · Bedrock | Skills | The first real 3D: skill objects (Three.js) that float, rotate, and react to the cursor. Levels are still shown honestly ("Basic"). | "Wait, that's 3D." |
-| L4 · Deep | Projects + Education | A full 3D scene: the camera moves down a shaft, and project cards hang in 3D space. ASCII starts leaking into the scene's edges. | "This isn't basic." |
-| L5 · Abyss | Contact | Near-black. Contact links rendered as ASCII/3D text; the scene dissolves into characters. | "…" |
-| **L6 · The Core** | Finale | **The ASCII eye.** See §6. | "Master being humble." |
+| I.1 | Hello | Name, one-line role, photo, two plain links | White page, default-looking fonts. Honestly basic. |
+| I.2 | About | Bio: "my journey didn't start with code" | Still plain. One letter flickers once. |
+| I.3 | Now | What I'm doing in 2026: Cultivia by day, web & AI by night | Plain list. The cursor leaves a faint trail; a hairline crack appears at the page bottom. |
 
-The page keeps getting darker the deeper you go: L0 white → L2 soil brown → L4 dark → L6 black/crimson.
+### Act II · Soil (`-1 m` → `-40 m`), my working life: each job is one stratum and one scene
+| # | Chapter | Content | Visual / interaction |
+|---|---|---|---|
+| II.1 | The Crack | Transition: the page **breaks** and we fall into the soil | The white page tears; paper fragments fall away and reveal earth. |
+| II.2 | Burjo · 2021 | Night-shift waiter during the pandemic, online school in the morning | Illustrated night warung, warm lamp, 2D parallax; a **day/night toggle** shows school by day and the shift by night. |
+| II.3 | J&T · 2024 | Freelance package sorting during school holidays | **Mini-game:** packages slide down a conveyor and the visitor drags them into the right bin. Score is optional and can be skipped. |
+| II.4 | Little Tiam · 2024–25 | Waiter → barista → kitchen → vice captain in under a year | A **ladder** you climb by scrolling, one rung per role; a coffee pour animation at the barista step. |
+| II.5 | Cultivia · 2025–now | Garden staff with 7 responsibilities | A **garden that grows**: 7 plants, one per responsibility, sprout as you scroll. An animated **distillation still** drips essential oil. |
+| II.6 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
 
-## 6. The Core: 3D ASCII eye (top priority, maximum effort)
+### Act III · Bedrock (`-40 m` → `-2 km`), the turn to digital
+| # | Chapter | Content | Visual / interaction |
+|---|---|---|---|
+| III.1 | The Seed · Feb 2026 | The moment I started learning web & AI | A seed falls into rock; the **first 3D scene** wakes up. A line of HTML types itself and the seed sprouts **pixel leaves**. |
+| III.2 | Crystals | Skills: HTML, CSS, JS, Three.js, Python, AI tools | **3D crystals** in the rock, one per skill. Size is honest: small = Basic. Hover to rotate; click to read. |
+| III.3 | Roots | Work skills: documentation, service, teamwork, cash records, garden ops | Glowing **roots** connect each work skill to the coding crystals it feeds (for example documentation → clean code notes). |
+
+### Act IV · Deep (`-2 km` → `-35 km`), the work
+| # | Chapter | Content | Visual / interaction |
+|---|---|---|---|
+| IV.1 | The Shaft | Projects: this portfolio and the garden-notes case study | The camera **descends a 3D mine shaft**; project cards hang in space and open into detail panels. |
+| IV.2 | Sealed Chambers | Upcoming projects and certificates (Zefan adds more later) | Locked 3D chambers that open as new items are added to the data file. No fake content: an empty chamber just stays sealed. |
+| IV.3 | Method | How I work: field habits applied to code (document everything, honest numbers, team first) | ASCII starts **leaking** into the scene edges; the scene is half 3D, half characters. |
+
+### Act V · Abyss (`-35 km` → `-5,000 km`)
+| # | Chapter | Content | Visual / interaction |
+|---|---|---|---|
+| V.1 | Signal | Contact: WhatsApp, email, TikTok (GitHub later) | Near-black. The links are **3D ASCII text** you can grab and tilt. |
+| V.2 | Mantle | Pure visual interlude, no text | **Free fall** through ASCII magma and static; the depth gauge spins fast; heartbeat-like pulses. |
+
+### Act VI · The Core (`-6,371 km`)
+| # | Chapter | Content | Visual / interaction |
+|---|---|---|---|
+| VI.1 | The Eye | Name + closing line | **The ASCII eye.** See §6. |
+| VI.2 | Ascend | "Back to the surface" | Button: the whole journey **rewinds upward** at high speed, back to the plain white page. |
+
+**Colour by act:** I white → II soil browns → III dark stone + first green pixel → IV deep grey with crimson veins → V black → VI black / crimson / white.
+
+## 6. The Core (VI.1): 3D ASCII eye (top priority, maximum effort)
 Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 
 **Look**
@@ -75,7 +117,7 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 
 ## 8. Technical approach
 - Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
-- **Three.js** (pinned version, vendored into the repo) for the L3–L6 scenes; custom GLSL shaders for the ASCII pass and the eye.
+- **Three.js** (pinned version, vendored into the repo) for the Act III–VI scenes; custom GLSL shaders for the ASCII pass and the eye.
 - Scroll drives one global `depth` value (0–1) that every layer reads.
 - A 3D scene only renders while it is on screen.
 - If WebGL isn't available, show a static ASCII image of the eye plus plain content.
@@ -83,21 +125,25 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 - **Hosting:** GitHub Pages from the `jizeyverse` repo; custom domain (.com or .id) later.
 
 ## 9. Phases
-1. **Surface → Soil (L0–L2):** structure, data, EN/ID, plain hero, strata journey.
-2. **Bedrock → Abyss (L3–L5):** Three.js skills, 3D project shaft, ASCII leak, contact.
-3. **The Core (L6):** the ASCII eye with all interactions and sound. This is the biggest phase.
-4. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.
+1. **Engine + Act I:** scroll/depth engine, depth gauge, chapter marker, journey map, resume, EN/ID, the plain surface.
+2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, the Cultivia garden + still, Fossils.
+3. **Acts III–IV:** the Seed, skill crystals, roots, the 3D shaft, sealed chambers, the ASCII leak.
+4. **Acts V–VI:** Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend.
+5. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.
 
 Zefan reviews at the end of each phase.
 
 ## 10. Acceptance criteria
 - Every section uses real data, with no placeholders.
-- First impression (L0) honestly looks basic; by L6 nobody would call it basic.
+- All 18 chapters are present; the first impression (Act I) honestly looks basic, and by Act VI nobody would call it basic.
+- A full scroll takes 5–8 minutes; the journey map, resume, and skip-to-contact all work.
 - The eye follows the cursor/touch, blinks, wakes on scroll, goes into overdrive on click, shows the name, and plays sound after a click with mute available.
 - Desktop at 60 fps on the eye; playable on a mid-range phone.
 - No horizontal scroll at 360px; no console errors; the EN/ID toggle switches all copy.
 
 ## 11. Open questions
 1. **Closing line at the Core:** what should the eye "say"? Proposal: *"You scrolled this deep. Still think it's basic?"* or something quieter and humble.
-2. **How basic is L0?** Clean-and-plain (proposal), or deliberately cringe ("Welcome to my website!!")?
+2. **How basic is Act I?** Clean-and-plain (proposal), or deliberately cringe ("Welcome to my website!!")?
 3. **Eye colour:** keep crimson exactly as in the video, or tie it to the soil/green story (for example a crimson iris with a green glitch)?
+4. **Journey length:** is 18 chapters / 5–8 minutes the right length, or longer still?
+5. **Mini-games:** OK to have small playable moments (sorting packages, brushing fossils), or keep it scroll-only?
