@@ -31,12 +31,12 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 ## 2. Phase 1 — Engine + Act I (Surface)
 - [x] File structure: `index.html`, `css/`, `js/`, `assets/`, `content/en.json`, `content/id.json` · P1.1
 - [x] Content files (EN + ID) from `portfolio.json`, translated · P1.1
-- [ ] Scroll → global `depth` (0–1) engine, chapter registry
-- [ ] Depth gauge (0 m → -6,371 km, appears from Act II)
-- [ ] Chapter marker (`II.4 · Little Tiam`)
-- [ ] Journey minimap (click to jump)
+- [x] Scroll → global `depth` (0–1) engine, chapter registry · P1.2
+- [x] Depth gauge (0 m → -6,371 km, appears from Act II) · P1.2
+- [x] Chapter marker (`II.4 · Little Tiam`) · P1.2
+- [x] Journey minimap (click to jump) · P1.2
 - [ ] Resume prompt ("Continue from …?") via localStorage
-- [ ] Skip-to-contact link
+- [x] Skip-to-contact link · P1.2
 - [ ] EN/ID toggle (remembered)
 - [ ] Sound system (reads `assets/audio/audio.json`)
   - [ ] Nothing plays until the visitor taps "Sound on" (or the first click at the Core)
@@ -69,7 +69,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
   - [x] Reduced motion → still frame + short fades · T1
   - [x] No WebGL → pre-rendered still · T2/T3
 - [x] Interlude · Water Table scene: underground river of light, flows sideways, blue/teal, drips + ripples · T2
-- [x] Interlude · Water Table on scroll: reveal, UI after background (dev flow page; joins `index.html` with Phase 1) · T3
+- [x] Interlude · Water Table on scroll: reveal, UI after background (in `index.html` since P1.1, driven by the depth engine since P1.2) · T3
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)

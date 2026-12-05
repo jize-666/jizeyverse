@@ -83,8 +83,8 @@ for (let i = 0; i < n; i++) {
       }, [x, y]);
     } else if (a.t != null && t >= a.t && !done.has(a)) {
       done.add(a);
-      if (a.click) await page.click(a.click, { timeout: 5000 });
-      if (a.hover) await page.hover(a.hover, { timeout: 5000 });
+      if (a.click) await page.click(a.click, { timeout: 5000, force: true }); // force: actionability checks wait on rAF, which the fake clock owns
+      if (a.hover) await page.hover(a.hover, { timeout: 5000, force: true });
       if (a.eval) await page.evaluate(a.eval);
     }
   }

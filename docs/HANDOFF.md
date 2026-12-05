@@ -92,10 +92,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|des
   - [x] Every later chapter is already in the page as a stand-in with its real content (Act II on soil browns; from the Water Table down on the ASCII layer, III.1 onward black until their scenes exist); the Water Table runs in `index.html`
   - [x] Previews: `p1-1-act1-phone.mp4` (18.5 s, phone), `p1-1-act1-desktop.mp4` (12 s, desktop, cursor trail)
 
+- [x] **P1.2 · Depth engine, chapter registry, HUD** (5 Dec) · `js/registry.js`, `js/depth.js`, `js/hud.js`; `js/ascii/chapters.js` now driven by the depth engine
+  - [x] Registry: all 23 chapters in scroll order, each with its depth range (0 m → -40 m in Act II, -2 km at the end of Act III, -35 km Act IV, -5,000 km after the Mantle, -6,371 km early in VI.1); titles from the language files
+  - [x] Depth engine: one state per scroll frame (`depth` 0–1, chapter, progress inside it, metres); "fast" when scrolling > 4 px/ms, jumping, or skipping chapters
+  - [x] From Act II the plain bar turns into the HUD: "Zefan" gives way to the chapter marker (`II.4 · Little Tiam · 2024–25`), the depth gauge appears top right (`-16 m`, `-2.4 km`, `-6,371 km`; `-6.371 km` in ID)
+  - [x] Minimap on the right edge: one tick per chapter, gaps between acts, longer ticks for passed chapters, longest for "you are here"; tap opens the list with names, tap a name to go there (Esc / tapping outside closes)
+  - [x] "Skip to contact" (always in the bar) jumps to V.1 Signal; any `[data-jump]` link jumps the same way, skipping reveals on the way
+  - [x] In ASCII chapters the HUD is part of the reveal: it leaves with the old UI and comes back first, after the background; the marker changes name while it is hidden
+  - [x] Preview: `p1-2-hud-phone.mp4` (27 s, phone: Act I → HUD appears → Act II → Water Table reveal → minimap jump to Signal → minimap jump back to Little Tiam → skip to contact)
+
 ## Next steps
-1. **P1.2:** scroll/depth engine + chapter registry, depth gauge, chapter marker, minimap, skip link; it takes over the section check in `chapters.js` (`check()`).
-2. **P1.3:** resume prompt, EN/ID toggle, sound system (hook `onSceneStart` to `chapter_change`).
-3. Then **Zefan reviews Phase 1** (and the Water Table, T1–T3).
+1. **P1.3:** resume prompt, EN/ID toggle, sound system (hook `onSceneStart` to `chapter_change`).
+2. Then **Zefan reviews Phase 1** (and the Water Table, T1–T3).
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

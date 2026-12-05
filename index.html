@@ -15,12 +15,23 @@
 <div class="ascii-still" id="still"></div>
 <canvas class="trail" id="trail" aria-hidden="true"></canvas>
 
+<!-- The bar: a plain nav in Act I; from Act II the HUD takes over ("Zefan" becomes the chapter marker). -->
 <header class="bar" id="bar">
-  <a class="brand" href="#hello" data-jump>Zefan</a>
+  <div class="bar-left">
+    <a class="brand" href="#hello" data-jump>Zefan</a>
+    <div class="hud-slot"><p class="hud-marker mono" id="marker" aria-live="polite"></p></div>
+  </div>
   <nav class="bar-links" data-i18n-attr="aria-label:ui.nav">
     <a href="#signal" data-jump data-i18n="ui.skip">Skip to contact</a>
   </nav>
 </header>
+<div class="hud" id="hud">
+  <p class="hud-gauge mono" id="gauge"><small data-i18n="ui.depth">depth</small><b id="gauge-value">0 m</b></p>
+  <nav class="hud-map" id="map" data-i18n-attr="aria-label:ui.map">
+    <button type="button" class="map-toggle" aria-controls="map-list" data-i18n-attr="aria-label:ui.map"></button>
+    <ol id="map-list"></ol>
+  </nav>
+</div>
 
 <main id="journey">
 <!-- ============ Act I · Surface (0 m): plain on purpose ============ -->
@@ -55,16 +66,15 @@
 </section>
 
 <!-- ============ Act II · Soil: stand-ins with the real content; their scenes come in Phase 2 ============ -->
+<!-- (the chapter marker in the HUD names each chapter) -->
 <section class="chapter stub soil" id="crack">
   <div class="stub-in">
-    <p class="kicker">II.1 · <span data-i18n="chapters.crack"></span></p>
     <h2 data-i18n="crack.title"></h2>
     <p data-i18n="crack.text"></p>
   </div>
 </section>
 <section class="chapter stub soil" id="burjo">
   <div class="stub-in">
-    <p class="kicker">II.2 · <span data-i18n="chapters.burjo"></span></p>
     <h2 data-i18n="burjo.title"></h2>
     <p class="meta" data-i18n="burjo.meta"></p>
     <p data-i18n="burjo.text"></p>
@@ -73,7 +83,6 @@
 </section>
 <section class="chapter stub soil" id="jnt">
   <div class="stub-in">
-    <p class="kicker">II.3 · <span data-i18n="chapters.jnt"></span></p>
     <h2 data-i18n="jnt.title"></h2>
     <p class="meta" data-i18n="jnt.meta"></p>
     <p data-i18n="jnt.text"></p>
@@ -82,7 +91,6 @@
 </section>
 <section class="chapter stub soil" id="little-tiam">
   <div class="stub-in">
-    <p class="kicker">II.4 · <span data-i18n="chapters.little-tiam"></span></p>
     <h2 data-i18n="little-tiam.title"></h2>
     <p class="meta" data-i18n="little-tiam.meta"></p>
     <ol class="steps" data-list="little-tiam.steps"></ol>
@@ -92,7 +100,6 @@
 </section>
 <section class="chapter stub soil" id="garden">
   <div class="stub-in">
-    <p class="kicker">II.5 · <span data-i18n="chapters.garden"></span></p>
     <h2 data-i18n="garden.title"></h2>
     <p class="meta" data-i18n="garden.meta"></p>
     <ul class="pairs" data-list="garden.items"></ul>
@@ -100,7 +107,6 @@
 </section>
 <section class="chapter stub soil" id="still">
   <div class="stub-in">
-    <p class="kicker">II.6 · <span data-i18n="chapters.still"></span></p>
     <h2 data-i18n="still.title"></h2>
     <p class="meta" data-i18n="still.meta"></p>
     <p data-i18n="still.text"></p>
@@ -108,7 +114,6 @@
 </section>
 <section class="chapter stub soil" id="ledger">
   <div class="stub-in">
-    <p class="kicker">II.7 · <span data-i18n="chapters.ledger"></span></p>
     <h2 data-i18n="ledger.title"></h2>
     <p class="meta" data-i18n="ledger.meta"></p>
     <ul class="pairs" data-list="ledger.items"></ul>
@@ -117,7 +122,6 @@
 </section>
 <section class="chapter stub soil" id="fossils">
   <div class="stub-in">
-    <p class="kicker">II.8 · <span data-i18n="chapters.fossils"></span></p>
     <h2 data-i18n="fossils.title"></h2>
     <ul class="pairs" data-list="fossils.items"></ul>
   </div>
