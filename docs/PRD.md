@@ -131,7 +131,7 @@ Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list w
 ## 6c. ASCII backgrounds (Water Table → Core)
 Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `liminal_space_field.py`). They are not stored in the repo. Only the **technique** is borrowed: a whole scene drawn in small coloured characters that is alive (rain, petals, fireflies, wind in the grass), with a tiny stats line at the bottom. The scenes themselves are our own, and they are all **underground**.
 
-**Where:** it starts at the **Water Table**, the exact middle of the journey, and runs to the Core. Acts I–II have no ASCII background, so the change is felt. From the Water Table on, **every chapter has its own ASCII scene** behind the content, each one darker and denser than the one before (smaller characters, heavier glyphs, less light).
+**Where:** it starts at the **Water Table**, the exact middle of the journey, and runs to the Core. Acts I–II have no ASCII background, so the change is felt. From the Water Table on, **every chapter has its own ASCII scene** behind the content, each one darker and heavier than the one before (heavier glyphs, less light).
 
 **Order of appearance (every chapter from the Water Table on):**
 1. The previous scene fades out to **black** (Zefan said black or white is fine; black suits the underground).
@@ -142,6 +142,7 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 - With `prefers-reduced-motion`, the background is a still frame and the reveal is a short fade.
 
 **Look**
+- **Dense:** tiny, nearly square characters packed with no gaps (about 3.5–4.5 px each, so a phone screen holds roughly 110 × 190 of them), as in Zefan's three reference videos. The scene reads as a mosaic first and as letters only up close.
 - A grid of monospace characters, each with its own colour, as in the references. Characters are chosen by **what they draw**, not only by brightness: `~ -` water, `| / \` roots and beams, `* +` sparkles, `^ '` embers, `# @ % &` dense rock.
 - Everything moves a little all the time (drips, dust, glints, pulses), so the scene feels alive even when the visitor stops scrolling.
 - **Stats line:** a thin monospace line at the bottom edge, like the references, e.g. `water table · drops 312 · flow +0.8 · -40 m`. It leads into the Eye's terminal HUD at the Core.
@@ -180,7 +181,7 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 ## 8. Technical approach
 - Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
 - **Three.js** (pinned version, vendored into the repo) for the Act III–VI scenes; custom GLSL shaders for the ASCII pass and the eye.
-- **One ASCII engine** for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal is a per-character random threshold against a 0–1 progress value. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
+- **One ASCII engine** (`js/ascii/engine.js`, plain WebGL2, no Three.js) for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal is a per-character random threshold against a 0–1 progress value. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
 - Scroll drives one global `depth` value (0–1) that every layer reads.
 - A 3D scene only renders while it is on screen.
 - If WebGL isn't available, show a static ASCII image of the eye plus plain content.
@@ -189,7 +190,7 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 
 ## 9. Phases
 1. **Engine + Act I:** scroll/depth engine, depth gauge, chapter marker, journey map, resume, EN/ID, the plain surface.
-2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, Cultivia (Garden, Still, Field Ledger), Fossils, then the **ASCII background engine** and its first scene, the Water Table interlude.
+2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, Cultivia (Garden, Still, Field Ledger), Fossils, then the **ASCII background engine** and its first scene, the Water Table interlude. (Zefan asked on 5 Dec to build the engine and the Water Table first, before Phase 1.)
 3. **Acts III–IV:** the Seed, skill crystals, roots, the 3D shaft, sealed chambers, the ASCII leak, each with its ASCII background.
 4. **Acts V–VI:** the Pressure interlude, Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend, each with its ASCII background.
 5. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.

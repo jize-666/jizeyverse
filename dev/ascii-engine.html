@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII engine · test card</title>
+<link rel="stylesheet" href="../css/ascii.css">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}</style>
+</head>
+<body>
+<canvas class="ascii-bg" id="bg"></canvas>
+<div class="ascii-stats" id="stats"></div>
+<script type="module">
+// Dev page: loops black → dissolve in → hold → dissolve out. Keys: S show, H hide.
+import { AsciiBackground } from '../js/ascii/engine.js';
+import testCard from './scenes/test-card.js';
+const stats = document.getElementById('stats');
+const bg = new AsciiBackground(document.getElementById('bg'), {
+  onStats: (line, info) => { stats.textContent = `${line} · ${info.cols}×${info.rows} cells`; }
+}).add(testCard);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function loop() {
+  for (;;) { await wait(600); await bg.show('test-card'); await wait(2600); await bg.hide(); }
+}
+addEventListener('keydown', e => { if (e.key === 's') bg.show('test-card'); if (e.key === 'h') bg.hide(); });
+if (new URLSearchParams(location.search).has('capture')) window.__start = loop; else loop();
+</script>
+</body>
+</html>

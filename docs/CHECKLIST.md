@@ -4,7 +4,9 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (ASCII backgrounds added)
 
-**Progress:** Planning ✅ · Audio ✅ · Phase 1 ⏭ next · Phase 2 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table 🔨 now (pulled forward, 5 Dec) · Phase 1 ⏭ next · Phase 2 – 5 ⏳
+
+Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
 ## 0. Planning & decisions
 - [x] Data gathered from `web-porto` + `content/portfolio.json` (zip in this repo)
@@ -53,21 +55,24 @@ Last updated: 5 Dec 2026 (ASCII backgrounds added)
 - [ ] II.6 Cultivia · The Still (distillation, oil drips)
 - [ ] II.7 Cultivia · Field Ledger (flip notebook; blank template, no real data)
 - [ ] II.8 Fossils (SD/SMP/SMK, brush to reveal)
-- [ ] Vendor pinned Three.js into repo (needed by the ASCII engine)
-- [ ] **ASCII background engine** (shared with the Eye later)
+- [ ] **ASCII background engine** (shared with the Eye later; plain WebGL2, no Three.js)
   - [ ] Full-screen canvas behind everything; layers: ASCII bg → 3D → UI → HUD
-  - [ ] Procedural scene shader → low-res buffer → coloured glyph grid (glyph atlas, glyph picked by what it draws)
-  - [ ] Reveal: black → random sparse → dense → full colour (~1.5 s), `chapter_change` on start
+  - [x] Procedural scene shader → low-res buffer → coloured glyph grid (glyph atlas, glyph picked by what it draws) · T1
+  - [x] Dense like Zefan's references: 3.5–4.5 px cells, height 1.3 × width, no row gaps · T1
+  - [x] Reveal: black → random sparse → dense → full colour (~1.5 s); dissolve out; cancel/reverse mid-way · T1
+  - [ ] `chapter_change` plays as the reveal starts (engine `onStart` hook ready)
   - [ ] UI reveal after the background, staggered (~100–150 ms); exit in reverse (UI out, then bg to black)
   - [ ] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse
   - [ ] Text readability: background dimmed behind text blocks
   - [ ] Stats line at the bottom (`water table · drops 312 · flow +0.8 · -40 m`)
-  - [ ] Performance: render only the current (+ next) scene, pause off-screen / hidden tab, adaptive cell size + fps on phones
-  - [ ] Reduced motion → still frame + fade; no WebGL → pre-rendered still
+  - [x] Performance: one scene renders at a time, the loop stops when nothing shows (and in hidden tabs), resolution drops after 2 slow seconds · T1
+  - [x] Reduced motion → still frame + short fades · T1
+  - [ ] No WebGL → pre-rendered still
 - [ ] Interlude · Water Table: first ASCII scene (underground river of light, flows sideways; blue/teal)
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)
+- [ ] Vendor pinned Three.js into repo (for the 3D scenes; the ASCII engine doesn't need it)
 - [ ] III.1 The Seed (first 3D, pixel leaves, HTML typing) · ASCII bg: cracked rock face, light seeping
 - [ ] III.2 Crystals (skill crystals, size = honest level) · ASCII bg: crystal cave, glints
 - [ ] III.3 Roots (work skills → coding skills) · ASCII bg: glowing hanging roots, pulses

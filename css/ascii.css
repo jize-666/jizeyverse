@@ -1,0 +1,5 @@
+/* ASCII background layer (PRD §6c). Layers back to front: ASCII bg, 3D, UI, fixed HUD. */
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:100 800;font-display:swap}
+.ascii-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:#000;pointer-events:none}
+.ascii-still{position:fixed;inset:0;z-index:0;background:#000 center/cover no-repeat;opacity:0;pointer-events:none}
+.ascii-stats{position:fixed;left:max(20px,env(safe-area-inset-left));right:20px;bottom:max(16px,env(safe-area-inset-bottom));z-index:3;font:13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:#7fb6bb;white-space:pre-wrap;pointer-events:none}

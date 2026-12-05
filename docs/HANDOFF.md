@@ -12,6 +12,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 | Data source (read-only) | `portofolio-zefan-codespaces.zip` in this repo → `content/portfolio.json`, `public/assets/` (photo, garden-notes image) |
 | Extra data source (read-only) | `jize-666/web-porto` (only "Surakarta, Indonesia" is used) |
 | **Final audio** | `assets/audio/voice/closing.mp3`, `assets/audio/sfx/*.mp3`; triggers + suggested gains in `assets/audio/audio.json` |
+| ASCII engine | `js/ascii/engine.js` (+ `css/ascii.css`); dev pages in `dev/`; preview recorder `tools/preview/record.mjs` |
 | Audio tools | `tools/audio/` (`vo_an.py` analysis, `vo_pair.py`, `vo_join.sh`; `vo_fix.py` = time-stretch, **do not use**) |
 | All generation ids (round 2) | `docs/sfx-sessions.txt` (`key opt session generation`) |
 | Every VO take ever made | Artifact "The Descent — semua VO": https://claude.ai/artifact/GqwaY88E3EU8cEeVrMCVNK |
@@ -19,6 +20,8 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 | Cloud environment | personal env **"jizeyverse portfolio"**: allows `elevenlabsusercontent.com` for audio downloads |
 
 ## Rules that came from Zefan
+- **Every task ends with a preview video** (sent to Zefan) and a tick in the build checklist below. Preview frames are **clean**: no buttons (no sound toggle, replay, exit or sample-text controls); only the stats / fps line may show.
+- **ASCII is dense** ("rapet banget"), like his three reference videos: tiny, nearly square characters, no row gaps.
 - The old repos are **data only**, never design or code references.
 - The PRD comes before building; each phase ends with a review by Zefan.
 - Honest skill levels ("Basic", "Learning", "Work practice"). Never invent stats, awards, or results. The old site's numbers (28 projects etc.) are excluded on purpose.
@@ -45,11 +48,28 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 
   Processing: edge silence trimmed (tails kept), one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS, mp3 128 kbps.
 - ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
-- ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
+- 🔨 **Building the ASCII engine and the Water Table first** (Zefan, 5 Dec), before Phase 1. See the build checklist below.
+- ⏳ No other site code yet. A first draft from before the concept changed was discarded on purpose.
+
+## Build checklist (per task)
+Each task: commit, record a clean preview video, send it to Zefan, tick it here.
+Record with `node tools/preview/record.mjs <dev page> <out.mp4> <seconds> [phone|desktop] [scroll json]` (fake clock, 30 fps, phone = 390×844 @2x). Videos are not kept in git (6–9 MB each); re-record from the dev pages when needed.
+
+- [x] **T1 · ASCII engine** (5 Dec) · `js/ascii/engine.js`, `css/ascii.css`, `assets/fonts/` (JetBrains Mono, OFL)
+  - [x] Two passes in WebGL2: scene shader per character cell → glyph atlas at full resolution
+  - [x] Dense cells: 3.5 px (phone) / 4 px / 4.5 px (wide), height 1.3 × width → ~112 × 188 characters on a phone
+  - [x] Reveal from black: veil fade, then random per-cell dissolve (scrambled glyphs first), ~1.5 s; dissolve out ~0.9 s
+  - [x] `show(id)` / `hide({unveil})` return promises; a newer call cancels the older one; half-done tweens reverse in proportional time
+  - [x] Only one scene renders; the loop stops when nothing shows; fps watchdog lowers resolution after 2 slow seconds
+  - [x] Reduced motion: scene frozen, short fades
+  - [x] Dev page `dev/ascii-engine.html` (test card, loops in/out; keys S / H) · preview: `t1-ascii-engine.mp4`, phone, 8 s
+- [ ] **T2 · Water Table scene**: underground river of light, dense, stats line, pre-rendered still for no-WebGL
+- [ ] **T3 · Chapter reveal on scroll**: black → background → UI one by one; exit in reverse; fast scroll skips; scroll up replays; `chapter_change` sound
 
 ## Next steps
-1. Start **Phase 1** (engine + Act I); see CHECKLIST §2. The ASCII background engine comes at the end of Phase 2, with the Water Table.
-2. Stop for Zefan's review at the end of each phase.
+1. Finish T2 and T3 (above), then Zefan reviews the Water Table.
+2. Then **Phase 1** (engine + Act I); see CHECKLIST §2.
+3. Stop for Zefan's review at the end of each phase.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.
