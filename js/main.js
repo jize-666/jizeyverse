@@ -82,6 +82,7 @@ function start() {
     ascii.enter(section(c.id), fast);
     if (index(c.id) >= nearCore) sound.preloadEye();
     if (index(c.id) >= nearMiddle) type.preload(); // GSAP, for the text below the Water Table
+    if (index(c.id) >= index('water-table')) type.preload3d(); // Three.js, for the 3D titles from Act IV
   });
   depth.update();
   return { depth, sound };

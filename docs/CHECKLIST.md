@@ -73,10 +73,11 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] Interlude · Water Table on scroll: reveal, UI after background (in `index.html` since P1.1, driven by the depth engine since P1.2) · T3
 - [x] Transition into the Water Table: brown page glitches → empty black → abstract numbers in depth → scene; reverse going up (PRD §6d) · T4
 - [x] Text animation by depth: ink (I) → sediment (II) → bits (III) → shaft (IV) → signal (V) → gravity well (VI); GSAP from the middle down; all effects our own (PRD §6e) · T5
+- [x] Text by depth, revision: IV–VI titles as Three.js 3D particle text (shaft tunnel, signal carrier, accretion disk) · T5
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)
-- [ ] Vendor pinned Three.js into repo (for the 3D scenes; the ASCII engine doesn't need it)
+- [x] Vendor pinned Three.js into repo (0.187.0, pulled forward for the T5 revision; the ASCII engine doesn't need it)
 - [ ] ASCII engine 3D mode: a camera (position, direction) and layers at true depths, for parallax and perspective shifts (PRD §6d)
 - [ ] UI in 3D from Act III: pieces come in from depth on CSS 3D planes, tilt with the camera
 - [ ] Transition into Act III: camera push through the numbers into multi-layer parallax rock

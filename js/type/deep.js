@@ -1,18 +1,28 @@
 // Text from the middle down (Water Table → Core): GSAP (core only, vendored, loaded on the way down). Every effect
-// here is our own; GSAP only runs the tweens. The ladder gets heavier with every act (js/type/index.js):
+// here is our own; GSAP only runs the tweens and the frame clock. The ladder gets heavier with every act:
 //   III · Bedrock, "bits": the title's letters stand up out of the rock like tiles flipping over, each one a 0/1
 //        until it lands (the ASCII world's numbers turning into words); the lines below rise out of their own slots.
-//   IV · Deep, "shaft": the whole text block lies flat in the depth and swings up to face you (the perspective shift);
-//        the letters come up out of the dark at random, running through the ASCII ramp ( .:-=+*#%@) as the
-//        pressure builds before they become letters; list rows hinge up one by one.
-//   V · Abyss, "signal": a weak signal being tuned in: letters jitter sideways and skew in steps, red and blue
-//        ghosts split off and come back together, the rows are wiped in line by line while their text decodes.
-//   VI · Core, "gravity well": the letters are pulled in from everywhere in 3D (spinning, blurred, huge) and
-//        collapse into the name; a shockwave runs out from the centre; then the name keeps a slow heartbeat.
+//   From IV down the titles are 3D particle text on Three.js (js/type/glyphs3d.js: the title is drawn to a canvas,
+//   sampled into points, and each act has its own vertex shader; GSAP tweens the uniforms). The DOM title takes
+//   over once the particles have landed, so the text stays real text.
+//   IV · Deep, "shaft": a tunnel of ASCII-cell rings rushes past; the title's cells climb up the shaft with two
+//        motion-trail echoes and gather into the title, which lies flat and swings up to face you, lands with a
+//        jolt; the DOM title decodes through the ramp ( .:-=+*#%@); a headlamp sweeps down; rows hinge up, each
+//        drawing its own rule.
+//   V · Abyss, "signal": a transmission. A carrier line in red/cyan/white passes; static on it tunes into a wave,
+//        then torn bands of points snap into the letters one band at a time; the red/blue split closes; each row
+//        is typed in behind a block cursor, every letter noise first. While on screen the signal drops out now and
+//        then (a short tear of DOM bands).
+//   VI · Core, "gravity well": a tilted accretion disk of glyph dust spirals into the centre; the name's points
+//        fall in on their own spirals and land; the disk collapses into a white flash and a double shockwave ring
+//        that knocks the letters out and back; the line below is thrown out of the core letter by letter; then the
+//        name keeps a heartbeat inside a faint halo of orbiting dust.
+//   Without WebGL (or Three.js) the deep titles fall back to a plain decode.
 // Reduced motion: each block only fades in. A fast skip shows the text at once.
 import { split } from './split.js';
+import { glyphs3d } from './glyphs3d.js';
 
-const BITS = '01', RAMP = ' .:-=+*#%@', NOISE = '#%&@$*+=<>/\\|~^';
+const BITS = '01', RAMP = ' .:-=+*#%@', NOISE = '#%&@$*+=<>/\\|~^', CORE = '@%#*+=-:.';
 const R = (a, b) => a + Math.random() * (b - a);
 
 // glyph decode, ours: each letter shows glyphs from `set` between its start and its lock time, then itself.
@@ -36,6 +46,7 @@ function decoder(gsap, chars, { set, starts, locks, ramp = false, rate = 18 }) {
   return gsap.to(proxy, { t: end, duration: end, ease: 'none', onUpdate: draw, onComplete: draw });
 }
 
+// ---------------- III · Bedrock ----------------
 function bedrock(gsap, el) {
   const h = el.querySelector('h2'), body = [...el.querySelectorAll('p, li')];
   const st = split(h, { chars: true }), sb = body.map(e => split(e, { mask: true }));
@@ -50,91 +61,243 @@ function bedrock(gsap, el) {
   return { tl, splits: [st, ...sb] };
 }
 
-function shaft(gsap, el) {
+// the title handed to the 3D particle text (js/type/glyphs3d.js); the page title hides until the points land
+function title3d(gsap, THREE, el, h, mode, color) {
+  const st = split(h, { chars: true });
+  if (!THREE) return { st, g: null };
+  let g = null;
+  try { g = glyphs3d(THREE, { el, h, mode, color }); } catch { g = null; }
+  if (!g || !g.count) { g?.dispose(); return { st, g: null }; }
+  h.style.opacity = 0;
+  const tick = time => g.render(time);
+  gsap.ticker.add(tick);
+  return { st, g, stop: () => { gsap.ticker.remove(tick); g.dispose(); } };
+}
+// no WebGL: the title still decodes in, plainly
+function plainTitle(gsap, tl, cs, set) {
+  tl.from(cs, { opacity: 0, yPercent: 40, duration: .6, ease: 'power3.out', stagger: .03 }, 0);
+  tl.add(decoder(gsap, cs, { set, starts: cs.map(() => 0), locks: cs.map((_, i) => .3 + i * .04), ramp: true }), 0);
+}
+
+// ---------------- IV · Deep ----------------
+function shaft(gsap, el, THREE) {
   const h = el.querySelector('h2'), rows = [...el.querySelectorAll('li')], ps = [...el.querySelectorAll('p')];
-  const st = split(h, { chars: true }), sp = ps.map(e => split(e, { mask: true })), sr = rows.map(e => split(e, { mask: true }));
+  const T = title3d(gsap, THREE, el, h, 'shaft', '#9fd0d0');
+  const sp = ps.map(e => split(e, { mask: true }));
+  const sb = rows.map(r => [...r.querySelectorAll('b')].map(b => split(b, { chars: true })));
+  const ss = rows.map(r => [...r.querySelectorAll('span')].map(s => split(s, { mask: true })));
+  const rules = rows.map(r => { const x = document.createElement('tx-rule'); r.append(x); r.classList.add('tx-row'); return x; });
+  const sweep = document.createElement('tx-sweep'); el.append(sweep);
   const tl = gsap.timeline();
-  tl.from(el, { rotationX: 62, z: -320, y: 90, transformPerspective: 900, transformOrigin: '50% 100%', duration: 1.7, ease: 'expo.out', clearProps: 'transform' }, 0);
-  const starts = st.chars.map(() => R(0, .55)), dur = .9;
-  st.chars.forEach((c, i) => tl.from(c, { z: -900, opacity: 0, transformPerspective: 700, duration: dur, ease: 'expo.out' }, starts[i]));
-  tl.add(decoder(gsap, st.chars, { set: RAMP, starts, locks: starts.map(s => s + .75), ramp: true }), 0);
-  let at = .55;
-  for (const s of sp) for (const row of s.lines()) { tl.from(row.map(w => w.firstChild), { yPercent: 110, duration: .6, ease: 'power3.out', stagger: .012 }, at); at += .07; }
+  const LAND = 2.45;
+  if (T.g) {
+    const { u, group } = T.g;
+    // the points climb the shaft while the block they land in swings up from lying flat, and comes forward
+    tl.fromTo(u.uP, { value: 0 }, { value: 1.45, duration: LAND, ease: 'power1.in' }, 0);
+    // the drop: rings of cells rush past (the shaft's walls), braking hard as the block lands
+    tl.fromTo(u.uWall, { value: 0 }, { value: 1, duration: .4 }, 0);
+    tl.fromTo(u.uRun, { value: 0 }, { value: u.uDeep.value * 2.2, duration: LAND + .3, ease: 'power3.out' }, 0);
+    tl.to(u.uWall, { value: 0, duration: .6, ease: 'power2.inOut' }, LAND - .55);
+    tl.fromTo(group.rotation, { x: -1.3 }, { x: 0, duration: LAND - .1, ease: 'expo.inOut' }, .1);
+    tl.fromTo(group.position, { z: -700 }, { z: 0, duration: LAND - .1, ease: 'expo.inOut' }, .1);
+    tl.to(group.position, { keyframes: [{ y: '-=7', duration: .06 }, { y: '+=11', duration: .07 }, { y: '-=4', duration: .08 }] }, LAND);
+    // the page title takes over: its letters run the ASCII ramp once more as the points fade
+    tl.to(h, { opacity: 1, duration: .5, ease: 'power1.out' }, LAND + .15);
+    tl.add(decoder(gsap, T.st.chars, { set: RAMP, starts: T.st.chars.map(() => 0), locks: T.st.chars.map((_, i) => .1 + i * .025), ramp: true }), LAND + .15);
+    tl.to(u.uFade, { value: 0, duration: .7, ease: 'power1.in' }, LAND + .2);
+    tl.add(() => T.stop(), LAND + 1);
+  } else plainTitle(gsap, tl, T.st.chars, RAMP);
+  // the landing jolt runs through the whole block
+  tl.to(el, { keyframes: [{ y: 6, duration: .06 }, { y: -3, duration: .07 }, { y: 0, duration: .1 }], clearProps: 'transform' }, LAND);
+  // paragraphs: line by line out of their slots
+  let at = LAND - .7;
+  for (const s of sp) for (const row of s.lines()) { tl.from(row.map(x => x.firstChild), { yPercent: 115, duration: .6, ease: 'power3.out', stagger: .012 }, at); at += .07; }
+  // the rows: floors passing — each hinges up, draws its rule, its name decodes, its lines rise
   rows.forEach((r, i) => {
-    tl.from(r, { rotationX: -80, z: -120, opacity: 0, transformPerspective: 600, transformOrigin: '50% 0%', duration: .8, ease: 'back.out(1.6)', clearProps: 'transform' }, .6 + i * .13);
-    tl.from(sr[i].inner, { yPercent: 110, duration: .5, ease: 'power3.out', stagger: .02 }, .7 + i * .13);
+    const t0 = LAND - .8 + i * .22;
+    tl.from(r, { rotationX: -100, z: -160, opacity: 0, transformPerspective: 700, transformOrigin: '50% 0%', duration: .9, ease: 'back.out(1.4)' }, t0);
+    tl.fromTo(rules[i], { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.inOut' }, t0 + .05);
+    for (const s of sb[i]) tl.add(decoder(gsap, s.chars, { set: RAMP, starts: s.chars.map((_, j) => j * .012), locks: s.chars.map((_, j) => .25 + j * .02), ramp: true }), t0 + .1);
+    for (const s of ss[i]) tl.from(s.inner, { yPercent: 115, duration: .55, ease: 'power3.out', stagger: .01 }, t0 + .25);
   });
-  return { tl, splits: [st, ...sp, ...sr] };
+  // a headlamp sweeps down over the block once it stands
+  tl.fromTo(sweep, { yPercent: -60, opacity: 1 }, { yPercent: 260, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, LAND + .2);
+  tl.set(sweep, { opacity: 0 }, LAND + 1.5);
+  if (rules.length) tl.to(rules, { opacity: .35, duration: .6 }, LAND + 1.2);
+  return {
+    tl, splits: [T.st, ...sp, ...sb.flat(), ...ss.flat()],
+    cleanup() {
+      T.stop?.(); h.style.opacity = '';
+      rules.forEach(x => x.remove()); sweep.remove();
+      rows.forEach(r => { r.classList.remove('tx-row'); gsap.set(r, { clearProps: 'transform,opacity' }); });
+    }
+  };
 }
 
-function signal(gsap, el) {
+// ---------------- V · Abyss ----------------
+// a torn copy of the title: clones laid exactly over it, each showing one horizontal strip
+function bands(h, el, n) {
+  return Array.from({ length: n }, (_, k) => {
+    const b = h.cloneNode(true);
+    b.removeAttribute('data-i18n'); b.setAttribute('aria-hidden', 'true'); b.className = 'tx-band';
+    Object.assign(b.style, { left: `${h.offsetLeft}px`, top: `${h.offsetTop}px`, width: `${h.offsetWidth}px`, opacity: '',
+      clipPath: `inset(${(k / n * 100).toFixed(2)}% 0 ${(100 - (k + 1) / n * 100).toFixed(2)}% 0)` });
+    b.style.setProperty('--tint', k % 2 ? '40,220,255' : '255,40,80');
+    el.append(b); return b;
+  });
+}
+function signal(gsap, el, THREE) {
   const h = el.querySelector('h2'), rows = [...el.querySelectorAll('li')];
-  const st = split(h, { chars: true }), sr = rows.map(e => split(e, { chars: true }));
+  const T = title3d(gsap, THREE, el, h, 'signal', '#e9f7f6');
+  const sr = rows.map(r => split(r, { chars: true }));
   const tl = gsap.timeline();
-  h.classList.add('tx-rgb');
-  tl.fromTo(h, { '--split': 12 }, { '--split': 0, duration: 1.6, ease: 'steps(9)' }, 0);
-  const starts = st.chars.map(() => R(0, .5));
-  st.chars.forEach((c, i) => tl.fromTo(c, { x: R(-46, 46), skewX: R(-50, 50), opacity: 0 },
-    { x: 0, skewX: 0, opacity: 1, duration: .8, ease: 'steps(7)' }, starts[i]));
-  tl.add(decoder(gsap, st.chars, { set: NOISE, starts, locks: starts.map(s => s + .8), rate: 26 }), 0);
-  rows.forEach((r, i) => {
-    const at = .7 + i * .22, cs = sr[i].chars;
-    tl.fromTo(r, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'steps(12)', clearProps: 'clipPath' }, at);
-    tl.add(decoder(gsap, cs, { set: NOISE, starts: cs.map(() => 0), locks: cs.map((_, j) => .25 + j * .018), rate: 30 }), at);
+  const LOCK = 2.75;
+  if (T.g) {
+    const { u } = T.g, sp = { v: 12 };
+    // static on the carrier, tuned down to a clean wave, then the letters jump up out of it band by band
+    tl.to(u.uAmp, { value: 34, duration: .8, ease: 'power2.out' }, 0);
+    tl.to(u.uNoise, { value: 0, duration: .7, ease: 'power2.inOut' }, .8);
+    tl.to(u.uTune, { value: 1, duration: .7, ease: 'power2.inOut' }, .8);
+    tl.fromTo(u.uSnap, { value: 0 }, { value: 1.06, duration: 1.25, ease: 'none' }, 1.5);
+    tl.fromTo(u.uTear, { value: 1 }, { value: 0, duration: 1.25, ease: 'steps(8)' }, 1.5);
+    u.split(sp.v);
+    tl.to(sp, { v: 0, duration: 1.2, ease: 'steps(10)', onUpdate: () => u.split(sp.v) }, 1.55);
+    // the page title takes over, its red/blue ghosts still settling
+    h.classList.add('tx-rgb');
+    tl.set(h, { opacity: 1 }, LOCK);
+    tl.fromTo(h, { '--split': 6 }, { '--split': 0, duration: .6, ease: 'steps(6)' }, LOCK);
+    tl.to(u.uFade, { value: 0, duration: .35, ease: 'steps(4)' }, LOCK);
+    tl.add(() => { T.stop(); h.classList.remove('tx-rgb'); }, LOCK + .65);
+  } else plainTitle(gsap, tl, T.st.chars, NOISE);
+  // the rows: typed in behind a block cursor, each letter noise first
+  const cur = document.createElement('tx-cur'); cur.setAttribute('aria-hidden', 'true'); el.append(cur);
+  gsap.set(cur, { opacity: 0 });
+  const eb = el.getBoundingClientRect();
+  let at = LOCK - .35;
+  sr.forEach(sp => {
+    const cs = sp.chars, per = .022, rect = cs.map(c => c.getBoundingClientRect());
+    gsap.set(cs, { opacity: 0 });
+    const t0 = at, dur = cs.length * per, p = { i: 0 };
+    tl.set(cur, { opacity: 1 }, t0);
+    tl.to(p, { i: cs.length, duration: dur, ease: 'none', onUpdate() {
+      const n = Math.floor(p.i);
+      for (let j = 0; j < cs.length; j++) cs[j].style.opacity = j < n ? 1 : 0;
+      const r = rect[Math.min(cs.length - 1, n)];
+      cur.style.transform = `translate(${(r.left - eb.left + (n >= cs.length ? r.width : 0)).toFixed(1)}px,${(r.top - eb.top).toFixed(1)}px)`;
+      cur.style.height = `${r.height.toFixed(1)}px`;
+    } }, t0);
+    tl.add(decoder(gsap, cs, { set: NOISE, starts: cs.map((_, j) => j * per), locks: cs.map((_, j) => j * per + .16), rate: 30 }), t0);
+    at += dur + .12;
   });
-  tl.add(() => h.classList.remove('tx-rgb'));
-  return { tl, splits: [st, ...sr] };
+  tl.to(cur, { keyframes: [{ opacity: 0, duration: .01 }, { opacity: 1, duration: .01, delay: .25 }, { opacity: 0, duration: .01, delay: .25 }] }, at);
+  // while on screen the signal drops out now and then: a short tear of the title
+  let idle = null;
+  const tear = () => {
+    const bs = bands(h, el, 3 + (Math.random() * 3 | 0));
+    h.style.visibility = 'hidden';
+    const t = gsap.timeline({ onComplete: () => { bs.forEach(b => b.remove()); h.style.visibility = ''; } });
+    bs.forEach(b => t.fromTo(b, { x: R(-46, 46), '--split': R(3, 8) }, { x: 0, '--split': 0, duration: R(.12, .28), ease: 'steps(3)' }, 0));
+    idle = gsap.delayedCall(R(2.6, 4.8), tear);
+  };
+  tl.add(() => { idle = gsap.delayedCall(R(1.6, 2.6), tear); });
+  return {
+    tl, splits: [T.st, ...sr], keep: true,
+    kill() { idle?.kill(); },
+    cleanup() {
+      T.stop?.(); cur.remove(); h.style.opacity = ''; h.style.visibility = ''; h.classList.remove('tx-rgb');
+      el.querySelectorAll('.tx-band').forEach(b => b.remove());
+    }
+  };
 }
 
-function core(gsap, el) {
+// ---------------- VI · Core ----------------
+function core(gsap, el, THREE) {
   const h = el.querySelector('h2'), ps = [...el.querySelectorAll('p')], link = el.querySelector('a');
   const tl = gsap.timeline(), splits = [];
+  if (!h) { // VI.2: the way back up; letters pulled up out of the core one by one
+    if (link) {
+      const s = split(link, { chars: true }), cs = s.chars; splits.push(s);
+      tl.from(link, { opacity: 0, scale: .6, duration: .8, ease: 'expo.out', clearProps: 'transform,opacity' }, 0);
+      tl.from(cs, { yPercent: 260, scale: 0, rotationZ: () => R(-120, 120), opacity: 0, duration: 1.1, ease: 'back.out(2)', stagger: { each: .045, from: 'edges' } }, .2);
+      tl.add(decoder(gsap, cs, { set: CORE, starts: cs.map(() => 0), locks: cs.map((_, j) => .7 + j * .03), ramp: true }), .2);
+    }
+    return { tl, splits };
+  }
+  const T = title3d(gsap, THREE, el, h, 'core', getComputedStyle(h).color); splits.push(T.st);
+  const cs = T.st.chars;
+  const sr = el.parentElement.getBoundingClientRect(), hb = h.getBoundingClientRect();
+  const C = { x: hb.left + hb.width / 2, y: hb.top + hb.height / 2 };
+  const sp = ps.map(p => split(p, { chars: true })); splits.push(...sp);
+  const pslots = sp.map(s => s.chars.map(c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }));
+  const cslots = cs.map(c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const LAND = 2.9;
   let beat = null;
-  if (h) {
-    const st = split(h, { chars: true }); splits.push(st);
-    const W = innerWidth, H = innerHeight, cs = st.chars;
-    tl.from(cs, {
-      x: () => R(-.55, .55) * W, y: () => R(-.45, .45) * H, z: () => R(-1600, 450),
-      rotationX: () => R(-360, 360), rotationY: () => R(-360, 360), rotationZ: () => R(-180, 180),
-      scale: 3, opacity: 0, filter: 'blur(14px)', transformPerspective: 800,
-      duration: 2.2, ease: 'expo.inOut', stagger: { each: .07, from: 'random' }
-    }, 0);
-    const span = 2.2 + .07 * cs.length;
-    tl.add(decoder(gsap, cs, { set: '@%#*+=-:.', starts: cs.map(() => 0), locks: cs.map(() => R(span * .6, span * .9)), ramp: true }), 0);
-    const col = getComputedStyle(h).color;
-    tl.to(cs, { scale: 1.4, color: '#fff', duration: .16, ease: 'power2.out', stagger: { each: .05, from: 'center' } }, span);
-    tl.to(cs, { scale: 1, color: col, duration: .6, ease: 'elastic.out(1,.4)', stagger: { each: .05, from: 'center' }, clearProps: 'color,filter' }, span + .16);
-    // the heartbeat: two quick beats, a rest; it runs while the chapter is on screen
-    tl.add(() => {
-      beat = gsap.timeline({ repeat: -1, repeatDelay: 1.3 })
-        .to(cs, { scale: 1.07, duration: .11, ease: 'power1.out', stagger: { each: .015, from: 'center' } })
-        .to(cs, { scale: 1, duration: .25, ease: 'power2.in', stagger: { each: .015, from: 'center' } })
-        .to(cs, { scale: 1.05, duration: .1, ease: 'power1.out', stagger: { each: .015, from: 'center' } })
-        .to(cs, { scale: 1, duration: .4, ease: 'power2.in', stagger: { each: .015, from: 'center' } });
-    });
-  }
-  ps.forEach((p, k) => {
-    const s = split(p, { chars: true }), cs = s.chars; splits.push(s);
-    const at = 1.4 + k * .3;
-    tl.from(cs, { opacity: 0, filter: 'blur(6px)', duration: .6, ease: 'power2.out', stagger: { each: .02, from: 'center' }, clearProps: 'filter' }, at);
-    tl.add(decoder(gsap, cs, { set: '@%#*+=-:.', starts: cs.map(() => 0), locks: cs.map((_, j) => .4 + Math.abs(j - cs.length / 2) * .03), ramp: true }), at);
+  if (T.g) {
+    const { u, camera } = T.g;
+    // the camera drifts around the disk until the letters land, then settles square on
+    const cam = { k: 1 };
+    const drift = time => { camera.position.x = Math.sin(time * .5) * 60 * cam.k; camera.position.y = 40 * cam.k; camera.lookAt(0, 0, 0); };
+    gsap.ticker.add(drift);
+    T.stopDrift = () => gsap.ticker.remove(drift);
+    tl.to(u.uDisk, { value: 1, duration: .9, ease: 'power2.out' }, 0);
+    tl.fromTo(u.uP, { value: 0 }, { value: 2.85, duration: LAND, ease: 'none' }, 0);
+    tl.fromTo(u.uFall, { value: 1 }, { value: .04, duration: LAND - .3, ease: 'power3.in' }, .3);
+    tl.to(cam, { k: 0, duration: LAND, ease: 'power2.inOut' }, 0);
+    // collapse: the disk is swallowed, a white flash, the shockwave ring
+    tl.to(u.uDisk, { value: 0, duration: .2, ease: 'power2.in' }, LAND - .15);
+    tl.fromTo(u.uFlash, { value: 0 }, { keyframes: [{ value: 1, duration: .07 }, { value: 0, duration: .75, ease: 'power2.out' }] }, LAND);
+    tl.fromTo(u.uShock, { value: 0 }, { value: 1, duration: 1.2, ease: 'power2.out' }, LAND);
+    tl.to(u.uLand, { value: 1, duration: .6 }, LAND);
+    // the page name takes over (crisp), the points stay behind it as its glow
+    tl.set(h, { opacity: 1 }, LAND + .02);
+    tl.to(u.uFade, { value: .5, duration: .8 }, LAND + .3);
+    // afterwards the dust comes back as a slow halo around the name
+    tl.to(u.uHalo, { value: 1, duration: 1.6, ease: 'power1.inOut' }, LAND + .5);
+    T.beatU = u.uBeat;
+  } else plainTitle(gsap, tl, cs, CORE);
+  // the shockwave knocks the page letters out and back
+  const col = getComputedStyle(h).color;
+  tl.to(cs, { x: i => (cslots[i].x - C.x) * .2 + R(-4, 4), y: i => (cslots[i].y - C.y) * .6 + R(-10, 10), scale: 1.45, color: '#fff', duration: .1, ease: 'power3.out' }, LAND + .02);
+  tl.to(cs, { x: 0, y: 0, scale: 1, color: col, duration: 1.1, ease: 'elastic.out(1.1,.32)', stagger: { each: .025, from: 'center' } }, LAND + .12);
+  tl.to(el, { keyframes: [{ x: 7, y: -5, duration: .04 }, { x: -6, y: 4, duration: .05 }, { x: 3, y: -2, duration: .05 }, { x: 0, y: 0, duration: .08 }] }, LAND);
+  // the line below is thrown out of the core, letter by letter, decoding as it lands
+  sp.forEach((s, k) => {
+    const c2 = s.chars, sl = pslots[k], at = LAND + .25 + k * .3;
+    tl.from(c2, {
+      x: j => C.x - sl[j].x, y: j => C.y - sl[j].y, scale: 0, rotationZ: () => R(-200, 200), opacity: 0, filter: 'blur(5px)',
+      duration: 1.1, ease: 'expo.out', stagger: { each: .018, from: 'center' }, clearProps: 'filter'
+    }, at);
+    tl.add(decoder(gsap, c2, { set: CORE, starts: c2.map(() => 0), locks: c2.map((_, j) => .5 + Math.abs(j - c2.length / 2) * .02), ramp: true }), at);
   });
-  if (link) {
-    const s = split(link, { chars: true }), cs = s.chars; splits.push(s);
-    tl.from(cs, { yPercent: 140, rotationZ: () => R(-120, 120), scale: 0, opacity: 0, duration: 1, ease: 'back.out(2)', stagger: { each: .04, from: 'edges' } }, .2);
-    tl.add(decoder(gsap, cs, { set: BITS, starts: cs.map(() => 0), locks: cs.map((_, j) => .7 + j * .03), rate: 24 }), .2);
-  }
-  return { tl, splits, kill: () => beat?.kill(), keep: true };
+  // the heartbeat: two beats and a rest, the name and its particles swell together
+  tl.add(() => {
+    const b = { v: 0 }, set = () => { if (T.beatU) T.beatU.value = b.v; };
+    beat = gsap.timeline({ repeat: -1, repeatDelay: 1.25 })
+      .to(cs, { scale: 1.08, duration: .11, ease: 'power1.out', stagger: { each: .015, from: 'center' } }, 0)
+      .to(b, { v: 1, duration: .11, ease: 'power1.out', onUpdate: set }, 0)
+      .to(cs, { scale: 1, duration: .25, ease: 'power2.in', stagger: { each: .015, from: 'center' } }, .14)
+      .to(b, { v: 0, duration: .25, ease: 'power2.in', onUpdate: set }, .14)
+      .to(cs, { scale: 1.05, duration: .1, ease: 'power1.out', stagger: { each: .015, from: 'center' } }, .42)
+      .to(b, { v: .7, duration: .1, ease: 'power1.out', onUpdate: set }, .42)
+      .to(cs, { scale: 1, duration: .4, ease: 'power2.in', stagger: { each: .015, from: 'center' } }, .55)
+      .to(b, { v: 0, duration: .4, ease: 'power2.in', onUpdate: set }, .55);
+  }, LAND + 1.4);
+  return {
+    tl, splits, keep: true,
+    kill() { beat?.kill(); },
+    cleanup() { T.stopDrift?.(); T.stop?.(); h.style.opacity = ''; gsap.set(el, { clearProps: 'x,y,transform' }); }
+  };
 }
 
 const FX = { 3: bedrock, 4: shaft, 5: signal, 6: core };
 
-export function deep(gsap, { reducedMotion = false } = {}) {
+export function deep(gsap, { reducedMotion = false, three = () => null } = {}) {
   const live = new Map();
   function end(el) {
     const a = live.get(el); if (!a) return;
     live.delete(el);
     a.kill?.(); a.tl.kill();
+    a.cleanup?.();
     a.splits.forEach(s => s.revert());
     el.classList.remove('tx-wait');
     el.querySelectorAll('.tx-rgb').forEach(e => e.classList.remove('tx-rgb'));
@@ -150,7 +313,7 @@ export function deep(gsap, { reducedMotion = false } = {}) {
         const tl = gsap.timeline({ delay: delay / 1000 }).from(el.children, { opacity: 0, duration: .5, stagger: .1, clearProps: 'opacity' });
         live.set(el, { tl, splits: [] }); return;
       }
-      const a = fx(gsap, el);
+      const a = fx(gsap, el, three());
       a.tl.delay(delay / 1000);
       if (!a.keep) a.tl.eventCallback('onComplete', () => end(el));
       live.set(el, a);

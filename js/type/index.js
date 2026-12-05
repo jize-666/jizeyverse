@@ -3,12 +3,19 @@
 //   Acts I–II (above the middle):  js/type/shallow.js, plain JS: ink (I), sediment (II).
 //   Water Table → Core (middle down): js/type/deep.js on GSAP: bits (III), shaft (IV), signal (V), gravity well (VI).
 // GSAP (vendor/gsap/gsap.min.js, 3.15.1, core only) is fetched on the way down (from II.6 on), so the shallow
-// acts never load it. The deep chapters' text is revealed by js/ascii/chapters.js, which calls reveal()/hide().
+// acts never load it. From Act IV the titles are 3D particle text on Three.js (js/type/glyphs3d.js), fetched
+// from the Water Table on. The deep chapters' text is revealed by js/ascii/chapters.js, which calls reveal()/hide().
 import { shallow } from './shallow.js';
 import { deep } from './deep.js';
 
 const SRC = new URL('../../vendor/gsap/gsap.min.js', import.meta.url).href;
-let loading = null;
+const THREE_SRC = new URL('../../vendor/three/three.module.js', import.meta.url).href;
+let loading = null, threeLoading = null, THREE = null;
+// Three.js (vendor/three, 0.187.0) for the 3D particle titles from Act IV down; fetched on the way down too.
+// Without WebGL the titles fall back to a plain decode.
+export function loadThree() {
+  return threeLoading ??= import(THREE_SRC).then(m => (THREE = m)).catch(() => null);
+}
 export function loadGsap() {
   if (window.gsap) return Promise.resolve(window.gsap);
   return loading ??= new Promise((res, rej) => {
@@ -26,16 +33,21 @@ export function createType({ chapters, section, reducedMotion = matchMedia('(pre
   const near = shallow(top, { reducedMotion });
   const actOf = new Map(chapters.map(c => [c.id, c.act]));
   let fx = null;
-  const ready = () => loadGsap().then(g => (fx ??= deep(g, { reducedMotion })));
+  const ready = () => loadGsap().then(g => (fx ??= deep(g, { reducedMotion, three: () => THREE })));
   return {
     preload() { ready().catch(() => {}); },
+    preload3d() { if (!reducedMotion) loadThree(); },
     // a [data-reveal] piece of a deep chapter is fading in; delay (ms) = when its turn comes
     reveal(el, { fast = false, delay = 0 } = {}) {
       const act = actOf.get(el.closest('section')?.id) ?? 3;
-      if (fx) { fx.play(el, act, { fast, delay }); return; }
+      const need3d = act >= 4 && !reducedMotion && !fast;
+      if (fx && (!need3d || THREE)) { fx.play(el, act, { fast, delay }); return; }
       if (fast) return;
-      el.classList.add('tx-wait'); // keep the plain text out of sight until GSAP is here
-      ready().then(f => f.play(el, act, { delay })).catch(() => el.classList.remove('tx-wait'));
+      el.classList.add('tx-wait'); // keep the plain text out of sight until GSAP (and Three.js) are here
+      const t0 = performance.now();
+      Promise.all([ready(), need3d ? loadThree() : null])
+        .then(([f]) => f.play(el, act, { delay: Math.max(0, delay - (performance.now() - t0)) }))
+        .catch(() => el.classList.remove('tx-wait'));
     },
     hide(el) { fx?.end(el); el.classList.remove('tx-wait'); },
     setLang() { near.setLang(); fx?.endAll(); }

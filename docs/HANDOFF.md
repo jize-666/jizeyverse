@@ -53,7 +53,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
-- ✅ **T5 · Text animation by depth** (Zefan asked, 5 Dec): ink → sediment → bits → shaft → signal → gravity well; GSAP from the middle down. Below.
+- ✅ **T5 · Text animation by depth** (Zefan asked, 5 Dec): ink → sediment → bits → shaft → signal → gravity well; GSAP from the middle down; IV–VI titles as Three.js 3D particles (revision). Below.
 - 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.7 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
@@ -132,6 +132,14 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Shallow chapters play when their copy is on screen and reset once the chapter has left, so they play again on the way back; deep chapters play as their text comes in after the background (js/ascii/chapters.js) and end when it goes
   - [x] Screen readers get the whole text (aria-label) while it is split; EN/ID mid-animation ends the animation with the new text shown; reduced motion: no movement above the middle, a plain fade below; fast skips show the text at once
   - [x] Preview: `t5-type-by-depth.mp4` (30 s, phone, with sound: I.1 → I.2 → II.1/II.2 → jump III.1 → IV.1 → V.1 → VI.1; the jumps go through the journey-map path, so each one clicks)
+  - [x] **Revision, IV–VI in 3D** (Zefan, 5 Dec: "IV deep – VI core masih kurang, jangan malas"; "maksud gw animasi textnya, jika gsap kurang, gunakan three js") · `js/type/glyphs3d.js`, `vendor/three/` (0.187.0)
+    - [x] The deep titles are now particle text on Three.js: the title is drawn to a canvas at its page position, sampled into points (fewer on phones), and each act has its own vertex shader; GSAP tweens the uniforms; the camera is set so z = 0 matches page pixels, so the particles land exactly on the DOM title, which then takes over (real text stays)
+    - [x] IV shaft: a tunnel of ASCII-cell rings rushes past; the title's cells climb the shaft with two motion-trail echoes, gather, swing up and land with a jolt; the walls fade; the headlamp sweep and hinged rows stay
+    - [x] V signal: an RGB carrier line, static that tunes into a wave, torn bands snapping into the letters, the red/blue split closing; rows typed behind a cursor; idle tears
+    - [x] VI core: a tilted accretion disk of glyph dust spirals in, the name's points fall in on spirals, a white flash and a double shockwave ring, letters knocked out and back, the line thrown out of the core, then a heartbeat inside a faint halo
+    - [x] Three.js is fetched from the Water Table on (with GSAP), only when the act needs it; the text waits hidden until both are there; one renderer per title, disposed (context released) when the chapter ends; no WebGL or reduced motion → the plain decode / fade
+    - [x] Note: Three ships as the unminified module build (minifying it in this sandbox was not allowed); it is lazy, so the top of the site never loads it
+    - [x] Preview: `t5-type-by-depth-v2.mp4` (30 s, phone, with sound: I.1 → I.2 → II.2 → III.1 → IV.1 → V.1 → VI.1)
 
 - [x] **P2.1 · II.1 The Crack** (5 Dec) · `js/crack.js`, `#crack` in `index.html` / `css/site.css` · the transition into Act II (PRD §6d)
   - [x] The white page carries on as a sheet of paper (a tall section with a sticky stage, 260svh); the I.3 hairline runs down into it

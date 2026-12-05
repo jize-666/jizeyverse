@@ -183,16 +183,16 @@ Every time the journey **enters a new act** (or interlude) it gets its own trans
 - A fast scroll or a jump (journey map, skip to contact) skips the slow parts; reduced motion: short fades only.
 
 ## 6e. Text animation by depth (Zefan, 5 Dec 2026)
-Text gets livelier the deeper it is: **minimal at the surface, maximal at the Core**, one effect per act, each fitting its layer. Every effect is our own (Zefan: no ready-made ones). Acts I–II use plain JS; **from the middle (the Water Table) down, text animation runs on GSAP** (core, vendored).
+Text gets livelier the deeper it is: **minimal at the surface, maximal at the Core**, one effect per act, each fitting its layer. Every effect is our own (Zefan: no ready-made ones). Acts I–II use plain JS; **from the middle (the Water Table) down, text animation runs on GSAP** (core, vendored); **from Act IV down the titles are 3D particle text on Three.js** (Zefan: "jika gsap kurang, gunakan three js").
 
 | Act | Effect |
 |---|---|
 | I · Surface | Ink: lines settle out of a soft blur (basic on purpose) |
 | II · Soil | Sediment: title words drop in crooked and settle; the meta line packs together; the rest comes in layer by layer |
 | III · Bedrock | Bits: letters flip up as 0/1 tiles and land as letters; lines rise out of their slots |
-| IV · Deep | Shaft: the text block swings up out of the depth (perspective shift); letters run through the ASCII ramp; rows hinge up |
-| V · Abyss | Signal: letters tuned in (stepped jitter and skew, red/blue split); rows wipe in and decode |
-| VI · Core | Gravity well: letters pulled in from everywhere in 3D, a shockwave, then a heartbeat |
+| IV · Deep | Shaft (3D particles): a tunnel of ASCII-cell rings; the title's cells climb the shaft with motion trails and gather into the title, which swings up to face you and lands with a jolt; headlamp sweep; rows hinge up |
+| V · Abyss | Signal (3D particles): an RGB carrier line; static tunes into a wave; torn bands snap into the letters; the red/blue split closes; rows typed behind a cursor; the signal tears now and then |
+| VI · Core | Gravity well (3D particles): a tilted accretion disk spirals in; the name's points fall in on spirals; flash, double shockwave ring knocks the letters out and back; the line is thrown out of the core; heartbeat in a halo |
 
 ## 7. Content & data sources
 | Data | Source |
@@ -209,6 +209,7 @@ Text gets livelier the deeper it is: **minimal at the surface, maximal at the Co
 ## 8. Technical approach
 - Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
 - **GSAP** (3.15.1, core only, vendored into the repo, loaded on the way down) for the text animation from the Water Table down (§6e).
+- **Three.js** 0.187.0 is vendored (`vendor/three/`, the unminified ES module build, ~420 KB gzipped) and loaded from the Water Table on, first for the Act IV–VI particle titles (§6e).
 - **Three.js** (pinned version, vendored into the repo) for the Act III–VI scenes; custom GLSL shaders for the ASCII pass and the eye.
 - **One ASCII engine** (`js/ascii/engine.js`, plain WebGL2, no Three.js) for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal runs in steps: empty black, abstract numbers (0–1), then a per-character random threshold against the scene's 0–1 progress value. From Act III down the scenes become real 3D (a camera with position and direction, layers at true depths) for the §6d transitions; the UI gets CSS 3D (perspective, `translateZ`) to match. The page-to-ASCII glitch is `js/glitch.js`. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
 - Scroll drives one global `depth` value (0–1) that every layer reads.
