@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅) · Phase 3 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -48,7 +48,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [~] Zefan review ✋
 
 ## 3. Phase 2 — Act II (Soil)
-- [ ] II.1 The Crack (page tears, fall into soil) · the transition into Act II (PRD §6d)
+- [x] II.1 The Crack (page tears, fall into soil) · the transition into Act II (PRD §6d) · P2.1
 - [ ] II.2 Burjo 2021 (night stall, day/night toggle)
 - [ ] II.3 J&T 2024 (package-sorting mini-game, skippable)
 - [ ] II.4 Little Tiam (scroll ladder, coffee pour)

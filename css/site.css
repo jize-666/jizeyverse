@@ -111,7 +111,14 @@ main{display:block}
 .pairs b{display:block}
 .pairs span{display:block;opacity:.82}
 .note{font-size:14px;opacity:.75}
-#crack{background:#6a4c35}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
+#crack{background:#6a4c35}
+/* II.1 The Crack: a tall section with a sticky stage; the canvas is the paper and the soil behind it */
+#crack{height:260svh}
+.crack-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center;box-sizing:border-box;padding:110px 44px 96px 24px;color:#f1e6d8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.crack-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.crack-copy{position:relative;opacity:0;text-shadow:0 1px 12px rgba(20,10,4,.7)}
+.crack-copy h2{font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px}
+.crack-copy p{margin:0}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
 #garden{background:#473224}#still{background:#3f2d20}#ledger{background:#38281d}#fossils{background:#31231a}
 
 /* --- From the Water Table down: transparent sections over the ASCII background --- */

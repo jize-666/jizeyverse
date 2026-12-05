@@ -1,6 +1,8 @@
 // Records a dev page into an mp4 preview, frame by frame on a fake clock, so the video plays at true speed
 // however slow the renderer is. Usage:
-//   node tools/preview/record.mjs <page path> <out.mp4> <seconds> [phone|desktop] [actions json]
+//   node tools/preview/record.mjs <page path> <out.mp4> <seconds> [phone|tall|desktop] [actions json]
+// phone (default) = 9:16, 360×640 CSS px at 2× → 720×1280; tall = 390×844; desktop = 1280×720.
+// Zefan's rule for task previews (5 Dec): 9:16, 15–30 s, compressed (CRF 28, ≤ 2.5 Mbit/s, AAC 96k).
 // Frames are clean: whatever the page shows, so dev pages carry no buttons (Zefan: only a stats/fps line).
 // An out path ending in .webp saves the last frame as a still instead.
 // The page must expose window.__start() when opened with ?capture. Actions json, times in s:
@@ -29,7 +31,8 @@ const server = createServer(async (req, res) => {
 const port = server.address().port;
 
 const log = m => process.env.REC_DEBUG && console.log(new Date().toISOString().slice(11, 19), m);
-const vp = mode === 'desktop' ? { width: 1280, height: 720 } : { width: 390, height: 844 };
+const vp = mode === 'desktop' ? { width: 1280, height: 720 } : mode === 'tall' ? { width: 390, height: 844 } : { width: 360, height: 640 };
+if (!/\.webp$/.test(out) && (+secs < 15 || +secs > 30)) console.warn(`warning: ${secs} s; task previews are 15–30 s`);
 const fps = 30, n = Math.round(+secs * fps), actions = JSON.parse(scrollJson);
 const dir = await mkdtemp(join(tmpdir(), 'rec-'));
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -101,7 +104,7 @@ if (/\.webp$/.test(out)) // a still: the last frame, 1600 px wide
 else {
   const video = sounds.length ? join(dir, 'v.mp4') : out;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', video]);
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-maxrate', '2500k', '-bufsize', '5000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', video]);
   if (sounds.length) { // each sound at its moment and its audio.json gain, mixed without normalising
     const cfg = JSON.parse(await readFile(join(root, 'assets/audio/audio.json'), 'utf8'));
     const ent = k => cfg.sfx[k] || cfg.voice[k], inputs = [], parts = [];
@@ -111,7 +114,7 @@ else {
     });
     const mix = `${parts.join(';')};${sounds.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sounds.length}:normalize=0:duration=longest,atrim=end=${secs}[aout]`;
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', video, ...inputs, '-filter_complex', mix,
-      '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out]);
+      '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
     console.log('sounds:', sounds.map(s => `${s.key}@${(s.ms / 1000).toFixed(2)}s`).join(' '));
   }
 }

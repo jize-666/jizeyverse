@@ -20,7 +20,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 | Cloud environment | personal env **"jizeyverse portfolio"**: allows `elevenlabsusercontent.com` for audio downloads |
 
 ## Rules that came from Zefan
-- **Every task ends with a preview video** (sent to Zefan) and a tick in the build checklist below. Preview frames are **clean**: no buttons (no sound toggle, replay, exit or sample-text controls); only the stats / fps line may show.
+- **Every task ends with a preview video** (sent to Zefan) and a tick in the build checklist below. **Format (5 Dec): 9:16, 15–30 s, compressed** (the recorder's default: 720×1280, CRF 28). Preview frames are **clean**: no buttons (no sound toggle, replay, exit or sample-text controls); only the stats / fps line may show.
 - **ASCII is dense** ("rapet banget"), like his three reference videos: tiny, nearly square characters, no row gaps.
 - The old repos are **data only**, never design or code references.
 - The PRD comes before building; each phase ends with a review by Zefan.
@@ -51,11 +51,12 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
-- ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec). The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
+- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
-Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|desktop] [actions json]` (fake clock, 30 fps, phone = 390×844 @2x). Actions: `[t0,y0,t1,y1]` scrolls (y may be a section id, `"seed+200"`), `{"t0","t1","mouse":[[x,y],…]}` moves the mouse (a plain arrow is drawn, headless has no cursor), `{"t","click"|"hover"|"eval"}`. Videos are not kept in git; re-record from the pages when needed.
+Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tall|desktop] [actions json]` (fake clock, 30 fps; phone = 9:16, 360×640 @2x → 720×1280, CRF 28; tall = 390×844; it warns outside 15–30 s). Actions: `[t0,y0,t1,y1]` scrolls (y may be a section id, `"seed+200"`), `{"t0","t1","mouse":[[x,y],…]}` moves the mouse (a plain arrow is drawn, headless has no cursor), `{"t","click"|"hover"|"eval"}`. Videos are not kept in git; re-record from the pages when needed.
 
 - [x] **T1 · ASCII engine** (5 Dec) · `js/ascii/engine.js`, `css/ascii.css`, `assets/fonts/` (JetBrains Mono, OFL)
   - [x] Two passes in WebGL2: scene shader per character cell → glyph atlas at full resolution
@@ -122,9 +123,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|des
   - [x] Fix: scroll speed is now measured once per frame (it was measured in the scroll event, whose times can bunch up; under the recorder's fake clock a normal scroll read as "fast" and skipped reveals)
   - [x] Preview: `t4-water-table-transition-phone.mp4` (12 s, phone, with sound: II.8 → glitch → black → numbers → Water Table → back up to II.8)
 
+- [x] **P2.1 · II.1 The Crack** (5 Dec) · `js/crack.js`, `#crack` in `index.html` / `css/site.css` · the transition into Act II (PRD §6d)
+  - [x] The white page carries on as a sheet of paper (a tall section with a sticky stage, 260svh); the I.3 hairline runs down into it
+  - [x] The paper is a jittered mesh of ~150 shards; jagged cracks open ahead of each shard, nearest the crack's origin first (not every seam shows, so pieces read as bigger fragments)
+  - [x] Shards come loose one after another and drop toward you: they grow, drift outward, spin and turn over (the back of the paper is greyer), with a shadow on the soil
+  - [x] Behind them, the soil, painted once per size: strata, grains, pebbles, fine roots hanging from just under the surface; then "Below the surface" comes up
+  - [x] Driven by scroll, so scrolling back up puts the paper back together; reduced motion: shards fade instead of falling; only draws while on screen
+  - [x] Recorder: 9:16 by default, 15–30 s warning, compressed (Zefan's new preview rule)
+  - [x] Preview: `p2-1-the-crack.mp4` (21 s, 9:16, with sound: I.3 → the page cracks and falls → soil + text → back up (the paper reassembles) → down to II.2)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. Then **Phase 2** (Act II scenes, starting with II.1 The Crack, the transition into Act II); see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.2 Burjo (night warung, day/night toggle), then J&T, Little Tiam, Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.
