@@ -49,7 +49,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
   Processing: edge silence trimmed (tails kept), one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS, mp3 128 kbps.
 - ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
-- 🔨 **Phase 1 (engine + Act I)** in progress (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below. The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review. The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -101,9 +101,19 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|des
   - [x] In ASCII chapters the HUD is part of the reveal: it leaves with the old UI and comes back first, after the background; the marker changes name while it is hidden
   - [x] Preview: `p1-2-hud-phone.mp4` (27 s, phone: Act I → HUD appears → Act II → Water Table reveal → minimap jump to Signal → minimap jump back to Little Tiam → skip to contact)
 
+- [x] **P1.3 · Resume, EN/ID toggle, sound** (5 Dec) · `js/resume.js`, `js/sound.js`, language toggle in `js/main.js`
+  - [x] Resume: the last chapter (from II.1 on) is saved on this device; next visit the plain first page offers "Continue from II.4 · Little Tiam · 2024–25?" with Continue / Start at the top; it closes when the visitor scrolls on their own; the Ascend button forgets it
+  - [x] EN/ID: a plain `ID` / `EN` button in the bar; every text swaps in place (HUD, minimap, gauge number format included), half-finished reveals stay as they are; the choice is remembered; the other language is fetched in the background
+  - [x] Sound: nothing loads or plays until "Sound on" (in the bar; on phones in the HUD it shrinks to `♪`); the choice is remembered (a remembered "on" waits for the first tap, as browsers require); mute turns the audio off at once
+  - [x] `ui_click` on every link and button; `chapter_change` when a chapter starts (as its scene begins to dissolve in, or at once without one), at most one per 0.7 s; **Act I stays silent** (the plain page), it starts at II.1
+  - [x] The Eye's five sounds and the closing voice are fetched only once the journey reaches V.2 Mantle (and only with sound on); `sound.enable()` is ready for Phase 4's "first click at the Core"
+  - [x] Previews never show the sound button (`html.capture`); the recorder turns the page's logged sounds into the video's audio track at their audio.json gains
+  - [x] Fixes: the ASCII still layer and chapter II.6 shared the id `still`, which threw the depth engine off around II.5–II.6 (visible for a moment in the P1.2 video); sections are now looked up inside `main` only and ids are unique. No sideways scroll at 360 px (the crack stops at the edges, the dark pool behind text is clipped)
+  - [x] Preview: `p1-3-resume-lang-sound-phone.mp4` (23.5 s, phone, with sound: resume → Continue → ID → scroll Act II → minimap to the Water Table → EN → III.1)
+
 ## Next steps
-1. **P1.3:** resume prompt, EN/ID toggle, sound system (hook `onSceneStart` to `chapter_change`).
-2. Then **Zefan reviews Phase 1** (and the Water Table, T1–T3).
+1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
+2. Then **Phase 2** (Act II scenes); see CHECKLIST §3.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

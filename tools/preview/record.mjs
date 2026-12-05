@@ -52,7 +52,7 @@ const yOf = v => typeof v === 'number' ? v : page.evaluate(v => {
 }, v);
 const scroll = [];
 for (const a of actions) if (Array.isArray(a)) scroll.push([a[0], await yOf(a[1]), a[2], await yOf(a[3])]);
-await page.evaluate(() => { window.__start(); });
+await page.evaluate(() => { window.__t0 = performance.now(); window.__start(); });
 log('started');
 const ease = k => (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 const done = new Set();
@@ -92,11 +92,28 @@ for (let i = 0; i < n; i++) {
   await page.screenshot({ path: join(dir, `f${String(i).padStart(4, '0')}.png`), timeout: 20000 });
   if (i % 30 === 0) log(`frame ${i}/${n}`);
 }
+// Sounds the page logged (capture mode logs instead of playing) become the video's audio track.
+const sounds = await page.evaluate(() => (window.__soundLog || []).map(e => ({ key: e.key, ms: Math.max(0, Math.round(e.t - window.__t0)) })));
 await browser.close(); server.close();
 if (/\.webp$/.test(out)) // a still: the last frame, 1600 px wide
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(dir, `f${String(n - 1).padStart(4, '0')}.png`),
     '-vf', 'scale=1600:-1', '-quality', '72', out]);
-else execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'),
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+else {
+  const video = sounds.length ? join(dir, 'v.mp4') : out;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'),
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', video]);
+  if (sounds.length) { // each sound at its moment and its audio.json gain, mixed without normalising
+    const cfg = JSON.parse(await readFile(join(root, 'assets/audio/audio.json'), 'utf8'));
+    const ent = k => cfg.sfx[k] || cfg.voice[k], inputs = [], parts = [];
+    sounds.forEach(({ key, ms }, i) => {
+      inputs.push('-i', join(root, 'assets/audio', ent(key).file));
+      parts.push(`[${i + 1}:a]volume=${ent(key).gain ?? 1},adelay=${ms}:all=1[a${i}]`);
+    });
+    const mix = `${parts.join(';')};${sounds.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sounds.length}:normalize=0:duration=longest,atrim=end=${secs}[aout]`;
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', video, ...inputs, '-filter_complex', mix,
+      '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out]);
+    console.log('sounds:', sounds.map(s => `${s.key}@${(s.ms / 1000).toFixed(2)}s`).join(' '));
+  }
+}
 await rm(dir, { recursive: true });
 console.log(out, errors.length ? `errors: ${errors.join(' | ')}` : 'no page errors');

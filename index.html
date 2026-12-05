@@ -12,7 +12,7 @@
 <body>
 <!-- Layers back to front (PRD §6c): ASCII background → sections → cursor trail → bar / HUD. -->
 <canvas class="ascii-bg" id="bg"></canvas>
-<div class="ascii-still" id="still"></div>
+<div class="ascii-still" id="ascii-still"></div>
 <canvas class="trail" id="trail" aria-hidden="true"></canvas>
 
 <!-- The bar: a plain nav in Act I; from Act II the HUD takes over ("Zefan" becomes the chapter marker). -->
@@ -22,7 +22,9 @@
     <div class="hud-slot"><p class="hud-marker mono" id="marker" aria-live="polite"></p></div>
   </div>
   <nav class="bar-links" data-i18n-attr="aria-label:ui.nav">
-    <a href="#signal" data-jump data-i18n="ui.skip">Skip to contact</a>
+    <a href="#signal" data-jump><span class="long" data-i18n="ui.skip">Skip to contact</span><span class="short" data-i18n="ui.skipShort">Contact</span></a>
+    <button type="button" class="lang" id="lang" data-i18n="ui.lang" data-i18n-attr="aria-label:ui.langLabel">ID</button>
+    <button type="button" class="sound" id="sound" aria-pressed="false"><span class="long">Sound on</span><span class="short" aria-hidden="true">♪</span></button>
   </nav>
 </header>
 <div class="hud" id="hud">
@@ -193,6 +195,11 @@
 </main>
 
 <div class="ascii-stats" id="stats"></div>
+
+<div class="resume" id="resume" role="dialog" aria-live="polite" hidden>
+  <p class="resume-text"></p>
+  <p class="resume-actions"><button type="button" class="resume-yes" data-i18n="ui.resumeYes"></button> <button type="button" class="resume-no" data-i18n="ui.resumeNo"></button></p>
+</div>
 
 <script type="module" src="js/main.js"></script>
 </body>

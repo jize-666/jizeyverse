@@ -7,6 +7,7 @@
   },
   "ui": {
     "skip": "Skip to contact",
+    "skipShort": "Contact",
     "lang": "ID",
     "langLabel": "Baca dalam Bahasa Indonesia",
     "soundOn": "Sound on",

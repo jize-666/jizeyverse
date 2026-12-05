@@ -14,6 +14,11 @@ main{display:block}
 .bar .brand{font-weight:bold;color:#111;text-decoration:none}
 .bar-links{display:flex;align-items:center;gap:16px}
 .bar a{color:#1a0dab}
+.bar button{padding:0;border:0;background:none;font:inherit;color:#1a0dab;text-decoration:underline;cursor:pointer}
+.bar .short{display:none}
+.sound[aria-pressed="false"] .short{opacity:.55;text-decoration:line-through}
+/* previews are clean (Zefan, 5 Dec): no sound button in recorded frames */
+.capture .sound{display:none}
 
 /* --- from Act II (html.deep) the bar turns into the HUD: "Zefan" gives way to the chapter marker --- */
 .bar{transition:background-color .6s,border-color .6s,color .6s}
@@ -26,7 +31,9 @@ main{display:block}
 .deep .bar .brand{opacity:0;pointer-events:none}
 .deep .hud-slot{opacity:1;visibility:visible}
 .deep .bar a{color:#efe7dc}
-.deep .bar-links{font:12.5px/1.2 "JetBrains Mono",ui-monospace,monospace}
+.deep .bar-links{font:12.5px/1.2 "JetBrains Mono",ui-monospace,monospace;gap:14px}
+.deep .bar button{color:#efe7dc}
+@media (max-width:560px){.deep .bar .long{display:none}.deep .bar .short{display:inline}}
 .hud{position:fixed;inset:0;z-index:5;pointer-events:none;color:#efe7dc;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 .deep .hud{opacity:1;visibility:visible}
 /* depth gauge */
@@ -50,6 +57,16 @@ main{display:block}
 .hud-map.open .lbl{opacity:.8;visibility:visible}
 .hud-map.open li.here .lbl{opacity:1;font-weight:700}
 .hud-map.open a:hover .lbl,.hud-map.open a:focus-visible .lbl{opacity:1;text-decoration:underline}
+
+/* --- resume prompt: plain, at the bottom of the first page --- */
+.resume{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:min(380px,calc(100vw - 32px));box-sizing:border-box;
+  transform:translate(-50%,12px);opacity:0;transition:opacity .4s,transform .4s;padding:14px 16px;background:#fff;border:1px solid #d6d6d6;border-radius:4px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);font:15px/1.5 Arial,Helvetica,sans-serif;color:#111}
+.resume.show{opacity:1;transform:translate(-50%,0)}
+.resume p{margin:0}
+.resume-actions{margin-top:10px!important;display:flex;gap:16px}
+.resume button{padding:0;border:0;background:none;font:inherit;color:#1a0dab;text-decoration:underline;cursor:pointer}
+.resume-yes{font-weight:bold!important}
 
 /* --- Act I · Surface --- */
 .plain{background:#fff}
@@ -98,6 +115,8 @@ main{display:block}
 /* --- From the Water Table down: transparent sections over the ASCII background --- */
 .asc{height:150svh;color:#e9f7f6;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .asc.tall{height:200svh}
+.asc{overflow-x:clip} /* the dark pool behind text must not widen the page (clip keeps the sticky stage working) */
+@media (max-width:600px){.ascii-text::before{inset:-40px -24px}}
 .stage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:grid;align-content:center;padding:96px max(44px,9vw) 64px max(24px,9vw)}
 .stage.center{justify-items:center;text-align:center}
 .copy{max-width:min(32rem,100%)}

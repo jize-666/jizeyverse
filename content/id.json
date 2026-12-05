@@ -7,6 +7,7 @@
   },
   "ui": {
     "skip": "Langsung ke kontak",
+    "skipShort": "Kontak",
     "lang": "EN",
     "langLabel": "Read in English",
     "soundOn": "Nyalakan suara",

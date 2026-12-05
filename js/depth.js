@@ -9,7 +9,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 export function createDepth(chapters) {
   const els = chapters.map(c => {
-    const el = document.getElementById(c.id);
+    const el = document.querySelector(`main > section#${CSS.escape(c.id)}`);
     if (!el) throw new Error(`No section for chapter ${c.id}`);
     return el;
   });

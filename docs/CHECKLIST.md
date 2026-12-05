@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 🔨 now · Phase 2 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Phase 2 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -35,16 +35,16 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] Depth gauge (0 m → -6,371 km, appears from Act II) · P1.2
 - [x] Chapter marker (`II.4 · Little Tiam`) · P1.2
 - [x] Journey minimap (click to jump) · P1.2
-- [ ] Resume prompt ("Continue from …?") via localStorage
+- [x] Resume prompt ("Continue from …?") via localStorage · P1.3
 - [x] Skip-to-contact link · P1.2
-- [ ] EN/ID toggle (remembered)
-- [ ] Sound system (reads `assets/audio/audio.json`)
-  - [ ] Nothing plays until the visitor taps "Sound on" (or the first click at the Core)
-  - [ ] Mute button always visible, choice remembered (localStorage)
-  - [ ] `ui_click` on interactive elements · `chapter_change` when a chapter starts
-  - [ ] Eye sounds + VO lazy-loaded only when nearing Act VI
+- [x] EN/ID toggle (remembered) · P1.3
+- [x] Sound system (reads `assets/audio/audio.json`) · P1.3
+  - [x] Nothing plays until the visitor taps "Sound on" (or the first click at the Core: `sound.enable()`, wired in Phase 4)
+  - [x] Mute button always visible, choice remembered (localStorage); hidden only in preview videos
+  - [x] `ui_click` on interactive elements · `chapter_change` when a chapter starts (silent inside Act I)
+  - [x] Eye sounds + VO lazy-loaded only when nearing Act VI (from V.2 Mantle)
 - [x] I.1 Hello · I.2 About (one letter flickers) · I.3 Now (cursor trail, hairline crack), visual only, no extra sounds · P1.1
-- [ ] Zefan review ✋
+- [~] Zefan review ✋
 
 ## 3. Phase 2 — Act II (Soil)
 - [ ] II.1 The Crack (page tears, fall into soil)
@@ -60,7 +60,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
   - [x] Procedural scene shader → low-res buffer → coloured glyph grid (glyph atlas, glyph picked by what it draws) · T1
   - [x] Dense like Zefan's references: 3.5–4.5 px cells, height 1.3 × width, no row gaps · T1
   - [x] Reveal: black → random sparse → dense → full colour (~1.5 s); dissolve out; cancel/reverse mid-way · T1
-  - [ ] `chapter_change` plays as the reveal starts (`onSceneStart` hook ready; needs Phase 1's sound system)
+  - [x] `chapter_change` plays as the reveal starts (`onStart` → sound, P1.3)
   - [x] UI reveal after the background, staggered (130 ms); exit in reverse (UI out, then bg to black) · T3
   - [x] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse · T3
   - [x] Text readability: dark pool behind text blocks (`.ascii-text`) · T3

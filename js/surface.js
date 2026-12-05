@@ -86,17 +86,17 @@ function crack() {
     svg.replaceChildren();
     let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const ox = w * .38, oy = H * .6;
-    reach = Math.max(ox, w - ox) + 12;
+    reach = Math.max(ox, w - ox);
     lines = [];
     for (const dir of [1, -1]) {
       const pts = [[ox, oy]]; let x = ox, y = oy;
-      while (dir > 0 ? x < w + 12 : x > -12) {
-        x += dir * (9 + rnd() * 24); y = clamp(y + (rnd() - .5) * 10, 10, H - 4); pts.push([x, y]);
+      while (dir > 0 ? x < w : x > 0) { // stops at the page edge (no sideways scroll)
+        x = clamp(x + dir * (9 + rnd() * 24), 0, w); y = clamp(y + (rnd() - .5) * 10, 10, H - 4); pts.push([x, y]);
       }
       lines.push({ ...path(pts), from: 0, span: Math.abs(x - ox) });
       for (let i = 3; i < pts.length - 2; i += 4 + Math.floor(rnd() * 5)) { // forks
         const [bx, by] = pts[i], up = rnd() < .65 ? -1 : 1, f = [[bx, by]]; let fx = bx, fy = by;
-        for (let j = 2 + Math.floor(rnd() * 3); j > 0; j--) { fx += dir * (3 + rnd() * 9); fy += up * (3 + rnd() * 6); f.push([fx, fy]); }
+        for (let j = 2 + Math.floor(rnd() * 3); j > 0; j--) { fx = clamp(fx + dir * (3 + rnd() * 9), 0, w); fy += up * (3 + rnd() * 6); f.push([fx, fy]); }
         lines.push({ ...path(f), from: Math.abs(bx - ox), span: Math.abs(fx - bx) * 1.6 + 8 });
       }
     }
