@@ -6,15 +6,16 @@
 //   sampled into points, and each act has its own vertex shader; GSAP tweens the uniforms). The DOM title takes
 //   over once the particles have landed, so the text stays real text.
 //   IV · Deep, "shaft": a tunnel of ASCII-cell rings rushes past; the title's cells climb up the shaft with two
-//        motion-trail echoes and gather into the title, which lies flat and swings up to face you, lands with a
-//        jolt; the DOM title decodes through the ramp ( .:-=+*#%@); a headlamp sweeps down; rows hinge up, each
-//        drawing its own rule.
+//        motion-trail echoes and gather into the title, which lies flat and swings up to face you in one smooth
+//        move; the cells crossfade into the page title (they sit exactly on its letters); a headlamp sweeps down;
+//        rows tilt up softly from the same depth, each drawing its own rule, their names running the ramp.
 //   V · Abyss, "signal": a transmission. A carrier line in red/cyan/white passes; static on it tunes into a wave,
 //        then torn bands of points snap into the letters one band at a time; the red/blue split closes; each row
 //        is typed in behind a block cursor, every letter noise first. While on screen the signal drops out now and
 //        then (a short tear of DOM bands).
 //   VI · Core, "gravity well": a tilted accretion disk of glyph dust spirals into the centre; the name's points
-//        fall in on their own spirals and land; the disk collapses into a white flash and a double shockwave ring
+//        fall in on their own spirals and land as crisp cells; the disk collapses into a white flash (the page name
+//        takes over under it) and a double shockwave ring
 //        that knocks the letters out and back; the line below is thrown out of the core letter by letter; then the
 //        name keeps a heartbeat inside a faint halo of orbiting dust.
 //   Without WebGL (or Three.js) the deep titles fall back to a plain decode.
@@ -98,24 +99,24 @@ function shaft(gsap, el, THREE) {
     tl.fromTo(u.uWall, { value: 0 }, { value: 1, duration: .4 }, 0);
     tl.fromTo(u.uRun, { value: 0 }, { value: u.uDeep.value * 2.2, duration: LAND + .3, ease: 'power3.out' }, 0);
     tl.to(u.uWall, { value: 0, duration: .6, ease: 'power2.inOut' }, LAND - .55);
-    tl.fromTo(group.rotation, { x: -1.3 }, { x: 0, duration: LAND - .1, ease: 'expo.inOut' }, .1);
-    tl.fromTo(group.position, { z: -700 }, { z: 0, duration: LAND - .1, ease: 'expo.inOut' }, .1);
-    tl.to(group.position, { keyframes: [{ y: '-=7', duration: .06 }, { y: '+=11', duration: .07 }, { y: '-=4', duration: .08 }] }, LAND);
-    // the page title takes over: its letters run the ASCII ramp once more as the points fade
-    tl.to(h, { opacity: 1, duration: .5, ease: 'power1.out' }, LAND + .15);
-    tl.add(decoder(gsap, T.st.chars, { set: RAMP, starts: T.st.chars.map(() => 0), locks: T.st.chars.map((_, i) => .1 + i * .025), ramp: true }), LAND + .15);
-    tl.to(u.uFade, { value: 0, duration: .7, ease: 'power1.in' }, LAND + .2);
-    tl.add(() => T.stop(), LAND + 1);
+    // one long, smooth swing from lying flat to standing (it slows right down into place, no snap)
+    tl.fromTo(group.rotation, { x: -1.3 }, { x: 0, duration: LAND + .1, ease: 'power3.inOut' }, 0);
+    tl.fromTo(group.position, { z: -700 }, { z: 0, duration: LAND + .1, ease: 'power3.inOut' }, 0);
+    // the page title takes over in one clean crossfade: the cells sit exactly on its letters, so nothing doubles
+    tl.to(h, { opacity: 1, duration: .45, ease: 'power1.inOut' }, LAND + .1);
+    tl.to(u.uFade, { value: 0, duration: .45, ease: 'power1.inOut' }, LAND + .1);
+    tl.add(() => T.stop(), LAND + .7);
   } else plainTitle(gsap, tl, T.st.chars, RAMP);
   // the landing jolt runs through the whole block
-  tl.to(el, { keyframes: [{ y: 6, duration: .06 }, { y: -3, duration: .07 }, { y: 0, duration: .1 }], clearProps: 'transform' }, LAND);
+  tl.to(el, { keyframes: [{ y: 3, duration: .08 }, { y: -1, duration: .1 }, { y: 0, duration: .14 }], clearProps: 'transform' }, LAND + .05);
   // paragraphs: line by line out of their slots
   let at = LAND - .7;
   for (const s of sp) for (const row of s.lines()) { tl.from(row.map(x => x.firstChild), { yPercent: 115, duration: .6, ease: 'power3.out', stagger: .012 }, at); at += .07; }
   // the rows: floors passing — each hinges up, draws its rule, its name decodes, its lines rise
   rows.forEach((r, i) => {
     const t0 = LAND - .8 + i * .22;
-    tl.from(r, { rotationX: -100, z: -160, opacity: 0, transformPerspective: 700, transformOrigin: '50% 0%', duration: .9, ease: 'back.out(1.4)' }, t0);
+    tl.from(r, { rotationX: -38, y: 18, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.4, ease: 'power4.out' }, t0);
+    tl.from(r, { opacity: 0, duration: .7, ease: 'power1.out' }, t0);
     tl.fromTo(rules[i], { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.inOut' }, t0 + .05);
     for (const s of sb[i]) tl.add(decoder(gsap, s.chars, { set: RAMP, starts: s.chars.map((_, j) => j * .012), locks: s.chars.map((_, j) => .25 + j * .02), ramp: true }), t0 + .1);
     for (const s of ss[i]) tl.from(s.inner, { yPercent: 115, duration: .55, ease: 'power3.out', stagger: .01 }, t0 + .25);
@@ -248,9 +249,9 @@ function core(gsap, el, THREE) {
     tl.fromTo(u.uFlash, { value: 0 }, { keyframes: [{ value: 1, duration: .07 }, { value: 0, duration: .75, ease: 'power2.out' }] }, LAND);
     tl.fromTo(u.uShock, { value: 0 }, { value: 1, duration: 1.2, ease: 'power2.out' }, LAND);
     tl.to(u.uLand, { value: 1, duration: .6 }, LAND);
-    // the page name takes over (crisp), the points stay behind it as its glow
+    // the page name takes over under the flash (crisp); the landed points go with the flash, so nothing doubles
     tl.set(h, { opacity: 1 }, LAND + .02);
-    tl.to(u.uFade, { value: .5, duration: .8 }, LAND + .3);
+    tl.to(u.uFade, { value: 0, duration: .3, ease: 'power1.in' }, LAND + .04);
     // afterwards the dust comes back as a slow halo around the name
     tl.to(u.uHalo, { value: 1, duration: 1.6, ease: 'power1.inOut' }, LAND + .5);
     T.beatU = u.uBeat;

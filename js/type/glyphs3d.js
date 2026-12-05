@@ -76,7 +76,7 @@ uniform vec3 uC;
 varying float vA; varying float vHot;
 vec3 disk(float r, float a){ float s = sin(uTilt), c = cos(uTilt); vec3 p = vec3(cos(a) * r, 0., sin(a) * r); return vec3(p.x, -p.z * s, p.z * c); }
 void main(){
-  float k = clamp((uP - aDelay) / 2.2, 0., 1.);
+  float k = clamp((uP - aDelay) / 1.7, 0., 1.); // all landed a good half second before the collapse
   float e = k * k * (3. - 2. * k) * k;
   float r0 = mix(.25, 1., aSeed.x) * uReach, r = r0 * (1. - e);
   float a = aSeed.y * 6.2831 + uTime * .9 * pow(120. / max(r, 25.), .9) * (1. - e) + (1.3 + aSeed.z) * 6.2831 * e;
@@ -87,10 +87,10 @@ void main(){
   pos = uC + (pos - uC) * (1. + .07 * uBeat);
   vec4 mv = modelViewMatrix * vec4(pos, 1.);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = uSize * (1.15 + 2.4 * (1. - e)) * uScale / -mv.z;
-  float near = 1. - clamp(r / uReach, 0., 1.);
-  vHot = (1. - e) * .7 + uBeat * .35;
-  vA = (k > 0. ? 1. : 0.) * uFade * (.85 - .3 * e);
+  // landed, every point is one crisp square cell on a grid (the name reads as a sharp mosaic, not a haze)
+  gl_PointSize = uSize * (.8 + 2. * (1. - e)) * uScale / -mv.z;
+  vHot = (1. - e) * .6 + uBeat * .25;
+  vA = (k > 0. ? 1. : 0.) * uFade * mix(.7, 1., e);
 }`,
   wall: `${VERT_HEAD}
 uniform float uRun, uWall, uR, uDeep, uDust; uniform vec3 uC;
@@ -109,15 +109,15 @@ void main(){
 }`,
   dust: `${VERT_HEAD}
 uniform float uTilt, uReach, uFall, uHalo, uHaloR, uDisk, uBeat, uDust;
-uniform vec3 uC;
+uniform vec3 uC; uniform vec2 uBox;
 varying float vA; varying float vHot;
 vec3 disk(float r, float a){ float s = sin(uTilt), c = cos(uTilt); vec3 p = vec3(cos(a) * r, 0., sin(a) * r); return vec3(p.x, -p.z * s, p.z * c); }
 void main(){
   float r0 = mix(.06, 1., pow(aSeed.x, 1.6)) * uReach;
   float hm = sqrt(uHalo);
-  float r = mix(r0 * uFall, uHaloR * (.8 + aSeed.x * .7), hm);
+  float r = mix(r0 * uFall, uHaloR * (1. + aSeed.x * .55), hm);
   float a = aSeed.y * 6.2831 + uTime * mix(.9 * pow(120. / max(r, 25.), 1.2), .25 + aSeed.z * .2, uHalo);
-  vec3 pos = uC + disk(r, a) * vec3(1., 1. - uHalo * .45, 1.) + vec3(0., (aSeed.w - .5) * 16. * (1. - uHalo * .5), 0.);
+  vec3 pos = uC + disk(r, a) * vec3(1., 1. + uHalo * 1.6, 1.) + vec3(0., (aSeed.w - .5) * 16. * (1. - uHalo * .5), 0.);
   pos = uC + (pos - uC) * (1. + .05 * uBeat);
   vec4 mv = modelViewMatrix * vec4(pos, 1.);
   gl_Position = projectionMatrix * mv;
@@ -125,7 +125,8 @@ void main(){
   float front = .5 + .5 * step(0., sin(a));
   gl_PointSize = uDust * (.7 + aSeed.z * 1.1) * (1. + near * 1.2) * uScale / -mv.z;
   vHot = near * near * near * uDisk + uBeat * uHalo * .4;
-  vA = smoothstep(3., 22., r) * (uDisk * (.3 + .7 * near) + uHalo * uHalo * .3 * (.55 + .45 * sin(uTime * 2. + aSeed.w * 6.28))) * front * step(1.5, r);
+  vec2 q = abs(pos.xy - uC.xy) - uBox; float clear = smoothstep(0., 16., max(q.x, q.y)); // keep off the letters
+  vA = smoothstep(3., 22., r) * (uDisk * (.3 + .7 * near) + uHalo * uHalo * .22 * (.55 + .45 * sin(uTime * 2. + aSeed.w * 6.28))) * front * step(1.5, r) * mix(1., clear, max(uHalo, smoothstep(.75, .3, uFall))); // the disk keeps off the name as it forms
 }`,
   ring: `${VERT_HEAD}
 uniform float uTilt, uReach, uShock, uDust; uniform vec3 uC;
@@ -153,7 +154,7 @@ void main(){
 };
 
 // where the title's letters are on the page, as points in stage pixels
-function sample(h, sr, W, H, target) {
+function sample(h, sr, W, H, target, jit = .4) {
   const chars = [...h.querySelectorAll('tx-c')];
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d', { willReadFrequently: true });
@@ -176,7 +177,7 @@ function sample(h, sr, W, H, target) {
   const pts = [];
   for (let y = 0; y < hh; y += step) for (let x = 0; x < w; x += step) {
     const xi = Math.floor(x), yi = Math.floor(y);
-    if (d[(yi * w + xi) * 4 + 3] > 120) pts.push([x0 + x + (Math.random() - .5) * step * .4, y0 + y + (Math.random() - .5) * step * .4]);
+    if (d[(yi * w + xi) * 4 + 3] > 120) pts.push([x0 + x + (Math.random() - .5) * step * jit, y0 + y + (Math.random() - .5) * step * jit]);
   }
   return { pts, step, box: { x0, y0, x1, y1 } };
 }
@@ -184,7 +185,7 @@ function sample(h, sr, W, H, target) {
 export function glyphs3d(THREE, { el, h, mode, color }) {
   const stage = el.parentElement, sr = stage.getBoundingClientRect();
   const W = stage.clientWidth, H = stage.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
-  const { pts, step, box } = sample(h, sr, W, H, mode === 'core' ? (W < 600 ? 1500 : 2600) : (W < 600 ? 3800 : 6500));
+  const { pts, step, box } = sample(h, sr, W, H, W < 600 ? 3800 : 6500, mode === 'core' ? 0 : .4);
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: false });
   renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
   const cv = renderer.domElement; cv.className = 'tx-fx tx-3d'; cv.setAttribute('aria-hidden', 'true');
@@ -258,10 +259,10 @@ export function glyphs3d(THREE, { el, h, mode, color }) {
     const C = new THREE.Vector3(cx, cy, 0);
     Object.assign(u, { uP: { value: 0 }, uTilt: { value: .34 }, uReach: { value: Math.max(W, H) * .6 }, uShock: { value: 0 },
       uBeat: { value: 0 }, uFade: { value: 1 }, uLand: { value: 0 }, uC: { value: C }, uColor: { value: col },
-      uFall: { value: 1 }, uHalo: { value: 0 }, uHaloR: { value: (box.x1 - box.x0) * .62 + 30 }, uDisk: { value: 0 }, uFlash: { value: 0 }, uDust: { value: 2.4 * dpr } });
+      uFall: { value: 1 }, uHalo: { value: 0 }, uHaloR: { value: (box.x1 - box.x0) * .62 + 30 }, uBox: { value: new THREE.Vector2((box.x1 - box.x0) / 2 + 6, (box.y1 - box.y0) / 2 + 6) }, uDisk: { value: 0 }, uFlash: { value: 0 }, uDust: { value: 2.4 * dpr } });
     const dust = points(W < 600 ? 2600 : 4200, (i, t, s, dl) => { for (let j = 0; j < 4; j++) s[i * 4 + j] = Math.random(); dl[i] = 0; },
       'dust', FRAG_DOT, u);
-    const text = points(pts.length, (i, t, s, dl) => glyph(i, t, s, dl, () => Math.random() * .6), 'core', FRAG_DOT, u, THREE.NormalBlending);
+    const text = points(pts.length, (i, t, s, dl) => glyph(i, t, s, dl, () => Math.random() * .6), 'core', FRAG_CELL, u, THREE.NormalBlending);
     const ring = points(1600, (i, t, s, dl) => { s[i * 4] = Math.random(); s[i * 4 + 1] = Math.random(); s[i * 4 + 2] = Math.random(); dl[i] = 0; }, 'ring', FRAG_DOT, u);
     const flash = points(1, (i, t, s, dl) => { dl[i] = 0; }, 'flash', FRAG_DOT, u);
     group.add(dust, text, ring, flash); parts.push(dust, text, ring, flash);

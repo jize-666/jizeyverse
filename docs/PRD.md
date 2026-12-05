@@ -97,7 +97,7 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 - A 3D spherical eyeball rendered live in WebGL, then converted to **ASCII characters** by a shader (a character ramp such as ` .:-=+*#%@$&W`).
 - 3-tone palette: **black, crimson, white**, plus **cyan** only during a glitch (red-cyan split).
 - Layers: sclera with veins, a radial-fibre crimson iris, a black pupil with a highlight, upper and lower eyelids, and noisy ASCII "skin" around it.
-- **Name & identity:** "ZEFAN" appears in ASCII, inside or around the iris, together with a short closing line.
+- **Name & identity:** "JIZE ZONE" (Zefan, 5 Dec: the nick, not "ZEFAN") appears in ASCII, inside or around the iris, together with a short closing line.
 - A small terminal-style HUD in the corner, a nod to the reference: `[ENGINE] Eye · Crimson :: 3D Spherical ASCII · 60 FPS`, `[MOUSE] yaw=+0.12 pitch=-0.04 pupil=1.02`, `[OVERDRIVE]`.
 
 **Interaction**
