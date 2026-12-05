@@ -17,6 +17,7 @@ import { garden } from './garden.js';
 import { still } from './still.js';
 import { ledger } from './ledger.js';
 import { asciiChapters } from './ascii/chapters.js';
+import { createType } from './type/index.js';
 import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
 
@@ -44,11 +45,12 @@ function start() {
   const farm = garden({ section: section('garden'), canvas: $('garden-cv'), copy: $('garden-copy'), duties: $('garden-duties'), hint: $('garden-hint') });
   const distil = still({ section: section('still'), canvas: $('still-cv'), copy: $('still-copy') });
   ledger({ section: section('ledger'), canvas: $('ledger-cv'), copy: $('ledger-copy'), duties: $('ledger-duties'), book: $('ledger-book') });
+  const type = createType({ chapters: CHAPTERS, section }); // text animation by depth (js/type)
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });
   const resume = createResume({ depth, el: $('resume'), seed: capture ? q.get('resume') : null });
-  const parts = [hud, sound, resume, sorting, farm, distil];
+  const parts = [hud, sound, resume, sorting, farm, distil, type];
   parts.forEach(p => p.setLang(dict));
 
   // EN/ID: every text swaps in place (reveal states stay as they are); the choice is remembered.
@@ -63,7 +65,7 @@ function start() {
   // Act I stays silent (it is the plain page); never more than one whoosh per 0.7 s.
   let lastWhoosh = -1e9, first = true;
   const ascii = asciiChapters({
-    glitch: createGlitch({ canvas: $('glitch') }),
+    glitch: createGlitch({ canvas: $('glitch') }), type,
     sections: CHAPTERS.map(c => section(c.id)), scenes: [waterTable], auto: false,
     canvas: $('bg'), still: $('ascii-still'), stats: $('stats'), forceStill: q.has('nogl'),
     hud: [$('marker'), $('gauge'), $('map')],
@@ -74,11 +76,12 @@ function start() {
       if (c.act > 1 && now - lastWhoosh > 700) { lastWhoosh = now; sound.play('chapter_change'); }
     }
   });
-  const nearCore = index('mantle');
+  const nearCore = index('mantle'), nearMiddle = index('still');
   depth.onChapter((c, prev, { fast }) => {
     root.classList.toggle('deep', c.act > 1);
     ascii.enter(section(c.id), fast);
     if (index(c.id) >= nearCore) sound.preloadEye();
+    if (index(c.id) >= nearMiddle) type.preload(); // GSAP, for the text below the Water Table
   });
   depth.update();
   return { depth, sound };

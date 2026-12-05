@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅ · II.6 ✅ · II.7 ✅) · Phase 3 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Text by depth ✅ (T5) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅ · II.6 ✅ · II.7 ✅) · Phase 3 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -72,6 +72,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] Interlude · Water Table scene: underground river of light, flows sideways, blue/teal, drips + ripples · T2
 - [x] Interlude · Water Table on scroll: reveal, UI after background (in `index.html` since P1.1, driven by the depth engine since P1.2) · T3
 - [x] Transition into the Water Table: brown page glitches → empty black → abstract numbers in depth → scene; reverse going up (PRD §6d) · T4
+- [x] Text animation by depth: ink (I) → sediment (II) → bits (III) → shaft (IV) → signal (V) → gravity well (VI); GSAP from the middle down; all effects our own (PRD §6e) · T5
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)

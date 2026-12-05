@@ -30,6 +30,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - **Sound stays sparse:** only click, chapter transition and the Eye (+ closing VO). Do not add sounds back without asking.
 - **VO:** deep, slow, sharp, even tempo from start to end. Zefan picks by ear; do not re-process the chosen file (no slowmo / pitch tricks) without asking.
 - **ASCII backgrounds (5 Dec):** only from the Water Table (middle of the journey) down to the Core, never on the first screens. Background first, dissolving in from black; the UI comes after it, step by step. Scenes are underground and our own; the reference videos are for technique only, never copied.
+- **Text animation (5 Dec):** minimal at the surface, maximal at the Core, one effect per act, all our own (no ready-made effects). From the middle (Water Table) down, text animation runs on GSAP (js/type, PRD §6e).
 - **Transitions (5 Dec):** never a plain cut to black. Into the Water Table: the brown page glitches → empty black → abstract numbers → the ASCII scene. **Every act entry gets its own transition, each better than the one above; from the middle down they are real 3D** (engine, objects, and the UI too): multi-layer parallax, deep parallax, perspective shift (PRD §6d).
 
 ## State right now
@@ -52,6 +53,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
+- ✅ **T5 · Text animation by depth** (Zefan asked, 5 Dec): ink → sediment → bits → shaft → signal → gravity well; GSAP from the middle down. Below.
 - 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.7 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
@@ -122,6 +124,14 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] The Water Table section carries the Act II soil colour, so the whole screen is brown when it glitches; fast scrolls and reduced motion skip the glitch; jumps (journey map, skip, resume) dip to black and back (a curtain), then the reveal plays where they land
   - [x] Fix: scroll speed is now measured once per frame (it was measured in the scroll event, whose times can bunch up; under the recorder's fake clock a normal scroll read as "fast" and skipped reveals)
   - [x] Preview: `t4-water-table-transition-phone.mp4` (12 s, phone, with sound: II.8 → glitch → black → numbers → Water Table → back up to II.8)
+
+- [x] **T5 · Text animation by depth** (Zefan, 5 Dec: "text animasi, minimalis → maksimalis sesuai tema; dari tengah ke titik terendah pakai GSAP"; "jangan pakai yang sudah ada, buat baru") · `js/type/` (`index.js`, `split.js`, `shallow.js`, `deep.js`), `vendor/gsap/gsap.min.js`, hooks in `js/ascii/chapters.js` and `js/main.js`
+  - [x] All effects are new and our own (no stock presets or ready-made text plugins); our own splitter (`<tx-w>` words, `<tx-c>` letters, `<tx-i>` masks: own tag names so page rules for `span` never catch them); our own glyph decoder
+  - [x] The ladder, one effect per act, heavier with depth: I Surface **ink** (lines settle out of a soft blur, basic on purpose) · II Soil **sediment** (title words drop in crooked and settle like clods, the meta line packs together, the rest comes in layer by layer) · III Bedrock **bits** (letters flip up out of the rock as 0/1 tiles and land as letters, lines rise out of their slots) · IV Deep **shaft** (the text block lies flat in the depth and swings up to face you, letters rise out of the dark through the ASCII ramp ` .:-=+*#%@`, rows hinge up) · V Abyss **signal** (tuning in: letters jitter and skew in steps, red/blue ghosts split and rejoin, rows wipe in while their text decodes) · VI Core **gravity well** (letters pulled in from everywhere in 3D, spinning and blurred, collapse into the name, a shockwave from the centre, then a slow heartbeat)
+  - [x] Acts I–II run on plain JS (rAF); from the middle down on **GSAP 3.15.1** (core only, vendored, about 73 KB), fetched on the way down (from II.6 on), so the shallow acts never load it
+  - [x] Shallow chapters play when their copy is on screen and reset once the chapter has left, so they play again on the way back; deep chapters play as their text comes in after the background (js/ascii/chapters.js) and end when it goes
+  - [x] Screen readers get the whole text (aria-label) while it is split; EN/ID mid-animation ends the animation with the new text shown; reduced motion: no movement above the middle, a plain fade below; fast skips show the text at once
+  - [x] Preview: `t5-type-by-depth.mp4` (30 s, phone, with sound: I.1 → I.2 → II.1/II.2 → jump III.1 → IV.1 → V.1 → VI.1; the jumps go through the journey-map path, so each one clicks)
 
 - [x] **P2.1 · II.1 The Crack** (5 Dec) · `js/crack.js`, `#crack` in `index.html` / `css/site.css` · the transition into Act II (PRD §6d)
   - [x] The white page carries on as a sheet of paper (a tall section with a sticky stage, 260svh); the I.3 hairline runs down into it

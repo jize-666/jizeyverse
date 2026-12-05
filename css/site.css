@@ -251,3 +251,11 @@ main{display:block}
 .book .tabs button{flex:1;font:700 8px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 2px;border:0;border-radius:0 0 4px 4px;cursor:pointer;color:#20150d;background:#d9c7a8;opacity:.75}
 .book .tabs button:nth-child(1){background:#bfe39a}.book .tabs button:nth-child(2){background:#f2c230}.book .tabs button:nth-child(3){background:#f0a07a}
 .book .tabs button[aria-current="true"]{opacity:1;transform:translateY(3px)}
+
+/* Text animation by depth (js/type): the split pieces. Words never break; letters can turn and move. */
+tx-w{display:inline-block;white-space:nowrap}
+tx-w.tm{overflow:clip;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em} /* masked word: the inside rises out of it */
+tx-i{display:inline-block}
+tx-c{display:inline-block;text-align:center;will-change:transform}
+.tx-wait>*{visibility:hidden} /* deep text waiting for GSAP */
+.tx-rgb{text-shadow:calc(var(--split,0)*1px) 0 rgba(255,40,80,.75),calc(var(--split,0)*-1px) 0 rgba(40,220,255,.75)}

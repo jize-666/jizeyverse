@@ -12,11 +12,13 @@
 // auto: watch scroll itself (dev pages); otherwise the depth engine calls enter(section, fast).
 // onSwap(section): the old UI is gone (relabel the HUD now). onStart(section): the chapter starts (its scene
 // begins to dissolve in, or at once when there is no scene): the moment for chapter_change.
+// type (js/type): the text animation of each [data-reveal] piece runs as the piece comes in (reveal) and ends
+// when it goes (hide).
 import { AsciiBackground } from './engine.js';
 
 const FAST = 4; // px per ms; faster scrolling skips the reveal
 
-export function asciiChapters({ sections, scenes, canvas, still, stats, hud = [], onSwap, onStart, auto = true, glitch,
+export function asciiChapters({ sections, scenes, canvas, still, stats, hud = [], onSwap, onStart, auto = true, glitch, type,
   forceStill = false, reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches }) {
   const byId = new Map(scenes.map(s => [s.id, s]));
   const engine = !forceStill && AsciiBackground.supported()
@@ -95,13 +97,16 @@ export function asciiChapters({ sections, scenes, canvas, still, stats, hud = []
     // 1. the old chapter's UI leaves first (newest first)
     const out = [...withHud, ...sections.filter(s => s !== sec).flatMap(pieces), stats].filter(shown).reverse();
     await fadeAll(out, 0, fast, 60);
+    out.forEach(el => type?.hide(el)); // their text animations end with them (js/type)
     if (my !== seq) return;
     onSwap?.(sec);
     if (!(id && engine)) onStart?.(sec); // no dissolve to wait for
     // 2. the background changes (black in between)
     if (!(await background(id, fast, my, sec, prev)) || my !== seq) return;
     // 3. the HUD, then the new chapter's UI, one piece at a time; the stats line only where a scene runs
-    fadeAll([...withHud, ...pieces(sec), ...(id && engine ? [stats] : [])], 1, fast, 130);
+    const ins = [...withHud, ...pieces(sec), ...(id && engine ? [stats] : [])];
+    ins.forEach((el, i) => { if (el.hasAttribute('data-reveal')) type?.reveal(el, { fast, delay: fast || rm ? 0 : i * 130 }); });
+    fadeAll(ins, 1, fast, 130);
   }
 
   function check() {
