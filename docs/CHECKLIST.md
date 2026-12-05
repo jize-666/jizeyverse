@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅) · Phase 3 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅ · II.6 ✅) · Phase 3 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -53,7 +53,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] II.3 J&T 2024 (package-sorting mini-game, skippable) · P2.3
 - [x] II.4 Little Tiam (scroll ladder, coffee pour; 3 roles, vice captain removed) · P2.4
 - [x] II.5 Cultivia · Garden (growing plants, measure mini-game, animals) · P2.5
-- [ ] II.6 Cultivia · The Still (distillation, oil drips)
+- [x] II.6 Cultivia · The Still (distillation, oil drips) · P2.6
 - [ ] II.7 Cultivia · Field Ledger (flip notebook; blank template, no real data)
 - [ ] II.8 Fossils (SD/SMP/SMK, brush to reveal)
 - [ ] **ASCII background engine** (shared with the Eye later; plain WebGL2, no Three.js)

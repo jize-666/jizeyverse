@@ -113,7 +113,8 @@
   "still": {
     "title": "Dari kebun jadi minyak atsiri",
     "meta": "Operator destilasi · Cultivia",
-    "text": "Menyuling bahan baku dari kebun menjadi minyak atsiri."
+    "text": "Menyuling bahan baku dari kebun menjadi minyak atsiri.",
+    "parts": {"still": "Ketel suling", "condenser": "Kondensor", "separator": "Separator", "oil": "Minyak atsiri"}
   },
   "ledger": {
     "title": "Semua dicatat",

@@ -113,7 +113,8 @@
   "still": {
     "title": "From garden to essential oil",
     "meta": "Distillation operator · Cultivia",
-    "text": "Distilling raw material from the garden into essential oil."
+    "text": "Distilling raw material from the garden into essential oil.",
+    "parts": {"still": "Still", "condenser": "Condenser", "separator": "Separator", "oil": "Essential oil"}
   },
   "ledger": {
     "title": "Writing it all down",
