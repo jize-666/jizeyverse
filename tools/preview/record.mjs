@@ -50,7 +50,7 @@ for (let i = 0; !(await page.evaluate(() => typeof window.__start === 'function'
 await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
 // Scroll targets may name a section: "seed", "seed+200", "seed-100".
 const yOf = v => typeof v === 'number' ? v : page.evaluate(v => {
-  const [, id, sign, px] = v.match(/^([\w-]+)(?:([+-])(\d+))?$/);
+  const [, id, sign, px] = v.match(/^(.+?)(?:([+-])(\d+))?$/);
   return document.getElementById(id).offsetTop + (sign === '-' ? -1 : 1) * (+px || 0);
 }, v);
 const scroll = [];

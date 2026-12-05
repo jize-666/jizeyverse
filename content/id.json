@@ -76,7 +76,10 @@
     "title": "Shift malam, sekolah daring di pagi hari",
     "meta": "Freelance waiters · Warung Makan (Burjo) · Mei – Agu 2021",
     "text": "Saat sekolah libur di masa pandemi, aku bekerja shift malam sebagai waiters sambil tetap mengikuti belajar daring pada pagi hari.",
-    "tags": ["Pelayanan pelanggan", "Membagi waktu"]
+    "tags": ["Pelayanan pelanggan", "Membagi waktu"],
+    "morning": "Pagi",
+    "night": "Malam",
+    "switch": "Tampilkan pagi atau malam"
   },
   "jnt": {
     "title": "Menyortir paket",

@@ -132,9 +132,19 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Recorder: 9:16 by default, 15–30 s warning, compressed (Zefan's new preview rule)
   - [x] Preview: `p2-1-the-crack.mp4` (21 s, 9:16, with sound: I.3 → the page cracks and falls → soil + text → back up (the paper reassembles) → down to II.2)
 
+- [x] **P2.2 · II.2 Burjo 2021** (5 Dec) · `js/burjo.js`, `#burjo` in `index.html` / `css/site.css` · content `burjo.morning/night/switch` in EN/ID
+  - [x] A scene cut into the soil (a jagged pocket): sky, city with lit windows, power lines and a street lamp, the street, the warung (cream wall, sachet shelves, menu board, clock, green BURJO sign "WARUNG MAKAN · BUKA 24 JAM", zinc awning, snack strips, green tiled counter, glass case, kettle with steam), a table and red/blue stools
+  - [x] Night (default): dark, warm bulb glow that flickers, steam over the bowls, a moth, clock at 23.40; Morning: blue sky and sun, the clock at 07.00, the table holds a phone showing the class grid and a book (night shifts, online school in the morning)
+  - [x] Toggle ☀ Morning / ☾ Night in the copy (`aria-pressed`, keyboard); the switch fades over ~0.7 s
+  - [x] Layers move at different speeds with scroll (parallax); the text comes up after the scene; only animates while on screen
+  - [x] Reusable Act II scene pattern: `.scene` (200svh) > sticky `.scene-stage` with a canvas and a copy band at the bottom (a left column on wide screens)
+  - [x] Fix: the closed journey map's hidden labels still took width, so it caught taps across ~250 px on the right of the screen (the Night button was untappable on phones); labels now take no space until the map opens
+  - [x] Fix: recorder section offsets like `burjo-300` parsed wrong
+  - [x] Preview: `p2-2-burjo.mp4` (22 s, 9:16, with sound: II.1 → Burjo at night → Morning → Night → scroll on → into II.3)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.2 Burjo (night warung, day/night toggle), then J&T, Little Tiam, Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.3 J&T (package-sorting mini-game, skippable), then Little Tiam, Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

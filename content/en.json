@@ -76,7 +76,10 @@
     "title": "Night shifts, online school in the morning",
     "meta": "Freelance waiter · Warung Makan (Burjo) · May – Aug 2021",
     "text": "When school went online during the pandemic, I worked night shifts as a waiter and still joined online classes every morning.",
-    "tags": ["Customer service", "Managing time"]
+    "tags": ["Customer service", "Managing time"],
+    "morning": "Morning",
+    "night": "Night",
+    "switch": "Show the morning or the night"
   },
   "jnt": {
     "title": "Sorting packages",

@@ -49,12 +49,12 @@ main{display:block}
 .hud-map a::after{content:"";flex:none;width:6px;height:1.5px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
 .hud-map li.past a::after{width:10px;opacity:.6}
 .hud-map li.here a::after{width:18px;height:2px;opacity:1}
-.hud-map .lbl{opacity:0;visibility:hidden;white-space:nowrap;transition:opacity .2s}
+.hud-map .lbl{display:none;white-space:nowrap} /* closed, the map is only its ticks: hidden labels must not widen it (it would catch taps across the page) */
 .map-toggle{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;background:none;cursor:pointer}
 .hud-map.open{background:rgba(0,0,0,.8)}
 .hud-map.open .map-toggle{display:none}
 .hud-map.open li{height:24px}
-.hud-map.open .lbl{opacity:.8;visibility:visible}
+.hud-map.open .lbl{display:inline;opacity:.8}
 .hud-map.open li.here .lbl{opacity:1;font-weight:700}
 .hud-map.open a:hover .lbl,.hud-map.open a:focus-visible .lbl{opacity:1;text-decoration:underline}
 
@@ -118,7 +118,19 @@ main{display:block}
 .crack-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .crack-copy{position:relative;opacity:0;text-shadow:0 1px 12px rgba(20,10,4,.7)}
 .crack-copy h2{font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px}
-.crack-copy p{margin:0}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
+.crack-copy p{margin:0}
+/* Act II scenes: a tall section, a sticky stage with the scene's canvas, the copy in a dark band at the bottom
+   (on wide screens, a column on the left) */
+.scene{height:200svh}
+.scene-stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#f1e6d8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.scene-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-copy{position:absolute;left:0;right:0;bottom:0;padding:64px 24px 28px;opacity:0;background:linear-gradient(rgba(12,8,6,0),rgba(12,8,6,.82) 26%,rgba(12,8,6,.92));font-size:15px}
+.scene-copy h2{font-size:clamp(24px,6vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+.scene-copy p{margin:0 0 10px}.scene-copy .tags{margin-top:6px}
+@media (min-aspect-ratio:1/1){.scene-copy{right:auto;top:0;width:min(30rem,40vw);padding:120px 32px 48px 40px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(12,8,6,.9),rgba(12,8,6,.75) 70%,rgba(12,8,6,0))}}
+.daynight{display:inline-flex;margin:0 0 14px;border:1px solid rgba(241,230,216,.35);border-radius:999px;padding:3px;font:12px "JetBrains Mono",ui-monospace,monospace}
+.daynight button{font:inherit;color:#e9dccb;background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.daynight button[aria-pressed="true"]{background:#f1e6d8;color:#20150d}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
 #garden{background:#473224}#still{background:#3f2d20}#ledger{background:#38281d}#fossils{background:#31231a}
 
 /* --- From the Water Table down: transparent sections over the ASCII background --- */

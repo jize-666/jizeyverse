@@ -10,6 +10,7 @@ import { createSound } from './sound.js';
 import { createResume } from './resume.js';
 import { surface } from './surface.js';
 import { crack } from './crack.js';
+import { burjo } from './burjo.js';
 import { asciiChapters } from './ascii/chapters.js';
 import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
@@ -32,6 +33,7 @@ async function prepare() {
 function start() {
   surface();
   crack({ section: section('crack'), canvas: $('crack-cv'), copy: $('crack-copy') });
+  burjo({ section: section('burjo'), canvas: $('burjo-cv'), copy: $('burjo-copy'), toggle: $('burjo-toggle') });
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });
