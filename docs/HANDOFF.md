@@ -7,7 +7,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 |---|---|
 | Repo (new site lives here) | `jize-666/jizeyverse` |
 | Working branch | `claude/fervent-dijkstra-gmt8cs` |
-| Spec | `docs/PRD.md` (v4, all questions answered; §6b = final 7-sound list) |
+| Spec | `docs/PRD.md` (v5; §6b = final 7-sound list, §6c = ASCII backgrounds) |
 | Task list | `docs/CHECKLIST.md` |
 | Data source (read-only) | `portofolio-zefan-codespaces.zip` in this repo → `content/portfolio.json`, `public/assets/` (photo, garden-notes image) |
 | Extra data source (read-only) | `jize-666/web-porto` (only "Surakarta, Indonesia" is used) |
@@ -26,9 +26,10 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - Garden-notes case study: blank template only, never real Cultivia data.
 - **Sound stays sparse:** only click, chapter transition and the Eye (+ closing VO). Do not add sounds back without asking.
 - **VO:** deep, slow, sharp, even tempo from start to end. Zefan picks by ear; do not re-process the chosen file (no slowmo / pitch tricks) without asking.
+- **ASCII backgrounds (5 Dec):** only from the Water Table (middle of the journey) down to the Core, never on the first screens. Background first, dissolving in from black; the UI comes after it, step by step. Scenes are underground and our own; the reference videos are for technique only, never copied.
 
 ## State right now
-- ✅ PRD v4 done.
+- ✅ PRD v5 done (v5 adds §6c ASCII backgrounds; the scene list there is a draft Zefan confirms per phase).
 - ✅ **Audio done (5 Dec).** Zefan's picks are installed:
 
 | File | Pick | Generation |
@@ -47,7 +48,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
 
 ## Next steps
-1. Start **Phase 1** (engine + Act I); see CHECKLIST §2.
+1. Start **Phase 1** (engine + Act I); see CHECKLIST §2. The ASCII background engine comes at the end of Phase 2, with the Water Table.
 2. Stop for Zefan's review at the end of each phase.
 
 ## Audio history (short)
@@ -73,4 +74,5 @@ The flow also holds nodes for the 42 dropped sounds and the other voices (Final 
 
 ## Reference
 - The ASCII eye reference is Zefan's video (`crimson_eye.py`, "3D Spherical Ink ASCII"). It is not stored in the repo; key traits are written in PRD §6.
+- The ASCII background references are two more videos from Zefan (`afrizal fikri asketik.py`: a girl on a swing through the seasons; `liminal_space_field.py`: a moonlit daisy field). Not stored in the repo; what to borrow (coloured glyph mosaic, living particles, reveal from black, stats line) is written in PRD §6c.
 - Contact data shown on the site: WhatsApp +62 821-3590-2520, zeyvee116@gmail.com, TikTok @tanzuyuuu.

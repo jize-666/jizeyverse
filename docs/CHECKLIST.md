@@ -2,7 +2,7 @@
 
 Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
-Last updated: 5 Dec 2026
+Last updated: 5 Dec 2026 (ASCII backgrounds added)
 
 **Progress:** Planning ✅ · Audio ✅ · Phase 1 ⏭ next · Phase 2 – 5 ⏳
 
@@ -15,6 +15,8 @@ Last updated: 5 Dec 2026
 - [x] Closing line: *"You scrolled this deep… Still think it's basic?"*
 - [x] Eye colour: crimson / black / white (+ cyan only in glitch)
 - [x] Mini-games: yes · Phones: full experience · Act I: clean & plain
+- [x] ASCII backgrounds: Water Table → Core, underground scenes, background first (from black) then UI (PRD §6c, v5)
+- [~] ASCII scene list (PRD §6c table): Zefan confirms per phase review
 
 ## 1. Audio (ElevenLabs)
 - [x] Rounds 1–4 of VO and SFX generated and reviewed (archive artifact: https://claude.ai/artifact/GqwaY88E3EU8cEeVrMCVNK)
@@ -51,25 +53,35 @@ Last updated: 5 Dec 2026
 - [ ] II.6 Cultivia · The Still (distillation, oil drips)
 - [ ] II.7 Cultivia · Field Ledger (flip notebook; blank template, no real data)
 - [ ] II.8 Fossils (SD/SMP/SMK, brush to reveal)
-- [ ] Interlude · Water Table
+- [ ] Vendor pinned Three.js into repo (needed by the ASCII engine)
+- [ ] **ASCII background engine** (shared with the Eye later)
+  - [ ] Full-screen canvas behind everything; layers: ASCII bg → 3D → UI → HUD
+  - [ ] Procedural scene shader → low-res buffer → coloured glyph grid (glyph atlas, glyph picked by what it draws)
+  - [ ] Reveal: black → random sparse → dense → full colour (~1.5 s), `chapter_change` on start
+  - [ ] UI reveal after the background, staggered (~100–150 ms); exit in reverse (UI out, then bg to black)
+  - [ ] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse
+  - [ ] Text readability: background dimmed behind text blocks
+  - [ ] Stats line at the bottom (`water table · drops 312 · flow +0.8 · -40 m`)
+  - [ ] Performance: render only the current (+ next) scene, pause off-screen / hidden tab, adaptive cell size + fps on phones
+  - [ ] Reduced motion → still frame + fade; no WebGL → pre-rendered still
+- [ ] Interlude · Water Table: first ASCII scene (underground river of light, flows sideways; blue/teal)
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)
-- [ ] Vendor pinned Three.js into repo
-- [ ] III.1 The Seed (first 3D, pixel leaves, HTML typing)
-- [ ] III.2 Crystals (skill crystals, size = honest level)
-- [ ] III.3 Roots (work skills → coding skills)
-- [ ] IV.1 The Shaft (3D descent, project cards)
-- [ ] IV.2 Sealed Chambers (data-driven, empty stays sealed)
-- [ ] IV.3 Method (ASCII starts leaking)
+- [ ] III.1 The Seed (first 3D, pixel leaves, HTML typing) · ASCII bg: cracked rock face, light seeping
+- [ ] III.2 Crystals (skill crystals, size = honest level) · ASCII bg: crystal cave, glints
+- [ ] III.3 Roots (work skills → coding skills) · ASCII bg: glowing hanging roots, pulses
+- [ ] IV.1 The Shaft (3D descent, project cards) · ASCII bg: mine shaft, swinging lamp
+- [ ] IV.2 Sealed Chambers (data-driven, empty stays sealed) · ASCII bg: sealed vault seams, crimson veins
+- [ ] IV.3 Method · ASCII bg leaks forward over the 3D scene edges
 - [ ] Zefan review ✋
 
 ## 5. Phase 4 — Acts V–VI (Abyss, Core)
-- [ ] Interlude · Pressure
-- [ ] V.1 Signal (3D ASCII contact links)
-- [ ] V.2 Mantle (free fall, gauge spins)
+- [ ] Interlude · Pressure · background characters pile up denser and darker
+- [ ] V.1 Signal (3D ASCII contact links) · ASCII bg: near-black cavern, static, sonar rings
+- [ ] V.2 Mantle (free fall, gauge spins) · ASCII bg: magma rivers, rising embers
 - [ ] VI.1 **The Eye** — WebGL eye → ASCII shader, crimson 3-tone
-  - [ ] Sclera + veins, radial iris, pupil + highlight, lids, ASCII skin
+  - [ ] Sclera + veins, radial iris, pupil + highlight, lids, ASCII skin (= the Core's ASCII background, darkest + densest)
   - [ ] "ZEFAN" + closing line in ASCII, typed in sync with VO
   - [ ] Wake on scroll (lids open, focus)
   - [ ] Follow cursor / touch (+ tilt if allowed)
@@ -79,7 +91,7 @@ Last updated: 5 Dec 2026
   - [ ] Closing VO (`voice/closing.mp3`) plays once when the eye is fully open
   - [ ] Terminal HUD (`[ENGINE]`, `[MOUSE] yaw pitch pupil`, `[OVERDRIVE]`)
   - [ ] Adaptive resolution, 60 fps desktop
-- [ ] VI.2 Ascend (rewind to surface)
+- [ ] VI.2 Ascend (rewind to surface; every ASCII scene flashes past upward, ends on the white page)
 - [ ] Zefan review ✋
 
 ## 6. Phase 5 — Finishing
@@ -96,6 +108,7 @@ Last updated: 5 Dec 2026
 ## 7. Acceptance (from PRD §10)
 - [ ] All 21 chapters + 2 interludes present, real data only
 - [ ] Act I honestly looks basic; Act VI does not
+- [ ] Water Table → Core: ASCII background first (from black), then UI; none above the Water Table
 - [ ] Full scroll ≈ 10 minutes; minimap, resume, skip work
 - [ ] Eye: follow, blink, wake, overdrive, name, VO + mute
 - [ ] Only the 7 sounds + VO exist; nothing plays before "Sound on"

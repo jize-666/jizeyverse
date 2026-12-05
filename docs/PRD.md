@@ -1,12 +1,12 @@
 # PRD — Zefan's Portfolio: *The Descent*
 
-Status: **v4 · open questions answered** · 4 Dec 2026
+Status: **v5 · ASCII backgrounds added (§6c)** · 5 Dec 2026
 Owner: Zefan (Zefanya Abrar Aditya Putra)
 
 ## 1. Summary
 A new single-page portfolio, built from scratch. The old repos (`web-porto`, the zip in `jizeyverse`) are **data sources only**, not design or code references.
 
-The site is built as a **descent**. The first screen looks like a plain beginner portfolio. Every scroll goes one layer deeper: texture, then motion, then 3D, then full interactive scenes. At the very bottom, the deepest point, a **3D ASCII eye** stares back at the visitor.
+The site is built as a **descent**. The first screen looks like a plain beginner portfolio. Every scroll goes one layer deeper: texture, then motion, then 3D, then full interactive scenes. From the middle of the journey (the Water Table) down, every scene sits on a **living ASCII background** that appears first, before any text (§6c). At the very bottom, the deepest point, a **3D ASCII eye** stares back at the visitor.
 
 > Target reaction: from *"basic portfolio, must be a beginner"* to *"okay… this guy is a master being humble."*
 
@@ -57,7 +57,7 @@ The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 
 | II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
 
 ### Interlude · Water Table
-No text. An underground river of light flows sideways. A breath between the story of work and the story of code.
+No text. **The first ASCII background** (§6c): the screen goes black, then an underground river of light dissolves in, drawn in coloured characters and flowing sideways. A breath between the story of work and the story of code.
 
 ### Act III · Bedrock (`-40 m` → `-2 km`), the turn to digital
 | # | Chapter | Content | Visual / interaction |
@@ -71,10 +71,10 @@ No text. An underground river of light flows sideways. A breath between the stor
 |---|---|---|---|
 | IV.1 | The Shaft | Projects: this portfolio (the garden-notes case study links back to II.7) | The camera **descends a 3D mine shaft**; project cards hang in space and open into detail panels. |
 | IV.2 | Sealed Chambers | Upcoming projects and certificates (Zefan adds more later) | Locked 3D chambers that open as new items are added to the data file. No fake content: an empty chamber just stays sealed. |
-| IV.3 | Method | How I work: field habits applied to code (document everything, honest numbers, team first) | ASCII starts **leaking** into the scene edges; the scene is half 3D, half characters. |
+| IV.3 | Method | How I work: field habits applied to code (document everything, honest numbers, team first) | The ASCII background **leaks forward**: characters spill over the edges of the 3D scene, which ends up half 3D, half characters. |
 
 ### Interlude · Pressure
-No text. The page **compresses**: margins squeeze in, the letters get crushed into ASCII, and the 3D scene shrinks to a point before Act V opens.
+No text. The page **compresses**: margins squeeze in, the letters get crushed into ASCII, the background characters pile up denser and darker, and the 3D scene shrinks to a point before Act V opens.
 
 ### Act V · Abyss (`-35 km` → `-5,000 km`)
 | # | Chapter | Content | Visual / interaction |
@@ -88,7 +88,7 @@ No text. The page **compresses**: margins squeeze in, the letters get crushed in
 | VI.1 | The Eye | Name + closing line | **The ASCII eye.** See §6. |
 | VI.2 | Ascend | "Back to the surface" | Button: the whole journey **rewinds upward** at high speed, back to the plain white page. |
 
-**Colour by act:** I white → II soil browns → III dark stone + first green pixel → IV deep grey with crimson veins → V black → VI black / crimson / white.
+**Colour by act:** I white → II soil browns → III dark stone + first green pixel → IV deep grey with crimson veins → V black → VI black / crimson / white. The ASCII backgrounds (§6c) follow the same colours.
 
 ## 6. The Core (VI.1): 3D ASCII eye (top priority, maximum effort)
 Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
@@ -128,6 +128,43 @@ Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list w
 | overdrive | VI.1 | harsh digital glitch burst on click |
 | pupil_snap | VI.1 | sharp tight contraction click |
 
+## 6c. ASCII backgrounds (Water Table → Core)
+Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `liminal_space_field.py`). They are not stored in the repo. Only the **technique** is borrowed: a whole scene drawn in small coloured characters that is alive (rain, petals, fireflies, wind in the grass), with a tiny stats line at the bottom. The scenes themselves are our own, and they are all **underground**.
+
+**Where:** it starts at the **Water Table**, the exact middle of the journey, and runs to the Core. Acts I–II have no ASCII background, so the change is felt. From the Water Table on, **every chapter has its own ASCII scene** behind the content, each one darker and denser than the one before (smaller characters, heavier glyphs, less light).
+
+**Order of appearance (every chapter from the Water Table on):**
+1. The previous scene fades out to **black** (Zefan said black or white is fine; black suits the underground).
+2. **The background comes first.** It dissolves in from black: characters light up in random order, scattered and dim at first, then denser, then the full coloured scene, in about **1.5 s**. `chapter_change` plays as it starts.
+3. **Then the UI**, one piece at a time: chapter marker, heading, text, cards, 3D objects (about 100–150 ms apart).
+4. Leaving the chapter runs it backwards: the UI goes first, then the background sinks back to black.
+- The visitor never waits: the text is readable within about 2 s, and scrolling quickly past a chapter skips its reveal. Scrolling back up replays it in reverse.
+- With `prefers-reduced-motion`, the background is a still frame and the reveal is a short fade.
+
+**Look**
+- A grid of monospace characters, each with its own colour, as in the references. Characters are chosen by **what they draw**, not only by brightness: `~ -` water, `| / \` roots and beams, `* +` sparkles, `^ '` embers, `# @ % &` dense rock.
+- Everything moves a little all the time (drips, dust, glints, pulses), so the scene feels alive even when the visitor stops scrolling.
+- **Stats line:** a thin monospace line at the bottom edge, like the references, e.g. `water table · drops 312 · flow +0.8 · -40 m`. It leads into the Eye's terminal HUD at the Core.
+- Text stays readable: the background is dimmed behind text blocks.
+
+**Scenes** (draft, to be confirmed in each phase review)
+| Where | Scene | What moves | Colours |
+|---|---|---|---|
+| Water Table | An underground river of light flowing sideways through a cave | ripples, drips from the ceiling, reflections on the walls | deep blue / teal on black |
+| III.1 The Seed | A rock face with a thin crack, light seeping through | falling dust, the crack glow pulsing | dark stone + the first green |
+| III.2 Crystals | A crystal cave | glints and twinkles, a slow sweep of light | dark stone, pale green and white glints |
+| III.3 Roots | Roots hanging from the ceiling, glowing from inside | pulses of light running down the roots, falling soil grains | dark brown and stone, green glow |
+| IV.1 The Shaft | An old mine shaft seen from above: timber beams, rails, a hanging lamp | the lamp swaying, dust, depth parallax with scroll | deep grey, warm lamp light, crimson veins |
+| IV.2 Sealed Chambers | A stone wall with sealed vault seams | the seams breathing light, falling grit | deep grey, crimson veins |
+| IV.3 Method | The same rock, now leaking forward over the 3D scene | characters spilling onto the 3D edges | deep grey, crimson |
+| Pressure | The whole background squeezes; characters pile up | compression, crushing | grey to black |
+| V.1 Signal | A near-black cavern with faint static | sonar-like rings pulsing from the links | black, dim crimson |
+| V.2 Mantle | Rivers of magma in free fall | molten churn, embers rising, heat shimmer | black, crimson, white-hot |
+| VI.1 The Eye | The background becomes the Eye's noisy ASCII skin (§6): the darkest, densest scene | slow noise, reacts to overdrive | black / crimson / white |
+| VI.2 Ascend | Every scene flashes past upward in reverse, ending on the plain white page | the rewind | all, then white |
+
+**Layers (back to front):** ASCII background → 3D scene (transparent) → UI (text, cards) → fixed HUD (gauge, marker, minimap, mute).
+
 ## 7. Content & data sources
 | Data | Source |
 |---|---|
@@ -143,6 +180,7 @@ Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list w
 ## 8. Technical approach
 - Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
 - **Three.js** (pinned version, vendored into the repo) for the Act III–VI scenes; custom GLSL shaders for the ASCII pass and the eye.
+- **One ASCII engine** for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal is a per-character random threshold against a 0–1 progress value. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
 - Scroll drives one global `depth` value (0–1) that every layer reads.
 - A 3D scene only renders while it is on screen.
 - If WebGL isn't available, show a static ASCII image of the eye plus plain content.
@@ -151,9 +189,9 @@ Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list w
 
 ## 9. Phases
 1. **Engine + Act I:** scroll/depth engine, depth gauge, chapter marker, journey map, resume, EN/ID, the plain surface.
-2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, Cultivia (Garden, Still, Field Ledger), Fossils, the Water Table interlude.
-3. **Acts III–IV:** the Seed, skill crystals, roots, the 3D shaft, sealed chambers, the ASCII leak.
-4. **Acts V–VI:** the Pressure interlude, Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend.
+2. **Act II · Soil:** The Crack, Burjo, the J&T mini-game, the Little Tiam ladder, Cultivia (Garden, Still, Field Ledger), Fossils, then the **ASCII background engine** and its first scene, the Water Table interlude.
+3. **Acts III–IV:** the Seed, skill crystals, roots, the 3D shaft, sealed chambers, the ASCII leak, each with its ASCII background.
+4. **Acts V–VI:** the Pressure interlude, Signal, Mantle free fall, **the ASCII eye** (the biggest single piece), Ascend, each with its ASCII background.
 5. **Finishing:** background music, theme toggle, new projects and certificates, GitHub link, domain, performance pass.
 
 Zefan reviews at the end of each phase.
@@ -162,6 +200,7 @@ Zefan reviews at the end of each phase.
 - Every section uses real data, with no placeholders.
 - All 21 chapters and both interludes are present; the first impression (Act I) honestly looks basic, and by Act VI nobody would call it basic.
 - A full scroll takes about 10 minutes; the journey map, resume, and skip-to-contact all work.
+- From the Water Table to the Core, every chapter shows its ASCII background first (dissolving in from black) and only then its UI; nothing above the Water Table uses it.
 - The eye follows the cursor/touch, blinks, wakes on scroll, goes into overdrive on click, shows the name, and plays sound after a click with mute available.
 - Desktop at 60 fps on the eye; playable on a mid-range phone.
 - No horizontal scroll at 360px; no console errors; the EN/ID toggle switches all copy.
@@ -172,3 +211,4 @@ Zefan reviews at the end of each phase.
 3. **Eye colour:** crimson, exactly as in the reference video.
 4. **Length:** about 10 minutes, hence 21 chapters + 2 interludes.
 5. **Mini-games:** yes (package sorting, fossil brushing, plant measuring, notebook).
+6. **ASCII backgrounds** (5 Dec 2026): from the Water Table to the Core, underground scenes of our own, in the style of Zefan's two reference videos. The background always appears first (from black), then the UI. See §6c.
