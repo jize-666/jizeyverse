@@ -13,6 +13,7 @@ import { crack } from './crack.js';
 import { burjo } from './burjo.js';
 import { jnt } from './jnt.js';
 import { tiam } from './tiam.js';
+import { garden } from './garden.js';
 import { asciiChapters } from './ascii/chapters.js';
 import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
@@ -38,11 +39,12 @@ function start() {
   burjo({ section: section('burjo'), canvas: $('burjo-cv'), copy: $('burjo-copy'), toggle: $('burjo-toggle') });
   const sorting = jnt({ section: section('jnt'), canvas: $('jnt-cv'), copy: $('jnt-copy'), game: $('jnt-game') });
   tiam({ section: section('little-tiam'), canvas: $('tiam-cv'), copy: $('tiam-copy'), steps: $('tiam-steps') });
+  const farm = garden({ section: section('garden'), canvas: $('garden-cv'), copy: $('garden-copy'), duties: $('garden-duties'), hint: $('garden-hint') });
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });
   const resume = createResume({ depth, el: $('resume'), seed: capture ? q.get('resume') : null });
-  const parts = [hud, sound, resume, sorting];
+  const parts = [hud, sound, resume, sorting, farm];
   parts.forEach(p => p.setLang(dict));
 
   // EN/ID: every text swaps in place (reveal states stay as they are); the choice is remembered.

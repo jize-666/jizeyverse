@@ -106,7 +106,9 @@
       ["Farmer", "Planting, caring for and looking after the plants."],
       ["Plant census & parameters", "Measuring, observing and improving the plants' condition."],
       ["Livestock", "Caring for and breeding poultry, and looking after a cow."]
-    ]
+    ],
+    "hint": "Point at or tap a plant to measure it",
+    "leaves": "{n} leaves"
   },
   "still": {
     "title": "From garden to essential oil",

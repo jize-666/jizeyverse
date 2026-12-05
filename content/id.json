@@ -106,7 +106,9 @@
       ["Petani", "Merawat, menanam, dan menjaga tanaman."],
       ["Sensus & parameter tanaman", "Mengukur, mengamati, dan memperbaiki kondisi tanaman."],
       ["Peternakan", "Merawat dan mengembangbiakkan unggas, serta merawat sapi."]
-    ]
+    ],
+    "hint": "Arahkan atau ketuk tanaman untuk mengukurnya",
+    "leaves": "{n} daun"
   },
   "still": {
     "title": "Dari kebun jadi minyak atsiri",

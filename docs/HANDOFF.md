@@ -52,7 +52,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
-- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.4 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.5 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -165,9 +165,19 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Revision (Zefan: "transisi barista ke kitchen nya kasar"): the copy band opened mid-climb in one step and the camera jumped with it. Now the paragraph and tags open only after the figure arrives on the top rung, eased over 0.6 s (driven by `js/tiam.js`, not a CSS transition), the camera glides after the band, each climb takes half of its share of scroll (was 35 %) and the figure and camera follow more softly
   - [x] Preview: `p2-4-tiam-v2.mp4` (22.5 s, 9:16, with sound, same path)
 
+- [x] **P2.5 · II.5 Cultivia · Garden** (5 Dec) · `js/garden.js`, `#garden` in `index.html` / `css/site.css` · content `garden.hint/leaves` in EN/ID
+  - [x] One role, three duties, one beat each over the pinned scroll (section 320svh); the current duty is marked in the copy, phones show only that one (the band stays short)
+  - [x] 1 Farmer: raised beds on black mulch in three rows (depth), plants sprout, grow leaf pairs and flower with scroll; the cutaway below ground shows their roots growing; sky, sun, drifting clouds, two hill layers with parallax
+  - [x] 2 Plant census & parameters, the measuring game: point at a plant or tap it and a yellow tape rises beside it with a tag `B-02 · 68 cm · 10 leaves` (code, height, leaves; follows EN/ID). Left alone, the tape measures plant after plant by itself. Hint under the ground line: "Point at or tap a plant to measure it"
+  - [x] 3 Livestock: the view pans to the pen (phones): a cow that ambles, stops to graze and swishes its tail, a hen with three chicks following her (the breeding), two more hens pecking, a coop, hay, a trough
+  - [x] Phones crop most of the sky so the garden fills the space; wide screens show the whole world right of the copy column
+  - [x] Reduced motion: no sway, drifting or wandering; growth, pan and measuring still work
+  - [x] Plant codes and measurements are part of the toy (made up), not Cultivia data
+  - [x] Preview: `p2-5-garden.mp4` (23 s, 9:16, with sound: II.4 → plants grow → the tape measures by itself → a pointer sweeps across the plants → pan to the pen → into II.6)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.5 Cultivia · Garden (growing plants, measure mini-game, animals), then The Still, Field Ledger, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.6 Cultivia · The Still (distillation, oil drips with scroll), then Field Ledger, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.
