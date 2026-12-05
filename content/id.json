@@ -129,6 +129,10 @@
   },
   "fossils": {
     "title": "Sekolah",
+    "meta": "Pendidikan · 2012 – 2024 · Kartasura",
+    "hint": "Usap ke kiri-kanan di atas batu untuk menyapu debunya.",
+    "kinds": ["Daun", "Amonit", "Trilobit"],
+    "dig": ["Sapu batu paling atas (SMK)", "Sapu batu tengah (SMP)", "Sapu batu paling dalam (SD)"],
     "items": [
       ["SMK Muhammadiyah Kartasura", "2021 – 2024"],
       ["SMP Muhammadiyah 1 Kartasura", "2018 – 2021"],

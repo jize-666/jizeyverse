@@ -210,9 +210,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Revision (Zefan 5 Dec, "ga pas line"): shopping list and cash book rows are now real grid cells on the same columns as the headers (one shared grid per page), so every ruled line sits under its header (Item / Brand / Qty / Price / ✓; Date / Description / In / Out / Balance)
   - [x] Preview: `p2-7-ledger.mp4` (24 s, 9:16, with sound: II.6 → notebook on the table → pages turn by scroll → tab to Cash → tab back to Progress → into II.8)
 
+- [x] **P2.8 · II.8 Fossils** (5 Dec, "with a 3D touch" as Zefan asked) · `js/fossils.js`, `#fossils` in `index.html` / `css/site.css` · content `fossils.meta/hint/kinds/dig` in EN/ID
+  - [x] The rock face at the bottom of the soil: strata (browner on top, greyer below), pebbles, hairline cracks, a field brush on a ledge; three stones in their own sockets, one per school, in the order the layers were laid down: SMK nearest the top (a leaf imprint), SMP (an ammonite), SD deepest and oldest (a trilobite)
+  - [x] Each stone starts under a crust of dust. Brushing: mouse, just sweep over it; touch, a sideways scrub (the stones are `touch-action: pan-y`, so a vertical swipe still scrolls). A dashed brush ring shows where it cleans; specks of dust fly off with the stroke; once most of the dust is gone the rest blows away
+  - [x] The 3D touch, our own relief lighting (plain 2D canvas, no library, Act II is above the middle): each stone is a height field (nodule dome + the fossil's whorls and ribs, segments and swept-back pleurae, or veins pressed in) turned into normals once; every frame a lamp lights it (it follows the brush, later the tilt), so the ridges catch the light as it moves
+  - [x] Cleaned, the stone lifts out of its socket toward you (CSS 3D: translateZ, a growing drop shadow, a small pop) and tilts with the pointer or sways on its own; its specimen tag (kind, school, years) comes up beside it; the list in the copy lights that school (wide screens; on phones the tags carry it and the list stays for screen readers)
+  - [x] Nothing waits for the game: scrolling on past the chapter uncovers any stone still buried; keyboard: Enter on a stone uncovers it (each stone is a button with its own label); reduced motion: stones already clean and lifted, nothing sways
+  - [x] The Act II title animation (sediment) runs on its copy like the other soil chapters; the section is 240svh so there is time to brush
+  - [x] Preview: `p2-8-fossils.mp4` (24 s, 9:16, with sound: II.7 → II.8 → brush the three stones → tilt the ammonite → down into the Water Table through the glitch)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.8 Fossils (SD/SMP/SMK, brush to reveal, with a 3D touch as Zefan asked), then Zefan reviews Phase 2; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2 is built** (P2.1–P2.8): Zefan reviews Phase 2; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

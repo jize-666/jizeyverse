@@ -198,10 +198,24 @@
     </div>
   </div>
 </section>
-<section class="chapter stub soil" id="fossils">
-  <div class="stub-in">
-    <h2 data-i18n="fossils.title"></h2>
-    <ul class="pairs" data-list="fossils.items"></ul>
+<!-- II.8 Fossils: school as three fossils in the rock, brushed clean, lifted out in 3D (js/fossils.js) -->
+<section class="chapter soil scene" id="fossils">
+  <div class="scene-stage">
+    <canvas class="scene-cv" id="fossils-cv" aria-hidden="true"></canvas>
+    <div class="digs" id="fossils-digs">
+      <button type="button" class="dig" data-i18n-attr="aria-label:fossils.dig.0"><canvas aria-hidden="true"></canvas></button>
+      <div class="plate" aria-hidden="true"><small data-i18n="fossils.kinds.0"></small><b data-i18n="fossils.items.0.0"></b><span data-i18n="fossils.items.0.1"></span></div>
+      <button type="button" class="dig" data-i18n-attr="aria-label:fossils.dig.1"><canvas aria-hidden="true"></canvas></button>
+      <div class="plate" aria-hidden="true"><small data-i18n="fossils.kinds.1"></small><b data-i18n="fossils.items.1.0"></b><span data-i18n="fossils.items.1.1"></span></div>
+      <button type="button" class="dig" data-i18n-attr="aria-label:fossils.dig.2"><canvas aria-hidden="true"></canvas></button>
+      <div class="plate" aria-hidden="true"><small data-i18n="fossils.kinds.2"></small><b data-i18n="fossils.items.2.0"></b><span data-i18n="fossils.items.2.1"></span></div>
+    </div>
+    <div class="scene-copy" id="fossils-copy">
+      <h2 data-i18n="fossils.title"></h2>
+      <p class="meta" data-i18n="fossils.meta"></p>
+      <ul class="pairs" id="fossils-list" data-list="fossils.items"></ul>
+      <p class="hint" data-i18n="fossils.hint"></p>
+    </div>
   </div>
 </section>
 

@@ -54,7 +54,7 @@ The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 
 | II.5 | Cultivia · Garden · 2025–now | Farmer, plant census & parameters, livestock | A **garden that grows** as you scroll; measure a plant with the cursor; poultry and a cow wander in the back. |
 | II.6 | Cultivia · The Still | Distillation operator: garden material → essential oil | An animated **distillation still**: steam rises, the condenser cools, and oil drips drop by drop with scroll. |
 | II.7 | Cultivia · Field Ledger | Documenter, purchasing, cash records; the garden-notes case study lives here | An **interactive field notebook**: flip pages for daily progress, shopping list, and cash book (blank template, never real Cultivia data). |
-| II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
+| II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three fossils in the rock, in layer order (SMK a leaf, SMP an ammonite, SD a trilobite, deepest), revealed by brushing with the cursor (a sideways scrub on touch); a cleaned stone lifts out in 3D (relief lighting, tilt) and shows its specimen tag. |
 
 ### Interlude · Water Table
 No text. **The first ASCII background** (§6c): the brown page **glitches** and breaks into black, the empty black holds for a moment, abstract numbers stream up out of the depth, and they turn into an underground river of light, drawn in coloured characters and flowing sideways (§6d). A breath between the story of work and the story of code.

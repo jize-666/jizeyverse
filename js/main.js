@@ -16,6 +16,7 @@ import { tiam } from './tiam.js';
 import { garden } from './garden.js';
 import { still } from './still.js';
 import { ledger } from './ledger.js';
+import { fossils } from './fossils.js';
 import { asciiChapters } from './ascii/chapters.js';
 import { createType } from './type/index.js';
 import { createGlitch } from './glitch.js';
@@ -45,6 +46,7 @@ function start() {
   const farm = garden({ section: section('garden'), canvas: $('garden-cv'), copy: $('garden-copy'), duties: $('garden-duties'), hint: $('garden-hint') });
   const distil = still({ section: section('still'), canvas: $('still-cv'), copy: $('still-copy') });
   ledger({ section: section('ledger'), canvas: $('ledger-cv'), copy: $('ledger-copy'), duties: $('ledger-duties'), book: $('ledger-book') });
+  fossils({ section: section('fossils'), canvas: $('fossils-cv'), copy: $('fossils-copy'), digs: $('fossils-digs'), list: $('fossils-list') });
   const type = createType({ chapters: CHAPTERS, section }); // text animation by depth (js/type)
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });

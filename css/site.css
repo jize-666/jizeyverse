@@ -131,7 +131,7 @@ main{display:block}
 .daynight{display:inline-flex;margin:0 0 14px;border:1px solid rgba(241,230,216,.35);border-radius:999px;padding:3px;font:12px "JetBrains Mono",ui-monospace,monospace}
 .daynight button{font:inherit;color:#e9dccb;background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
 .daynight button[aria-pressed="true"]{background:#f1e6d8;color:#20150d}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
-#garden{background:#473224}#still{background:#3f2d20}#ledger{background:#38281d}#fossils{background:#31231a}
+#garden{background:#473224}#still{background:#3f2d20}#ledger{background:#38281d}#fossils{background:#31231a;height:240svh}
 
 /* --- From the Water Table down: transparent sections over the ASCII background --- */
 .asc{height:150svh;color:#e9f7f6;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -266,3 +266,19 @@ tx-sweep{position:absolute;left:-24px;right:-24px;top:0;height:40%;pointer-event
   background:linear-gradient(transparent,rgba(170,255,245,.18) 45%,rgba(220,255,250,.32) 50%,rgba(170,255,245,.18) 55%,transparent)}
 .tx-band{position:absolute;margin:0;pointer-events:none;text-shadow:calc(var(--split,0)*1px) 0 rgba(var(--tint),.85),calc(var(--split,0)*-1px) 0 rgba(255,255,255,.25)}
 tx-cur{position:absolute;left:0;top:0;width:.6em;background:#9fd0d0;pointer-events:none;box-shadow:0 0 12px rgba(159,208,208,.8)}
+
+/* II.8 Fossils (js/fossils.js): stones in the rock; a sideways scrub brushes (a vertical swipe still scrolls) */
+.digs{position:absolute;inset:0;perspective:900px;opacity:0}
+.dig{position:absolute;padding:0;border:0;background:none;cursor:crosshair;touch-action:pan-y;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;will-change:transform}
+.dig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(calc(var(--lift,0)*10px) calc(var(--lift,0)*18px) calc(4px + var(--lift,0)*12px) rgba(0,0,0,calc(.35 + var(--lift,0)*.3)))}
+.dig:focus-visible{outline:2px dashed #d9c9a4;outline-offset:-14px;border-radius:50%}
+.plate{position:absolute;opacity:0;pointer-events:none;padding:8px 10px 9px;background:#ece3cf;color:#2b2118;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.45);font:12px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-left:3px solid #8c5a32}
+.plate.to-left{border-left:0;border-right:3px solid #8c5a32;text-align:right}
+.plate small{display:block;font:10px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7a5a3c;margin-bottom:2px}
+.plate b{display:block;font-weight:650}
+.plate span{display:block;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#5a4636}
+#fossils .pairs li{margin:0 0 8px;opacity:.4;transition:opacity .4s}
+#fossils .pairs li.on{opacity:1}
+#fossils .hint{font-size:13px;opacity:.75;margin:6px 0 0}
+@media (max-aspect-ratio:1/1){#fossils .pairs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}} /* phones: the tags carry it */
+@media (prefers-reduced-motion:reduce){#fossils .pairs li{opacity:1}}
