@@ -10,10 +10,12 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- Layers back to front (PRD §6c): ASCII background → sections → cursor trail → bar / HUD. -->
+<!-- Layers back to front (PRD §6c): page sections → ASCII background, glitch → ASCII chapters' UI → trail, jump curtain → bar / HUD. -->
 <canvas class="ascii-bg" id="bg"></canvas>
 <div class="ascii-still" id="ascii-still"></div>
+<canvas class="glitch" id="glitch" aria-hidden="true"></canvas>
 <canvas class="trail" id="trail" aria-hidden="true"></canvas>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
 
 <!-- The bar: a plain nav in Act I; from Act II the HUD takes over ("Zefan" becomes the chapter marker). -->
 <header class="bar" id="bar">

@@ -10,6 +10,7 @@ import { createSound } from './sound.js';
 import { createResume } from './resume.js';
 import { surface } from './surface.js';
 import { asciiChapters } from './ascii/chapters.js';
+import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
 
 const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
@@ -29,7 +30,7 @@ async function prepare() {
 
 function start() {
   surface();
-  const depth = createDepth(CHAPTERS);
+  const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });
   const resume = createResume({ depth, el: $('resume'), seed: capture ? q.get('resume') : null });
@@ -48,6 +49,7 @@ function start() {
   // Act I stays silent (it is the plain page); never more than one whoosh per 0.7 s.
   let lastWhoosh = -1e9, first = true;
   const ascii = asciiChapters({
+    glitch: createGlitch({ canvas: $('glitch') }),
     sections: CHAPTERS.map(c => section(c.id)), scenes: [waterTable], auto: false,
     canvas: $('bg'), still: $('ascii-still'), stats: $('stats'), forceStill: q.has('nogl'),
     hud: [$('marker'), $('gauge'), $('map')],

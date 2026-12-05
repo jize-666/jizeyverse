@@ -30,6 +30,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - **Sound stays sparse:** only click, chapter transition and the Eye (+ closing VO). Do not add sounds back without asking.
 - **VO:** deep, slow, sharp, even tempo from start to end. Zefan picks by ear; do not re-process the chosen file (no slowmo / pitch tricks) without asking.
 - **ASCII backgrounds (5 Dec):** only from the Water Table (middle of the journey) down to the Core, never on the first screens. Background first, dissolving in from black; the UI comes after it, step by step. Scenes are underground and our own; the reference videos are for technique only, never copied.
+- **Transitions (5 Dec):** never a plain cut to black. Into the Water Table: the brown page glitches → empty black → abstract numbers → the ASCII scene. **Every act entry gets its own transition, each better than the one above; from the middle down they are real 3D** (engine, objects, and the UI too): multi-layer parallax, deep parallax, perspective shift (PRD §6d).
 
 ## State right now
 - ✅ PRD v5 done (v5 adds §6c ASCII backgrounds; the scene list there is a draft Zefan confirms per phase).
@@ -49,7 +50,8 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
   Processing: edge silence trimmed (tails kept), one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS, mp3 128 kbps.
 - ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
-- ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review. The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
+- ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec). The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -111,9 +113,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|des
   - [x] Fixes: the ASCII still layer and chapter II.6 shared the id `still`, which threw the depth engine off around II.5–II.6 (visible for a moment in the P1.2 video); sections are now looked up inside `main` only and ids are unique. No sideways scroll at 360 px (the crack stops at the edges, the dark pool behind text is clipped)
   - [x] Preview: `p1-3-resume-lang-sound-phone.mp4` (23.5 s, phone, with sound: resume → Continue → ID → scroll Act II → minimap to the Water Table → EN → III.1)
 
+- [x] **T4 · Transition into the Water Table** (5 Dec) · `js/glitch.js`, `js/ascii/engine.js`, `js/ascii/chapters.js`, `js/depth.js`
+  - [x] Down: the brown page glitches for 0.75 s (it jolts and skews, colour spikes, torn soil bands, red/cyan split lines, noise blocks; black bands eat it) → cut to black → empty black 0.45 s → abstract numbers (digits 0–9 added to the glyph atlas) → the Water Table dissolves out of them; `chapter_change` plays as the numbers start
+  - [x] The numbers are in depth: four layers stream toward the viewer from a drifting vanishing point (parallax between layers); near ones swell into flickering clusters; a faint grain of digits behind
+  - [x] Up: the scene sinks back through the numbers to black, then the black breaks apart over the soil (0.48 s)
+  - [x] Every ASCII chapter change now goes through the numbers too (scene → numbers → black → numbers → next scene)
+  - [x] The Water Table section carries the Act II soil colour, so the whole screen is brown when it glitches; fast scrolls and reduced motion skip the glitch; jumps (journey map, skip, resume) dip to black and back (a curtain), then the reveal plays where they land
+  - [x] Fix: scroll speed is now measured once per frame (it was measured in the scroll event, whose times can bunch up; under the recorder's fake clock a normal scroll read as "fast" and skipped reveals)
+  - [x] Preview: `t4-water-table-transition-phone.mp4` (12 s, phone, with sound: II.8 → glitch → black → numbers → Water Table → back up to II.8)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. Then **Phase 2** (Act II scenes); see CHECKLIST §3.
+2. Then **Phase 2** (Act II scenes, starting with II.1 The Crack, the transition into Act II); see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

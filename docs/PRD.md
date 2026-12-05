@@ -1,6 +1,6 @@
 # PRD — Zefan's Portfolio: *The Descent*
 
-Status: **v5 · ASCII backgrounds added (§6c)** · 5 Dec 2026
+Status: **v6 · transitions between acts (§6d)** · 5 Dec 2026 (v5 added the ASCII backgrounds, §6c)
 Owner: Zefan (Zefanya Abrar Aditya Putra)
 
 ## 1. Summary
@@ -57,7 +57,7 @@ The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 
 | II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
 
 ### Interlude · Water Table
-No text. **The first ASCII background** (§6c): the screen goes black, then an underground river of light dissolves in, drawn in coloured characters and flowing sideways. A breath between the story of work and the story of code.
+No text. **The first ASCII background** (§6c): the brown page **glitches** and breaks into black, the empty black holds for a moment, abstract numbers stream up out of the depth, and they turn into an underground river of light, drawn in coloured characters and flowing sideways (§6d). A breath between the story of work and the story of code.
 
 ### Act III · Bedrock (`-40 m` → `-2 km`), the turn to digital
 | # | Chapter | Content | Visual / interaction |
@@ -134,10 +134,11 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 **Where:** it starts at the **Water Table**, the exact middle of the journey, and runs to the Core. Acts I–II have no ASCII background, so the change is felt. From the Water Table on, **every chapter has its own ASCII scene** behind the content, each one darker and heavier than the one before (heavier glyphs, less light).
 
 **Order of appearance (every chapter from the Water Table on):**
-1. The previous scene fades out to **black** (Zefan said black or white is fine; black suits the underground).
-2. **The background comes first.** It dissolves in from black: characters light up in random order, scattered and dim at first, then denser, then the full coloured scene, in about **1.5 s**. `chapter_change` plays as it starts.
-3. **Then the UI**, one piece at a time: chapter marker, heading, text, cards, 3D objects (about 100–150 ms apart).
-4. Leaving the chapter runs it backwards: the UI goes first, then the background sinks back to black.
+1. The previous scene sinks back through numbers to **black** (Zefan said black or white is fine; black suits the underground). Coming from the page (the Water Table), the page glitches to black instead (§6d).
+2. **Empty black** for a moment, then **abstract numbers**: digits flicker up in clusters and stream toward the viewer (Zefan, 5 Dec).
+3. **The background comes first.** The numbers turn into the scene: characters change in random order, scattered at first, then denser, then the full coloured scene, in about **1.5 s**. `chapter_change` plays as the numbers start.
+4. **Then the UI**, one piece at a time: chapter marker, heading, text, cards, 3D objects (about 100–150 ms apart).
+5. Leaving the chapter runs it backwards: the UI goes first, then the background sinks back through the numbers to black.
 - The visitor never waits: the text is readable within about 2 s, and scrolling quickly past a chapter skips its reveal. Scrolling back up replays it in reverse.
 - With `prefers-reduced-motion`, the background is a still frame and the reveal is a short fade.
 
@@ -166,6 +167,21 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 
 **Layers (back to front):** ASCII background → 3D scene (transparent) → UI (text, cards) → fixed HUD (gauge, marker, minimap, mute).
 
+## 6d. Transitions between acts (Zefan, 5 Dec 2026)
+Every time the journey **enters a new act** (or interlude) it gets its own transition, and **each one is better than the one above it**. Above the middle they are flat (paper, glitch). **From the middle down they are real 3D**: the engine renders true depth (a moving camera, layers at different distances), the objects are 3D, and the UI moves in 3D too (CSS perspective: pieces come in from depth, tilt with the camera). Ideas Zefan named: multi-layer parallax, deep parallax, perspective shift.
+
+| Entering | Transition | Built in |
+|---|---|---|
+| Act II · Soil | The Crack: the white page tears, paper fragments fall away and reveal earth (II.1) | Phase 2 |
+| Water Table | **Glitch**: the brown page jolts sideways, its colours spike, torn soil bands, red/cyan split lines and blocks of noise; black bands eat it → **empty black** (~0.45 s) → **abstract numbers** in four depth layers streaming toward the viewer from a drifting vanishing point (near ones swell into flickering clusters: the first taste of 3D) → the scene. Going back up: the scene sinks through the numbers to black, and the black breaks apart over the soil | ✅ T4 |
+| Act III · Bedrock | First full 3D transition: the camera pushes forward through the numbers into the rock; the rock is several ASCII layers at different depths sliding past each other (multi-layer parallax); the UI arrives on 3D planes out of depth | Phase 3 |
+| Act IV · Deep | **Perspective shift**: the whole view (ASCII rock, 3D scene, UI planes) tilts down into the shaft and the camera drops, deep parallax all the way down | Phase 3 |
+| Pressure → Act V · Abyss | **Dolly zoom**: the layers squeeze together along the depth axis, everything collapses to a point (the Pressure interlude), then opens onto black | Phase 4 |
+| Act VI · The Core | **Free fall** through many parallax layers of ASCII magma (V.2 Mantle), ending as the Eye rises out of the depth | Phase 4 |
+
+- Inside an act, chapter to chapter, the background goes back through the numbers to black and in again (§6c); from Act III on the camera also drifts in 3D between chapters.
+- A fast scroll or a jump (journey map, skip to contact) skips the slow parts; reduced motion: short fades only.
+
 ## 7. Content & data sources
 | Data | Source |
 |---|---|
@@ -181,7 +197,7 @@ Reference: two videos Zefan sent on 5 Dec 2026 (`afrizal fikri asketik.py` and `
 ## 8. Technical approach
 - Static site, no build step: `index.html` + `css/` + `js/` + `assets/`, with ES modules.
 - **Three.js** (pinned version, vendored into the repo) for the Act III–VI scenes; custom GLSL shaders for the ASCII pass and the eye.
-- **One ASCII engine** (`js/ascii/engine.js`, plain WebGL2, no Three.js) for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal is a per-character random threshold against a 0–1 progress value. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
+- **One ASCII engine** (`js/ascii/engine.js`, plain WebGL2, no Three.js) for both the backgrounds and the Eye: each background is a small procedural shader scene (no video files), rendered at low resolution and turned into coloured characters through a glyph atlas. The reveal runs in steps: empty black, abstract numbers (0–1), then a per-character random threshold against the scene's 0–1 progress value. From Act III down the scenes become real 3D (a camera with position and direction, layers at true depths) for the §6d transitions; the UI gets CSS 3D (perspective, `translateZ`) to match. The page-to-ASCII glitch is `js/glitch.js`. Only the current scene renders (plus the next one during a transition); it pauses when off-screen or when the tab is hidden; character size and frame rate adapt on phones. Without WebGL each scene falls back to a pre-rendered still.
 - Scroll drives one global `depth` value (0–1) that every layer reads.
 - A 3D scene only renders while it is on screen.
 - If WebGL isn't available, show a static ASCII image of the eye plus plain content.

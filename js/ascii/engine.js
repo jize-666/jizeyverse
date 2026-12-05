@@ -1,13 +1,15 @@
 // ASCII background engine (PRD §6c).
 // A scene is a small GLSL function evaluated once per character cell (pass 1, low-res texture:
 // rgb = colour, a = glyph index). Pass 2 draws every cell's glyph from a font atlas at full res.
-// The reveal is a per-cell random threshold against `rev` (0 = black, 1 = full scene).
+// The reveal runs in three steps (Zefan, 5 Dec): empty black, then abstract numbers (`dig`, 0..1: flickering
+// digits gathering in drifting clusters), then a per-cell random threshold against `rev` turns them into the scene.
 
-export const GLYPHS = " .,:;'`-~=+*^|/\\#%@&ovVOx$8";
+export const GLYPHS = " .,:;'`-~=+*^|/\\#%@&ovVOx$80123456789"; // the last ten are the digits 0-9
 const NAMES = { SP: ' ', DOT: '.', COM: ',', COL: ':', SEM: ';', APO: "'", BT: '`', DASH: '-', TIL: '~', EQ: '=',
   PLUS: '+', STAR: '*', CAR: '^', BAR: '|', SL: '/', BS: '\\', HASH: '#', PCT: '%', AT: '@', AMP: '&',
   o: 'o', v: 'v', V: 'V', O: 'O', x: 'x', DOL: '$', N8: '8' };
-const GLSL_GLYPHS = Object.entries(NAMES).map(([k, c]) => `const float G_${k}=${GLYPHS.indexOf(c)}.;`).join('\n');
+const GLSL_GLYPHS = Object.entries(NAMES).map(([k, c]) => `const float G_${k}=${GLYPHS.indexOf(c)}.;`).join('\n')
+  + `\nconst float G_D0=${GLYPHS.length - 10}.;`;
 
 // Shared helpers every scene can use. h11/h21 are mirrored in JS where a scene needs the same numbers.
 export const GLSL_NOISE = `
@@ -21,10 +23,11 @@ export const h11 = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v -
 const VS = `#version 300 es
 layout(location=0) in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
-// uGrid: cols, rows. uCellUV: one cell in scene units (screen height = 1). uT: seconds. uRev: reveal 0..1.
+// uGrid: cols, rows. uCellUV: one cell in scene units (screen height = 1). uT: seconds.
+// uDig: abstract numbers 0..1. uRev: the scene 0..1 (each cell passes through a digit on its way in).
 const sceneShader = s => `#version 300 es
 precision highp float;
-uniform vec2 uGrid,uCellUV;uniform float uT,uRev;uniform vec3 uTint;
+uniform vec2 uGrid,uCellUV;uniform float uT,uRev,uDig;uniform vec3 uTint;
 out vec4 o;
 ${GLSL_GLYPHS}
 ${GLSL_NOISE}
@@ -38,12 +41,32 @@ void main(){
  col*=1.-.38*smoothstep(.35,1.05,length(vc*vec2(.75,1.25)));
  float st=pow(h21(cell*.71+3.1),.65)*.72;
  float lp=clamp((uRev-st)/.28,0.,1.);
- if(lp<=0.){g=0.;col=vec3(0.);}
- else if(lp<.45){
-  float r=h21(cell+floor(uT*14.)*.913);
-  g=r<.15?G_COL:r<.3?G_PLUS:r<.45?G_STAR:r<.6?G_HASH:r<.75?G_PCT:r<.88?G_x:G_DOL;
-  col=mix(col,uTint,.55)*(.25+lp*1.2);
- } else col*=.45+.55*smoothstep(.45,1.,lp);
+ // Abstract numbers, in depth: four layers of sparse digits stream toward the viewer from a drifting
+ // vanishing point (perspective, so the layers slide past each other: parallax). Far ones are single
+ // specks, near ones swell into flickering clusters and pass by. Behind them, a faint grain of digits.
+ // Every digit flickers and changes at its own pace.
+ float dl=0.;
+ if(uDig>0.){
+  vec2 pc=vc+vec2(sin(uT*.31),cos(uT*.23))*.07;
+  for(int i=0;i<4;i++){
+   float fi=float(i),z=fract(fi*.25+.13-uT*.11),zz=mix(.06,1.,z*z);
+   vec2 q=pc*zz*22.+vec2(fi*13.7,fi*7.3),id=floor(q);
+   if(h21(id+fi*31.)<1.-(.1+.16*uDig))continue;
+   float d=length(fract(q)-.5-(vec2(h21(id+1.3),h21(id+2.7))-.5)*.5)/.1;
+   if(d>=1.||h21(cell+floor(uT*9.)+fi)<d*.75)continue;
+   float a=smoothstep(1.,.72,z)*smoothstep(.02,.2,z)*smoothstep(fi*.17,fi*.17+.3,uDig)*(1.-d*.55);
+   dl=max(dl,a);
+  }
+  float cl=vn(cell*vec2(.05,.065)+vec2(uT*.45,-uT*.3));
+  if(cl*.7+h21(cell*1.73+5.9)*.3>1.-uDig*.45)dl=max(dl,.3*cl);
+ }
+ float rate=3.+15.*h21(cell+7.7);
+ float dg=G_D0+floor(h21(cell*1.31+floor(uT*rate+h21(cell+2.)*9.))*10.);
+ float fl=h21(cell*.77+floor(uT*rate*.6));
+ vec3 dcol=mix(vec3(.62,.66,.68),uTint*1.5,.4)*(.3+.7*fl)*(.3+1.5*dl);
+ if(lp<=0.){ if(dl>0.){g=dg;col=dcol;} else {g=0.;col=vec3(0.);} }
+ else if(lp<.45){ g=dg; col=mix(dcol,col,lp/.45)*(.7+lp); }
+ else col*=.45+.55*smoothstep(.45,1.,lp);
  o=vec4(col*1.12,g/255.);
 }`;
 
@@ -77,7 +100,7 @@ export class AsciiBackground {
     const gl = this.gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 not available');
     this.scenes = new Map(); this.progs = new Map();
-    this.rev = 0; this.veil = 0; this.scene = null; this.state = null;
+    this.rev = 0; this.dig = 0; this.veil = 0; this.scene = null; this.state = null;
     this.steps = []; this.raf = 0; this.t0 = performance.now();
     this.dprScale = 1; this.frames = 0; this.fpsT = 0; this.fps = 60; this.slow = 0; this.statT = 0;
     this.draw = this._prog(DRAW);
@@ -94,24 +117,32 @@ export class AsciiBackground {
 
   add(scene) { this.scenes.set(scene.id, scene); return this; }
 
-  // Fade to black (if the page was showing), dissolve out any other scene, then dissolve `id` in.
-  show(id, { fast = false, onStart } = {}) {
+  // Black (fading over the page, or at once with cut: the screen is already black), any other scene back to
+  // numbers and out, a moment of empty black, the abstract numbers, then the scene. long: the slower intro
+  // for the first scene after the page (the Water Table).
+  show(id, { fast = false, onStart, cut = false, long = false } = {}) {
     if (!this.scenes.has(id)) throw new Error(`Unknown ASCII scene: ${id}`);
-    const k = this.rm || fast, steps = [];
-    steps.push({ prop: 'veil', to: 1, ms: k ? 150 : 400 });
+    const k = this.rm || fast, steps = [], fresh = this.scene !== id || this.rev < .05;
+    steps.push({ prop: 'veil', to: 1, ms: cut ? 0 : k ? 150 : 400 });
     if (this.scene !== id) {
       steps.push({ prop: 'rev', to: 0, ms: k ? 150 : 700 });
+      steps.push({ prop: 'dig', to: 0, ms: k ? 100 : 400 });
       steps.push({ call: () => this._use(id) });
     }
+    if (fresh && !k) steps.push({ wait: long ? 450 : 250 });
     if (onStart) steps.push({ call: onStart });
-    steps.push({ prop: 'rev', to: 1, ms: k ? 250 : 1500 });
+    steps.push({ prop: 'dig', to: 1, ms: k ? 150 : long ? 1200 : 700 });
+    steps.push({ prop: 'rev', to: 1, ms: k ? 250 : long ? 1500 : 1400 });
     return this._run(steps);
   }
 
-  // Dissolve back to black. With unveil, also fade the black away so the page underneath shows.
-  hide({ fast = false, unveil = false } = {}) {
-    const k = this.rm || fast, steps = [{ prop: 'rev', to: 0, ms: k ? 200 : 900 }];
-    if (unveil) steps.push({ prop: 'veil', to: 0, ms: k ? 150 : 400 });
+  // Back through the numbers to black. With unveil, then take the black away (fading, or at once with cut,
+  // when something else covers the screen) so the page underneath shows; without it, make sure it is black
+  // (at once with cut).
+  hide({ fast = false, unveil = false, cut = false } = {}) {
+    const k = this.rm || fast;
+    const steps = [{ prop: 'rev', to: 0, ms: k ? 200 : 900 }, { prop: 'dig', to: 0, ms: k ? 100 : 450 }];
+    steps.push({ prop: 'veil', to: unveil ? 0 : 1, ms: cut ? 0 : k ? 150 : 400 });
     return this._run(steps);
   }
 
@@ -200,6 +231,7 @@ export class AsciiBackground {
     while (this.steps.length) {
       const s = this.steps[0];
       if (s.call) { s.call(); this.steps.shift(); continue; }
+      if (s.wait != null) { s.t0 ??= now; if (now - s.t0 < s.wait) break; this.steps.shift(); continue; }
       // A tween's length scales with the distance left, so a half-done dissolve reverses in half the time.
       if (s.t0 == null) { s.t0 = now; s.from = this[s.prop]; s.ms *= Math.abs(s.to - s.from); }
       const k = s.ms > 0 ? Math.min(1, (now - s.t0) / s.ms) : 1;
@@ -221,7 +253,7 @@ export class AsciiBackground {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, this.cols, this.rows);
     gl.useProgram(P.p);
     gl.uniform2f(P.u('uGrid'), this.cols, this.rows); gl.uniform2f(P.u('uCellUV'), ...this.cellUV);
-    gl.uniform1f(P.u('uT'), t); gl.uniform1f(P.u('uRev'), this.rev);
+    gl.uniform1f(P.u('uT'), t); gl.uniform1f(P.u('uRev'), this.rev); gl.uniform1f(P.u('uDig'), this.dig);
     gl.uniform3fv(P.u('uTint'), s.tint || [.4, .5, .55]);
     s.uniforms?.(gl, P.u, t, this.state);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

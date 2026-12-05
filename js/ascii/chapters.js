@@ -6,6 +6,9 @@
 // chapter's [data-reveal] pieces one by one, and the stats line last. A fast scroll skips the slow parts.
 // The HUD pieces (marker, gauge, map) take part whenever either side is an ASCII chapter: out first, in first.
 // Without WebGL2 each scene's pre-rendered still fades in instead.
+// Crossing between the page and the ASCII world (PRD §6d): with a glitch (js/glitch.js), going down the soil
+// on screen glitches to black, then empty black, abstract numbers, the scene; going up, the scene sinks back
+// through the numbers to black, which breaks apart over the soil.
 // auto: watch scroll itself (dev pages); otherwise the depth engine calls enter(section, fast).
 // onSwap(section): the old UI is gone (relabel the HUD now). onStart(section): the chapter starts (its scene
 // begins to dissolve in, or at once when there is no scene): the moment for chapter_change.
@@ -13,7 +16,7 @@ import { AsciiBackground } from './engine.js';
 
 const FAST = 4; // px per ms; faster scrolling skips the reveal
 
-export function asciiChapters({ sections, scenes, canvas, still, stats, hud = [], onSwap, onStart, auto = true,
+export function asciiChapters({ sections, scenes, canvas, still, stats, hud = [], onSwap, onStart, auto = true, glitch,
   forceStill = false, reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches }) {
   const byId = new Map(scenes.map(s => [s.id, s]));
   const engine = !forceStill && AsciiBackground.supported()
@@ -65,17 +68,29 @@ export function asciiChapters({ sections, scenes, canvas, still, stats, hud = []
     }
     return new Promise(r => { fade(still, id ? 1 : 0, 0, ms); setTimeout(r, ms); });
   }
-  function background(id, fast, my, sec) {
+  async function background(id, fast, my, sec, prev) {
     if (!engine) return stillTo(id, fast).then(() => my === seq);
+    const down = glitch && prev === null && id !== null, up = glitch && prev !== null && id === null;
+    if (up) { // the scene sinks to black, then the black breaks apart over the soil
+      if (!(await engine.hide({ fast })) || my !== seq) return false;
+      glitch.cover();
+      await engine.hide({ unveil: true, cut: true });
+      if (my !== seq) { glitch.clear(); return false; }
+      return glitch.run('out', { fast }).then(() => true);
+    }
+    const cut = down && await glitch.run('in', { fast });
+    if (my !== seq) { glitch.clear(); return false; }
     if (id === null) return engine.hide({ fast, unveil: true });
-    if (id === '') return engine.hide({ fast });
-    return engine.show(id, { fast, onStart: () => onStart?.(sec) });
+    const done = id === '' ? engine.hide({ fast, cut })
+      : engine.show(id, { fast, cut, long: down, onStart: () => onStart?.(sec) });
+    if (cut) glitch.release();
+    return done;
   }
 
   async function go(sec, fast = speed > FAST) {
     const my = ++seq;
     const id = sec && 'ascii' in sec.dataset ? sec.dataset.ascii : null;
-    const deep = id !== null || lastId !== null, withHud = deep ? hud : [];
+    const prev = lastId, deep = id !== null || prev !== null, withHud = deep ? hud : [];
     lastId = id;
     // 1. the old chapter's UI leaves first (newest first)
     const out = [...withHud, ...sections.filter(s => s !== sec).flatMap(pieces), stats].filter(shown).reverse();
@@ -84,7 +99,7 @@ export function asciiChapters({ sections, scenes, canvas, still, stats, hud = []
     onSwap?.(sec);
     if (!(id && engine)) onStart?.(sec); // no dissolve to wait for
     // 2. the background changes (black in between)
-    if (!(await background(id, fast, my, sec)) || my !== seq) return;
+    if (!(await background(id, fast, my, sec, prev)) || my !== seq) return;
     // 3. the HUD, then the new chapter's UI, one piece at a time; the stats line only where a scene runs
     fadeAll([...withHud, ...pieces(sec), ...(id && engine ? [stats] : [])], 1, fast, 130);
   }

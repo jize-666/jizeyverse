@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Phase 2 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -18,6 +18,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] Eye colour: crimson / black / white (+ cyan only in glitch)
 - [x] Mini-games: yes · Phones: full experience · Act I: clean & plain
 - [x] ASCII backgrounds: Water Table → Core, underground scenes, background first (from black) then UI (PRD §6c, v5)
+- [x] Transitions between acts: each act entry has its own, better the deeper it goes; real 3D (engine, objects, UI) from the middle down (PRD §6d, v6)
 - [~] ASCII scene list (PRD §6c table): Zefan confirms per phase review
 
 ## 1. Audio (ElevenLabs)
@@ -47,7 +48,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [~] Zefan review ✋
 
 ## 3. Phase 2 — Act II (Soil)
-- [ ] II.1 The Crack (page tears, fall into soil)
+- [ ] II.1 The Crack (page tears, fall into soil) · the transition into Act II (PRD §6d)
 - [ ] II.2 Burjo 2021 (night stall, day/night toggle)
 - [ ] II.3 J&T 2024 (package-sorting mini-game, skippable)
 - [ ] II.4 Little Tiam (scroll ladder, coffee pour)
@@ -70,10 +71,15 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
   - [x] No WebGL → pre-rendered still · T2/T3
 - [x] Interlude · Water Table scene: underground river of light, flows sideways, blue/teal, drips + ripples · T2
 - [x] Interlude · Water Table on scroll: reveal, UI after background (in `index.html` since P1.1, driven by the depth engine since P1.2) · T3
+- [x] Transition into the Water Table: brown page glitches → empty black → abstract numbers in depth → scene; reverse going up (PRD §6d) · T4
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)
 - [ ] Vendor pinned Three.js into repo (for the 3D scenes; the ASCII engine doesn't need it)
+- [ ] ASCII engine 3D mode: a camera (position, direction) and layers at true depths, for parallax and perspective shifts (PRD §6d)
+- [ ] UI in 3D from Act III: pieces come in from depth on CSS 3D planes, tilt with the camera
+- [ ] Transition into Act III: camera push through the numbers into multi-layer parallax rock
+- [ ] Transition into Act IV: perspective shift, the view tilts down into the shaft, deep parallax
 - [ ] III.1 The Seed (first 3D, pixel leaves, HTML typing) · ASCII bg: cracked rock face, light seeping
 - [ ] III.2 Crystals (skill crystals, size = honest level) · ASCII bg: crystal cave, glints
 - [ ] III.3 Roots (work skills → coding skills) · ASCII bg: glowing hanging roots, pulses
@@ -83,7 +89,8 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [ ] Zefan review ✋
 
 ## 5. Phase 4 — Acts V–VI (Abyss, Core)
-- [ ] Interlude · Pressure · background characters pile up denser and darker
+- [ ] Interlude · Pressure · background characters pile up denser and darker · the transition into Act V: dolly zoom, layers squeeze along depth and collapse to a point (PRD §6d)
+- [ ] Transition into Act VI: free fall through many parallax layers of ASCII magma, the Eye rises out of the depth
 - [ ] V.1 Signal (3D ASCII contact links) · ASCII bg: near-black cavern, static, sonar rings
 - [ ] V.2 Mantle (free fall, gauge spins) · ASCII bg: magma rivers, rising embers
 - [ ] VI.1 **The Eye** — WebGL eye → ASCII shader, crimson 3-tone

@@ -90,6 +90,8 @@ main{display:block}
 .hairline path{fill:none;stroke:#1d1d1d;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 /* I.3: the cursor's faint trail */
 .trail{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+/* jumps (minimap, skip, resume) dip to black and back */
+.curtain{position:fixed;inset:0;z-index:4;background:#000;opacity:0;visibility:hidden;pointer-events:none}
 
 /* --- Act II · Soil: stand-ins until Phase 2 --- */
 .stub{min-height:120svh;box-sizing:border-box;display:grid;align-content:center;padding:110px 44px 96px 24px;color:#f1e6d8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -115,9 +117,14 @@ main{display:block}
 /* --- From the Water Table down: transparent sections over the ASCII background --- */
 .asc{height:150svh;color:#e9f7f6;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .asc.tall{height:200svh}
+/* the soil carries on into the Water Table, so what glitches to black there is the brown page (PRD §6d) */
+#water-table{background:#31231a}
 .asc{overflow-x:clip} /* the dark pool behind text must not widen the page (clip keeps the sticky stage working) */
+.chapter.asc{z-index:auto} /* no stacking context: the stage sits above the ASCII layer, the section itself below it */
+/* the page breaking up into the ASCII world (js/glitch.js) */
+.glitch{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 @media (max-width:600px){.ascii-text::before{inset:-40px -24px}}
-.stage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:grid;align-content:center;padding:96px max(44px,9vw) 64px max(24px,9vw)}
+.stage{position:sticky;top:0;z-index:3;height:100svh;box-sizing:border-box;display:grid;align-content:center;padding:96px max(44px,9vw) 64px max(24px,9vw)}
 .stage.center{justify-items:center;text-align:center}
 .copy{max-width:min(32rem,100%)}
 .copy h2{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
