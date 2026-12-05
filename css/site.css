@@ -231,13 +231,19 @@ main{display:block}
 .book .secs{list-style:none;margin:0;padding:0;counter-reset:s}
 .book .secs li{counter-increment:s;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 0 25px;background:repeating-linear-gradient(transparent 0 11px,#d6d1c1 11px 12px) 0 12px/100% 24px no-repeat;margin:0 0 3px}
 .book .secs li::before{content:"0" counter(s) "  ";opacity:.5;font-weight:400}
+.book{--shop:2fr 1.4fr .7fr 1.2fr 14px;--cash:.8fr 2.2fr 1fr 1fr 1.1fr}
 .book .cols{list-style:none;margin:6px 0 0;padding:0 0 3px;display:grid;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid #6f7b70}
-.book .cols.shop{grid-template-columns:2fr 1.4fr .7fr 1.2fr 14px}.book .cols.shop::after{content:"✓";text-align:center}
-.book .cols.cash{grid-template-columns:.8fr 2.2fr 1fr 1fr 1.1fr}
+.book .cols li{padding:0 2px 0 3px;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.book .cols li:first-child{padding-left:0}
+.book .cols li+li,.book .cols::after{border-left:1px solid #d6d1c1}
+.book .cols.shop{grid-template-columns:var(--shop)}.book .cols.shop::after{content:"✓";text-align:center}
+.book .cols.cash{grid-template-columns:var(--cash)}
 .book .rows div{height:17px;border-bottom:1px solid #d6d1c1;display:grid}
-.book .rows.shop div{grid-template-columns:2fr 1.4fr .7fr 1.2fr 14px;background:linear-gradient(90deg,transparent calc(46% - 1px),#e6e1d3 calc(46% - 1px) 46%,transparent 46%)}
-.book .rows.shop .box{grid-column:5;width:8px;height:8px;margin:4px auto 0;border:1px solid #8a9389;border-radius:1px}
-.book .rows.cash div{background:linear-gradient(90deg,transparent 14%,#e6e1d3 14% 14.5%,transparent 14.5% 62%,#e6e1d3 62% 62.5%,transparent 62.5% 79%,#e6e1d3 79% 79.5%,transparent 79.5%)}
+.book .rows i{display:block;min-width:0}.book .rows i+i{border-left:1px solid #e6e1d3}
+.book .rows.shop div{grid-template-columns:var(--shop)}
+.book .rows.cash div{grid-template-columns:var(--cash)}
+.book .rows .box{position:relative}
+.book .rows .box::after{content:"";position:absolute;left:50%;top:4px;width:8px;height:8px;margin-left:-5px;border:1px solid #8a9389;border-radius:1px}
 .book .foot{margin:6px 0 0;font-size:7px;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
 .book .blank{position:absolute;left:16px;right:16px;bottom:9px;margin:0;font-size:6.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.55}
 .book .blank::before{content:"○ "}

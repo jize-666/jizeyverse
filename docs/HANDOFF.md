@@ -189,6 +189,7 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Index tabs under the notebook (Progress / Shopping / Cash) jump to that page with a smooth scroll; the current duty is marked in the copy (phones show only that one; the note is hidden on phones)
   - [x] Phones: the notebook sits below the depth gauge and above the copy band; wide screens: right of the copy column
   - [x] Reduced motion: pages snap instead of turning; tabs jump without the smooth scroll
+  - [x] Revision (Zefan 5 Dec, "ga pas line"): shopping list and cash book rows are now real grid cells on the same columns as the headers (one shared grid per page), so every ruled line sits under its header (Item / Brand / Qty / Price / ✓; Date / Description / In / Out / Balance)
   - [x] Preview: `p2-7-ledger.mp4` (24 s, 9:16, with sound: II.6 → notebook on the table → pages turn by scroll → tab to Cash → tab back to Progress → into II.8)
 
 ## Next steps
