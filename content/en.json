@@ -124,7 +124,8 @@
       ["Purchasing", "Buying what the garden and its projects need, based on conditions, budget and need; choosing the items, the brands and their value."],
       ["Finance assistant", "Recording the garden's actual income and spending, daily and monthly. Not formal financial reports."]
     ],
-    "case": "Case study: daily garden progress notes. The format is shown as a blank template; real garden photos, numbers and documents are never published."
+    "case": "Case study: daily garden progress notes. The format is shown as a blank template; real garden photos, numbers and documents are never published.",
+    "book": {"tabs": "Notebook pages", "blank": "Blank template · not a real Cultivia document", "progress": {"label": "Progress", "head": "Daily garden notes", "date": "Date", "area": "Area / plants", "photo": "Photo / video", "rows": ["Today's activity", "Target & actual", "Problems & follow-up"]}, "shop": {"label": "Shopping", "head": "Shopping list", "cols": ["Item", "Brand", "Qty", "Price"]}, "cash": {"label": "Cash", "head": "Cash book", "cols": ["Date", "Description", "In", "Out", "Balance"], "foot": "Daily · Monthly"}}
   },
   "fossils": {
     "title": "School",

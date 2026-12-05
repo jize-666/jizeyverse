@@ -15,6 +15,7 @@ import { jnt } from './jnt.js';
 import { tiam } from './tiam.js';
 import { garden } from './garden.js';
 import { still } from './still.js';
+import { ledger } from './ledger.js';
 import { asciiChapters } from './ascii/chapters.js';
 import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
@@ -42,6 +43,7 @@ function start() {
   tiam({ section: section('little-tiam'), canvas: $('tiam-cv'), copy: $('tiam-copy'), steps: $('tiam-steps') });
   const farm = garden({ section: section('garden'), canvas: $('garden-cv'), copy: $('garden-copy'), duties: $('garden-duties'), hint: $('garden-hint') });
   const distil = still({ section: section('still'), canvas: $('still-cv'), copy: $('still-copy') });
+  ledger({ section: section('ledger'), canvas: $('ledger-cv'), copy: $('ledger-copy'), duties: $('ledger-duties'), book: $('ledger-book') });
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });

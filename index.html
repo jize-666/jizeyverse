@@ -153,12 +153,49 @@
     </div>
   </div>
 </section>
-<section class="chapter stub soil" id="ledger">
-  <div class="stub-in">
-    <h2 data-i18n="ledger.title"></h2>
-    <p class="meta" data-i18n="ledger.meta"></p>
-    <ul class="pairs" data-list="ledger.items"></ul>
-    <p class="note" data-i18n="ledger.case"></p>
+<!-- II.7 Cultivia · Field Ledger: a top-spiral notebook, three BLANK pages turned by scroll (js/ledger.js) -->
+<section class="chapter soil scene beats" id="ledger">
+  <div class="scene-stage">
+    <canvas class="scene-cv" id="ledger-cv" aria-hidden="true"></canvas>
+    <div class="book" id="ledger-book">
+      <div class="spiral" aria-hidden="true"></div>
+      <div class="pages">
+        <article class="page"><div class="face front">
+          <small class="pg-k" data-i18n="ledger.book.progress.label"></small>
+          <h3 data-i18n="ledger.book.progress.head"></h3>
+          <div class="fields"><span data-i18n="ledger.book.progress.date"></span><span data-i18n="ledger.book.progress.area"></span></div>
+          <div class="photo"><span data-i18n="ledger.book.progress.photo"></span></div>
+          <ol class="secs" data-list="ledger.book.progress.rows"></ol>
+          <p class="blank" data-i18n="ledger.book.blank"></p>
+        </div><div class="face back"></div></article>
+        <article class="page"><div class="face front"><div class="shade"></div>
+          <small class="pg-k" data-i18n="ledger.book.shop.label"></small>
+          <h3 data-i18n="ledger.book.shop.head"></h3>
+          <ul class="cols shop" data-list="ledger.book.shop.cols"></ul>
+          <div class="rows shop"><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div><div><i class="box"></i></div></div>
+          <p class="blank" data-i18n="ledger.book.blank"></p>
+        </div><div class="face back"></div></article>
+        <article class="page"><div class="face front"><div class="shade"></div>
+          <small class="pg-k" data-i18n="ledger.book.cash.label"></small>
+          <h3 data-i18n="ledger.book.cash.head"></h3>
+          <ul class="cols cash" data-list="ledger.book.cash.cols"></ul>
+          <div class="rows cash"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+          <p class="foot" data-i18n="ledger.book.cash.foot"></p>
+          <p class="blank" data-i18n="ledger.book.blank"></p>
+        </div><div class="face back"></div></article>
+      </div>
+      <div class="tabs" role="group" data-i18n-attr="aria-label:ledger.book.tabs">
+        <button type="button" data-i18n="ledger.book.progress.label"></button>
+        <button type="button" data-i18n="ledger.book.shop.label"></button>
+        <button type="button" data-i18n="ledger.book.cash.label"></button>
+      </div>
+    </div>
+    <div class="scene-copy" id="ledger-copy">
+      <h2 data-i18n="ledger.title"></h2>
+      <p class="meta" data-i18n="ledger.meta"></p>
+      <ul class="pairs" id="ledger-duties" data-list="ledger.items"></ul>
+      <p class="note" data-i18n="ledger.case"></p>
+    </div>
   </div>
 </section>
 <section class="chapter stub soil" id="fossils">

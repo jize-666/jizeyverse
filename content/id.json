@@ -124,7 +124,8 @@
       ["Belanja kebutuhan", "Membeli kebutuhan kebun dan proyek sesuai kondisi, dana, serta kebutuhan; memilih barang, merek, dan nilai manfaatnya."],
       ["Asisten keuangan", "Mencatat pemasukan dan pengeluaran aktual kebun, harian serta bulanan. Bukan laporan keuangan formal."]
     ],
-    "case": "Studi kasus: catatan progres harian kebun. Formatnya ditampilkan sebagai template kosong; foto, angka, dan dokumen asli kebun tidak dipublikasikan."
+    "case": "Studi kasus: catatan progres harian kebun. Formatnya ditampilkan sebagai template kosong; foto, angka, dan dokumen asli kebun tidak dipublikasikan.",
+    "book": {"tabs": "Halaman buku catatan", "blank": "Template kosong · bukan dokumen asli Cultivia", "progress": {"label": "Progres", "head": "Catatan harian kebun", "date": "Tanggal", "area": "Area / tanaman", "photo": "Foto / video", "rows": ["Kegiatan hari ini", "Target & realisasi", "Kendala & tindak lanjut"]}, "shop": {"label": "Belanja", "head": "Daftar belanja", "cols": ["Barang", "Merek", "Jml", "Harga"]}, "cash": {"label": "Kas", "head": "Buku kas", "cols": ["Tgl", "Keterangan", "Masuk", "Keluar", "Saldo"], "foot": "Harian · Bulanan"}}
   },
   "fossils": {
     "title": "Sekolah",

@@ -52,7 +52,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
-- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.6 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.7 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -182,9 +182,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Reduced motion: no flicker, bubbles or travelling pulses; every stage still follows the scroll
   - [x] Preview: `p2-6-still.mp4` (21 s, 9:16, with sound: II.5 → loading → fire → boil → vapour → condenser → drops fill the bottle → into II.7)
 
+- [x] **P2.7 · II.7 Cultivia · Field Ledger** (5 Dec) · `js/ledger.js`, `#ledger` in `index.html` / `css/site.css` · content `ledger.book` in EN/ID
+  - [x] A top-spiral field notebook on a wooden work table in the soil (props drawn around it: pencil, phone, calculator, receipts). Three pages, one per duty, turned by scroll over the spiral (CSS 3D flip about the top edge, the page below shaded as it lifts); scrolling up turns them back
+  - [x] Pages: Daily garden notes (documenter; follows the garden-notes case study layout: date, area, photo box, today's activity / target & actual / problems & follow-up), Shopping list (purchasing; item, brand, qty, price, tick boxes), Cash book (finance assistant; date, description, in, out, balance; daily · monthly)
+  - [x] Every page is a BLANK template and says so: "Blank template · not a real Cultivia document" (ID: "Template kosong · bukan dokumen asli Cultivia"). No real Cultivia data anywhere
+  - [x] Index tabs under the notebook (Progress / Shopping / Cash) jump to that page with a smooth scroll; the current duty is marked in the copy (phones show only that one; the note is hidden on phones)
+  - [x] Phones: the notebook sits below the depth gauge and above the copy band; wide screens: right of the copy column
+  - [x] Reduced motion: pages snap instead of turning; tabs jump without the smooth scroll
+  - [x] Preview: `p2-7-ledger.mp4` (24 s, 9:16, with sound: II.6 → notebook on the table → pages turn by scroll → tab to Cash → tab back to Progress → into II.8)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.7 Cultivia · Field Ledger (flip notebook, blank template), then P2.8 Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.8 Fossils (SD/SMP/SMK, brush to reveal, with a 3D touch as Zefan asked), then Zefan reviews Phase 2; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

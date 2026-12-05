@@ -210,3 +210,38 @@ main{display:block}
 @media (min-aspect-ratio:1/1){.beat-hint{left:auto;right:6vw;width:44vw}}
 /* II.6 The Still: the process runs over a longer pin */
 .distil{height:300svh}
+/* II.7 Field Ledger: a top-spiral notebook; pages flip over the spiral (rotateX about the top edge) */
+#ledger .scene-copy .note{font-size:12px;opacity:.7;margin:4px 0 0}
+@media (max-aspect-ratio:1/1){#ledger .scene-copy .note{display:none}} /* every page says it is a blank template */
+.book{position:absolute;left:0;top:0;width:240px;height:300px;z-index:2;transform-origin:0 0;opacity:0;color:#24302a;font-family:"JetBrains Mono",ui-monospace,monospace}
+.book .pages{position:absolute;inset:0;perspective:900px;perspective-origin:50% -10%}
+.book .page{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.book .page:nth-child(1){z-index:3}.book .page:nth-child(2){z-index:2}.book .page:nth-child(3){z-index:1}
+.book .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:2px 2px 4px 4px;overflow:hidden}
+.book .front{box-sizing:border-box;padding:20px 16px 12px;background:#f6f4ec;box-shadow:0 1px 0 #d9d4c4,0 2px 0 #ebe6d8,0 4px 0 #d9d4c4,0 10px 22px rgba(0,0,0,.45)}
+.book .back{transform:rotateX(180deg);background:linear-gradient(#e2ddcf,#d3cdbd)}
+.book .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0) 70%);opacity:0;pointer-events:none}
+.book .spiral{position:absolute;left:10px;right:10px;top:-7px;height:14px;z-index:5;background:radial-gradient(circle at 50% 50%,transparent 3px,#5b6168 3.2px,#9aa1a8 4.2px,transparent 4.6px) 0 0/12px 14px repeat-x}
+.book .pg-k{display:block;font-size:7px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.book h3{margin:2px 0 8px;font:700 15px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;color:#1f3a2b}
+.book .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:7px;text-transform:uppercase;letter-spacing:.06em}
+.book .fields span{border-bottom:1px solid #c9c4b4;padding:0 0 9px}
+.book .photo{margin:8px 0;height:44px;border:1px dashed #a9b2a6;border-radius:3px;display:grid;place-items:center;font-size:7px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.book .photo span::before{content:"◎ "}
+.book .secs{list-style:none;margin:0;padding:0;counter-reset:s}
+.book .secs li{counter-increment:s;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 0 25px;background:repeating-linear-gradient(transparent 0 11px,#d6d1c1 11px 12px) 0 12px/100% 24px no-repeat;margin:0 0 3px}
+.book .secs li::before{content:"0" counter(s) "  ";opacity:.5;font-weight:400}
+.book .cols{list-style:none;margin:6px 0 0;padding:0 0 3px;display:grid;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid #6f7b70}
+.book .cols.shop{grid-template-columns:2fr 1.4fr .7fr 1.2fr 14px}.book .cols.shop::after{content:"✓";text-align:center}
+.book .cols.cash{grid-template-columns:.8fr 2.2fr 1fr 1fr 1.1fr}
+.book .rows div{height:17px;border-bottom:1px solid #d6d1c1;display:grid}
+.book .rows.shop div{grid-template-columns:2fr 1.4fr .7fr 1.2fr 14px;background:linear-gradient(90deg,transparent calc(46% - 1px),#e6e1d3 calc(46% - 1px) 46%,transparent 46%)}
+.book .rows.shop .box{grid-column:5;width:8px;height:8px;margin:4px auto 0;border:1px solid #8a9389;border-radius:1px}
+.book .rows.cash div{background:linear-gradient(90deg,transparent 14%,#e6e1d3 14% 14.5%,transparent 14.5% 62%,#e6e1d3 62% 62.5%,transparent 62.5% 79%,#e6e1d3 79% 79.5%,transparent 79.5%)}
+.book .foot{margin:6px 0 0;font-size:7px;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.book .blank{position:absolute;left:16px;right:16px;bottom:9px;margin:0;font-size:6.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.55}
+.book .blank::before{content:"○ "}
+.book .tabs{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;display:flex;gap:4px}
+.book .tabs button{flex:1;font:700 8px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 2px;border:0;border-radius:0 0 4px 4px;cursor:pointer;color:#20150d;background:#d9c7a8;opacity:.75}
+.book .tabs button:nth-child(1){background:#bfe39a}.book .tabs button:nth-child(2){background:#f2c230}.book .tabs button:nth-child(3){background:#f0a07a}
+.book .tabs button[aria-current="true"]{opacity:1;transform:translateY(3px)}
