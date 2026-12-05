@@ -50,7 +50,7 @@ The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 
 | II.1 | The Crack | Transition: the page **breaks** and we fall into the soil | The white page tears; paper fragments fall away and reveal earth. |
 | II.2 | Burjo · 2021 | Night-shift waiter during the pandemic, online school in the morning | Illustrated night warung, warm lamp, 2D parallax; a **day/night toggle** shows school by day and the shift by night. |
 | II.3 | J&T · 2024 | Freelance package sorting during school holidays | **Mini-game:** packages slide down a conveyor and the visitor drags them into the right bin. Score is optional and can be skipped. |
-| II.4 | Little Tiam · 2024–25 | Waiter → barista → kitchen → vice captain in under a year | A **ladder** you climb by scrolling, one rung per role; a coffee pour animation at the barista step. |
+| II.4 | Little Tiam · 2024–25 | Waiter → barista → kitchen in under a year (vice captain left out, Zefan 5 Dec) | A **ladder** you climb by scrolling, one rung per role; a coffee pour animation at the barista step. |
 | II.5 | Cultivia · Garden · 2025–now | Farmer, plant census & parameters, livestock | A **garden that grows** as you scroll; measure a plant with the cursor; poultry and a cow wander in the back. |
 | II.6 | Cultivia · The Still | Distillation operator: garden material → essential oil | An animated **distillation still**: steam rises, the condenser cools, and oil drips drop by drop with scroll. |
 | II.7 | Cultivia · Field Ledger | Documenter, purchasing, cash records; the garden-notes case study lives here | An **interactive field notebook**: flip pages for daily progress, shopping list, and cash book (blank template, never real Cultivia data). |

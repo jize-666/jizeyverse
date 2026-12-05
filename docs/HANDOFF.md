@@ -52,7 +52,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
-- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.3 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.4 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -154,9 +154,18 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Checked: tap-then-cart on a touch phone, keyboard, reduced motion, EN/ID swap (hint, score, aria labels), no sideways scroll at 360 px, no console errors
   - [x] Preview: `p2-3-jnt.mp4` (22 s, 9:16, with sound: Burjo → J&T → six right sorts and one wrong drop that bounces back → scroll on into II.4)
 
+- [x] **P2.4 · II.4 Little Tiam, the ladder** (5 Dec) · `js/tiam.js`, `#little-tiam` in `index.html` / `css/site.css`
+  - [x] A three-storey cutaway of the restaurant in a cave in the soil (roof with red lanterns), a ladder up its left side; a small crew figure climbs it as you scroll down (the site descends, the career climbs). One floor per role, held for a third of the pinned scroll (section 320svh), the climb at the start of the next third
+  - [x] Floors light up as the figure arrives: 1 Waiter (dining room, marble tables, ceiling fan, iced tea; the figure holds a tray), 2 Barista (coffee counter; a long-spout kettle pours a pulled-coffee stream and the glass fills with scroll, then steams; the figure holds a cup), 3 Kitchen (hood, ladles, a wok tossing over blue/orange flame, stock pot; chef's cap and ladle)
+  - [x] Kopitiam green-and-white tiles; each floor's sign takes the role's name from the copy list (follows EN/ID); the current role is marked in the list
+  - [x] Phones: the copy band stays short while climbing; the paragraph and tags open at the top rung and the camera keeps the floor above the band. Wide: copy column on the left, everything open
+  - [x] **Vice captain removed** (Zefan, 5 Dec: "vice kapten, ilangin aja"): no 4th floor; copy now "Three roles in under a year" / "Tiga peran dalam kurang dari setahun", text ends at the kitchen, the "Division coordination" tag dropped; PRD §5 row updated
+  - [x] Reduced motion: no fan, flicker, toss or splash; climb and fill still follow the scroll
+  - [x] Preview: `p2-4-tiam.mp4` (22.5 s, 9:16, with sound: J&T → waiter → climb → barista pour fills → climb → kitchen, copy opens → into II.5)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.4 Little Tiam (scroll ladder, coffee pour), then Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.5 Cultivia · Garden (growing plants, measure mini-game, animals), then The Still, Field Ledger, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

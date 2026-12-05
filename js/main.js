@@ -12,6 +12,7 @@ import { surface } from './surface.js';
 import { crack } from './crack.js';
 import { burjo } from './burjo.js';
 import { jnt } from './jnt.js';
+import { tiam } from './tiam.js';
 import { asciiChapters } from './ascii/chapters.js';
 import { createGlitch } from './glitch.js';
 import waterTable from './ascii/scenes/water-table.js';
@@ -36,6 +37,7 @@ function start() {
   crack({ section: section('crack'), canvas: $('crack-cv'), copy: $('crack-copy') });
   burjo({ section: section('burjo'), canvas: $('burjo-cv'), copy: $('burjo-copy'), toggle: $('burjo-toggle') });
   const sorting = jnt({ section: section('jnt'), canvas: $('jnt-cv'), copy: $('jnt-copy'), game: $('jnt-game') });
+  tiam({ section: section('little-tiam'), canvas: $('tiam-cv'), copy: $('tiam-copy'), steps: $('tiam-steps') });
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });

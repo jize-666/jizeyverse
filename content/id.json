@@ -93,11 +93,11 @@
     "score": "tersortir {right} · salah {wrong}"
   },
   "little-tiam": {
-    "title": "Empat peran dalam kurang dari setahun",
+    "title": "Tiga peran dalam kurang dari setahun",
     "meta": "Crew rumah makan · Little Tiam · Sep 2024 – Jul 2025",
-    "text": "Bertumbuh lewat beberapa peran di operasional rumah makan, hingga menjadi wakil kapten divisi barista dan kitchen dalam kurang dari satu tahun. Sempat ditawari menjadi kapten, tetapi aku sudah resign.",
-    "steps": ["Waiters", "Barista", "Kitchen", "Wakil kapten"],
-    "tags": ["Pelayanan pelanggan", "Operasional F&B", "Kerja tim", "Koordinasi divisi"]
+    "text": "Bertumbuh lewat beberapa peran di operasional rumah makan dalam kurang dari satu tahun, dari waiters ke barista hingga kitchen.",
+    "steps": ["Waiters", "Barista", "Kitchen"],
+    "tags": ["Pelayanan pelanggan", "Operasional F&B", "Kerja tim"]
   },
   "garden": {
     "title": "Satu peran, banyak tanggung jawab",

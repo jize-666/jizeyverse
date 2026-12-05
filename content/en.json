@@ -93,11 +93,11 @@
     "score": "sorted {right} · wrong {wrong}"
   },
   "little-tiam": {
-    "title": "Four roles in under a year",
+    "title": "Three roles in under a year",
     "meta": "Restaurant crew · Little Tiam · Sep 2024 – Jul 2025",
-    "text": "I grew through several roles in the restaurant's operations, up to vice captain of the barista and kitchen division in under a year. I was offered the captain role, but I had already resigned.",
-    "steps": ["Waiter", "Barista", "Kitchen", "Vice captain"],
-    "tags": ["Customer service", "F&B operations", "Teamwork", "Division coordination"]
+    "text": "I grew through several roles in the restaurant's operations in under a year, from waiter to barista to the kitchen.",
+    "steps": ["Waiter", "Barista", "Kitchen"],
+    "tags": ["Customer service", "F&B operations", "Teamwork"]
   },
   "garden": {
     "title": "One role, many responsibilities",
