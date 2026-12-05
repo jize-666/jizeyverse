@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Table · scroll flow</title>
+<link rel="stylesheet" href="../css/ascii.css">
+<style>
+/* Dev stand-ins: II.8 and III.1 are placeholders until their phases; the HUD is a stand-in for Phase 1's. */
+html{background:#000}
+body{margin:0;color:#e9f7f6;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+section{position:relative;z-index:1}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+#fossils{min-height:100svh;background:#4a3527;color:#f1e3d3;display:grid;place-content:center;padding:24px;text-align:center}
+#fossils p{margin:0 0 6px;color:#cdb49a;font-size:14px}
+#fossils h2{margin:0 0 10px;font-size:clamp(30px,6vw,44px);line-height:1.05}
+#water-table{height:200svh}
+#seed{height:150svh}
+.hud-tl,.hud-tr{position:fixed;top:max(16px,env(safe-area-inset-top));z-index:3;font-size:14px}
+.hud-tl{left:20px}.hud-tl span{color:#7fb6bb}
+.hud-tr{right:20px;text-align:right;line-height:1.1}
+.hud-tr small{display:block;font-size:13px;color:#7fb6bb}.hud-tr b{font-size:20px}
+.seed-copy{position:fixed;left:max(24px,9vw);top:24%;max-width:min(30rem,calc(100vw - 48px));z-index:3}
+.seed-copy h2{margin:0 0 12px;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em}
+.seed-copy p{margin:0;color:#bfe3e3}
+.end{height:60svh}
+</style>
+</head>
+<body>
+<canvas class="ascii-bg" id="bg"></canvas>
+<div class="ascii-still" id="still"></div>
+<div class="ascii-stats" id="stats"></div>
+
+<section id="fossils">
+  <p class="mono">II.8 · Fossils</p>
+  <h2>SD 2012–18 · SMP 2018–21 · SMK 2021–24</h2>
+  <p>Kartasura</p>
+</section>
+
+<section id="water-table" data-ascii="water-table">
+  <div class="hud-tl mono" data-reveal><span>Interlude ·</span> Water Table</div>
+  <div class="hud-tr mono" data-reveal><small>depth</small><b>-40 m</b></div>
+</section>
+
+<section id="seed" data-ascii="">
+  <div class="hud-tl mono" data-reveal>III.1 · The Seed</div>
+  <div class="hud-tr mono" data-reveal><small>depth</small><b>-40 m</b></div>
+  <div class="seed-copy ascii-text" data-reveal>
+    <h2>The moment I started learning web &amp; AI.</h2>
+    <p>Feb 2026. A line of HTML types itself, and the seed sprouts its first pixel leaves.</p>
+  </div>
+</section>
+<div class="end"></div>
+
+<script type="module">
+// ?nogl forces the still-image fallback. ?capture waits for window.__start (preview recorder).
+import { asciiChapters } from '../js/ascii/chapters.js';
+import waterTable from '../js/ascii/scenes/water-table.js';
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+history.scrollRestoration = 'manual';
+const run = () => asciiChapters({
+  sections: [...document.querySelectorAll('section')], scenes: [waterTable],
+  canvas: $('bg'), still: $('still'), stats: $('stats'), forceStill: q.has('nogl')
+});
+if (q.has('capture')) window.__start = run; else run();
+</script>
+</body>
+</html>

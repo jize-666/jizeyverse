@@ -72,11 +72,20 @@ Record with `node tools/preview/record.mjs <dev page> <out.mp4> <seconds> [phone
   - [x] Stats line with live counts: `water table · drips · ripples · flow · -40 m · fps`
   - [x] No-WebGL still `assets/ascii/water-table.webp` (1600 px, 320 KB; re-make with `record.mjs "dev/water-table.html?still" assets/ascii/water-table.webp 1.5 desktop`)
   - [x] Dev page `dev/water-table.html` · previews: `t2-water-table-phone.mp4` (10 s), `t2-water-table-desktop.mp4` (8 s)
-- [ ] **T3 · Chapter reveal on scroll**: black → background → UI one by one; exit in reverse; fast scroll skips; scroll up replays; `chapter_change` sound
+- [x] **T3 · Chapter reveal on scroll** (5 Dec) · `js/ascii/chapters.js`
+  - [x] The section under the middle of the screen picks the background: none above the Water Table, black for chapters whose scene isn't built (`data-ascii=""`), else the scene
+  - [x] Order in: old UI out (newest first) → background (black, then dissolve) → new UI `[data-reveal]` one by one (130 ms apart) → stats line
+  - [x] Order out: UI first, then the background back to black, or away entirely when going back up into Act II
+  - [x] Fast scroll (> 4 px/ms) skips the slow parts; scrolling back up replays; a newer chapter cancels a half-finished reveal
+  - [x] Text readable ~1.6 s after entering a chapter from another ASCII chapter, ~2.2 s from Act II
+  - [x] `.ascii-text` dark pool behind text; reduced motion = no slide, short fades
+  - [x] No WebGL2: the scene's still fades in instead (checked with `?nogl`)
+  - [x] `onSceneStart` hook for `chapter_change`; it plays once Phase 1's sound system (Sound on / mute) exists
+  - [x] Dev page `dev/water-table-flow.html` (II.8 and III.1 are stand-ins; HUD is a stand-in for Phase 1's) · preview: `t3-water-table-scroll.mp4`, phone, 16.5 s
 
 ## Next steps
-1. Finish T2 and T3 (above), then Zefan reviews the Water Table.
-2. Then **Phase 1** (engine + Act I); see CHECKLIST §2.
+1. **Zefan reviews the Water Table** (T1–T3 videos).
+2. Then **Phase 1** (engine + Act I); see CHECKLIST §2. Phase 1's scroll/depth engine should take over the section check in `chapters.js` (`check()`), and its sound system should hook `onSceneStart` to `chapter_change`.
 3. Stop for Zefan's review at the end of each phase.
 
 ## Audio history (short)

@@ -56,20 +56,20 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [ ] II.7 Cultivia · Field Ledger (flip notebook; blank template, no real data)
 - [ ] II.8 Fossils (SD/SMP/SMK, brush to reveal)
 - [ ] **ASCII background engine** (shared with the Eye later; plain WebGL2, no Three.js)
-  - [ ] Full-screen canvas behind everything; layers: ASCII bg → 3D → UI → HUD
+  - [x] Full-screen canvas behind everything; layers: ASCII bg (z 0) → 3D / sections (z 1) → UI, HUD (z 3) · T3
   - [x] Procedural scene shader → low-res buffer → coloured glyph grid (glyph atlas, glyph picked by what it draws) · T1
   - [x] Dense like Zefan's references: 3.5–4.5 px cells, height 1.3 × width, no row gaps · T1
   - [x] Reveal: black → random sparse → dense → full colour (~1.5 s); dissolve out; cancel/reverse mid-way · T1
-  - [ ] `chapter_change` plays as the reveal starts (engine `onStart` hook ready)
-  - [ ] UI reveal after the background, staggered (~100–150 ms); exit in reverse (UI out, then bg to black)
-  - [ ] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse
-  - [ ] Text readability: background dimmed behind text blocks
+  - [ ] `chapter_change` plays as the reveal starts (`onSceneStart` hook ready; needs Phase 1's sound system)
+  - [x] UI reveal after the background, staggered (130 ms); exit in reverse (UI out, then bg to black) · T3
+  - [x] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse · T3
+  - [x] Text readability: dark pool behind text blocks (`.ascii-text`) · T3
   - [x] Stats line at the bottom (`water table · drips · ripples · flow · -40 m · fps`) · T2
   - [x] Performance: one scene renders at a time, the loop stops when nothing shows (and in hidden tabs), resolution drops after 2 slow seconds · T1
   - [x] Reduced motion → still frame + short fades · T1
-  - [ ] No WebGL → pre-rendered still
+  - [x] No WebGL → pre-rendered still · T2/T3
 - [x] Interlude · Water Table scene: underground river of light, flows sideways, blue/teal, drips + ripples · T2
-- [ ] Interlude · Water Table in the page: reveal on scroll, UI after background · T3
+- [x] Interlude · Water Table on scroll: reveal, UI after background (dev flow page; joins `index.html` with Phase 1) · T3
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)
