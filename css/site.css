@@ -190,13 +190,10 @@ main{display:block}
 @keyframes bin-no{25%{translate:-5px 0}50%{translate:4px 0}75%{translate:-2px 0}}
 @media (prefers-reduced-motion:reduce){.bin.no{animation:none}}
 /* II.4 Little Tiam: three floors to climb, so a longer pin. The current role is marked in the list; on phones the
-   paragraph and tags open at the top rung (the copy band stays short while climbing). */
+   paragraph and tags open once the figure is on the top rung (the copy band stays short while climbing). */
 .climb{height:320svh}
 .climb .steps{margin:2px 0 10px}
 .climb .steps li{opacity:.5;transition:opacity .3s,color .3s}
 .climb .steps li.on{opacity:1;color:#ffd98a;font-weight:700}
-.climb .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
-.climb .more>div{overflow:hidden}
-.climb .top .more{grid-template-rows:1fr}
-@media (min-aspect-ratio:1/1){.climb .more{grid-template-rows:1fr}}
-@media (prefers-reduced-motion:reduce){.climb .more{transition:none}}
+.climb .more{overflow:hidden;height:0;opacity:0} /* opened by js/tiam.js on phones */
+@media (min-aspect-ratio:1/1){.climb .more{height:auto;opacity:1}}

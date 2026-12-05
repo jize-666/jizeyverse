@@ -162,6 +162,8 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] **Vice captain removed** (Zefan, 5 Dec: "vice kapten, ilangin aja"): no 4th floor; copy now "Three roles in under a year" / "Tiga peran dalam kurang dari setahun", text ends at the kitchen, the "Division coordination" tag dropped; PRD §5 row updated
   - [x] Reduced motion: no fan, flicker, toss or splash; climb and fill still follow the scroll
   - [x] Preview: `p2-4-tiam.mp4` (22.5 s, 9:16, with sound: J&T → waiter → climb → barista pour fills → climb → kitchen, copy opens → into II.5)
+  - [x] Revision (Zefan: "transisi barista ke kitchen nya kasar"): the copy band opened mid-climb in one step and the camera jumped with it. Now the paragraph and tags open only after the figure arrives on the top rung, eased over 0.6 s (driven by `js/tiam.js`, not a CSS transition), the camera glides after the band, each climb takes half of its share of scroll (was 35 %) and the figure and camera follow more softly
+  - [x] Preview: `p2-4-tiam-v2.mp4` (22.5 s, 9:16, with sound, same path)
 
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?

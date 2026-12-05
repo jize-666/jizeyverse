@@ -14,7 +14,8 @@ const FLOOR = 300, LX = -160, N = 3; // floor height, ladder centre, floors (rol
 export function tiam({ section, canvas, copy, steps }) {
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, dpr = 1, s = 1, ox = 0, wide = false, visible = false, raf = 0, lastNow = 0, T = 0;
-  let c = 0, cam = 0, edge = [], rung = -1;
+  let c = 0, cam = 0, edge = [], rung = -1, open = 0, fyS = null;
+  const more = copy.querySelector('.more'), moreIn = more.firstElementChild;
   let R = 5; const rnd = () => (R = (R * 16807) % 2147483647) / 2147483647;
   const specks = Array.from({ length: 140 }, () => [rnd(), rnd(), rnd()]);
 
@@ -35,20 +36,29 @@ export function tiam({ section, canvas, copy, steps }) {
     const enter = clamp((innerHeight - r.top) / innerHeight), u = clamp(-r.top / (r.height - innerHeight));
     // one rung per role over the pinned scroll: hold on each, climb at the start of the next share
     const x = u * N, k = Math.floor(x), f = x - k;
-    const target = x >= N ? N - 1 : k === 0 ? 0 : Math.min(N - 1, k - 1 + ease(clamp(f / .35)));
-    c += (target - c) * (rm ? 1 : 1 - Math.exp(-dt * 9));
+    const target = x >= N ? N - 1 : k === 0 ? 0 : Math.min(N - 1, k - 1 + ease(clamp(f / .5)));
+    c += (target - c) * (rm ? 1 : 1 - Math.exp(-dt * 6));
     const now_ = Math.round(c);
-    if (now_ !== rung) { rung = now_; [...steps.children].forEach((li, i) => li.classList.toggle('on', i === rung)); copy.classList.toggle('top', rung === N - 1); }
+    if (now_ !== rung) { rung = now_; [...steps.children].forEach((li, i) => li.classList.toggle('on', i === rung)); }
+    // phones: the paragraph and tags open only once the figure has arrived on the top rung, over ~0.6 s,
+    // and close again before it climbs back down (driven here, so the camera can glide with it)
+    if (!wide) {
+      const want = c > N - 1.04 ? 1 : 0;
+      open = rm ? want : clamp(open + Math.sign(want - open) * dt / .6);
+      const e = ease(open);
+      more.style.height = `${(e * moreIn.offsetHeight).toFixed(1)}px`; more.style.opacity = e.toFixed(3);
+    } else if (more.style.height) { more.style.height = more.style.opacity = ''; }
     // the glass fills while holding on the barista rung
-    const fill = x >= 2 ? 1 : k === 1 ? clamp((f - .35) / .55) : 0;
+    const fill = x >= 2 ? 1 : k === 1 ? clamp((f - .5) / .42) : 0;
     const kc = clamp((enter - .45) / .3);
     copy.style.opacity = kc; copy.style.translate = `0 ${((1 - kc) * 14).toFixed(1)}px`;
     // the camera keeps the figure's floor above the copy band (phones) or low on the screen (wide)
     const cr = copy.getBoundingClientRect();
     const fy = wide ? H * .74 : Math.min(H * .74, cr.top + 52);
+    fyS = fyS == null || rm ? fy : fyS + (fy - fyS) * (1 - Math.exp(-dt * 8)); // the camera glides as the band grows
     const want = -c * FLOOR;
-    cam += (want - cam) * (rm ? 1 : 1 - Math.exp(-dt * 7));
-    draw(fy, fill);
+    cam += (want - cam) * (rm ? 1 : 1 - Math.exp(-dt * 5));
+    draw(fyS, fill);
     if (visible) raf = requestAnimationFrame(frame);
   }
 
