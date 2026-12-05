@@ -1,19 +1,21 @@
 # Handoff — Zefan's Portfolio: *The Descent*
 
-Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLIST.md`](CHECKLIST.md).
+Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLIST.md`](CHECKLIST.md).
 
 ## Where things are
 | What | Where |
 |---|---|
 | Repo (new site lives here) | `jize-666/jizeyverse` |
 | Working branch | `claude/fervent-dijkstra-gmt8cs` |
-| Spec | `docs/PRD.md` (v4, all questions answered) |
+| Spec | `docs/PRD.md` (v4, all questions answered; §6b = final 7-sound list) |
 | Task list | `docs/CHECKLIST.md` |
 | Data source (read-only) | `portofolio-zefan-codespaces.zip` in this repo → `content/portfolio.json`, `public/assets/` (photo, garden-notes image) |
 | Extra data source (read-only) | `jize-666/web-porto` (only "Surakarta, Indonesia" is used) |
-| Final audio | `assets/audio/voice/closing.mp3`, `assets/audio/sfx/*.mp3`, manifest `assets/audio/audio.json` |
-| SFX/VO generation ids | `docs/sfx-sessions.txt` (round 2: `key opt session generation`) |
-| Picker (round 2) | Artifact "The Descent — pilih SFX & VO": https://claude.ai/artifact/1nqswWJfeW144RiAZvjUK8 |
+| **Final audio** | `assets/audio/voice/closing.mp3`, `assets/audio/sfx/*.mp3`; triggers + suggested gains in `assets/audio/audio.json` |
+| Audio tools | `tools/audio/` (`vo_an.py` analysis, `vo_pair.py`, `vo_join.sh`; `vo_fix.py` = time-stretch, **do not use**) |
+| All generation ids (round 2) | `docs/sfx-sessions.txt` (`key opt session generation`) |
+| Every VO take ever made | Artifact "The Descent — semua VO": https://claude.ai/artifact/GqwaY88E3EU8cEeVrMCVNK |
+| ElevenLabs flow | `VuL2HY6v6y2JANI5vV3Q`: https://elevenlabs.io/app/flows/VuL2HY6v6y2JANI5vV3Q |
 | Cloud environment | personal env **"jizeyverse portfolio"**: allows `elevenlabsusercontent.com` for audio downloads |
 
 ## Rules that came from Zefan
@@ -22,80 +24,52 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - Honest skill levels ("Basic", "Learning", "Work practice"). Never invent stats, awards, or results. The old site's numbers (28 projects etc.) are excluded on purpose.
 - **Not published yet:** the CV, GitHub (coming later), music and theme toggle (finishing phase).
 - Garden-notes case study: blank template only, never real Cultivia data.
+- **Sound stays sparse:** only click, chapter transition and the Eye (+ closing VO). Do not add sounds back without asking.
+- **VO:** deep, slow, sharp, even tempo from start to end. Zefan picks by ear; do not re-process the chosen file (no slowmo / pitch tricks) without asking.
 
 ## State right now
-- ✅ PRD v4 done and pushed.
-- ✅ Round 1 audio rejected by Zefan; **round 2 regenerated everything** (4 Dec 2026) in ElevenLabs flow **`VuL2HY6v6y2JANI5vV3Q`**: https://elevenlabs.io/app/flows/VuL2HY6v6y2JANI5vV3Q
-  - VO brief: deep, slow, sharp from the first word, **no tempo spike**. Prompt `[deep voice] [slowly] You scrolled this deep... [long pause] Still think it's basic?`, stability 0.85, similarity 0.85, no mid-line tags.
-  - VO options per voice: 1–2 = raw takes; 3–4 = takes 1–2 processed with `ffmpeg -af asetrate=44100*0.94,aresample=44100,atempo=0.904` (~15% slower, ~1 semitone lower, even tempo).
-  - SFX: 49 × 4 options, except #43 core_drone_loop (3 options).
-- ✅ **Round 3 (Zefan's call, 4 Dec):** SFX cut to 7: 02 ui_click, 03 chapter_change, the Eye (44 eye_open, 45 blink, 46 overdrive, 47 pupil_snap) plus a NEW tense Eye ambience `43 eye_tension_loop` (node `j9QBQpcAqIr7jOxdqQyH`, replaces core_drone). Everything else in PRD §6b is dropped (PRD table still to be trimmed).
-  - VO round 3: `eleven_multilingual_v2`, speed 0.7, stability 1, style 0, text `You scrolled this deep. <break time="1.2s" /> Still think it's basic.` (period, so no rising end). Each phrase is then time-stretched and pitch-matched with `tools/audio/vo_fix.py` (analysis: `tools/audio/vo_an.py`) (rubberband) to the same syllable rate and f0 (1.8 syl/s @ 95 Hz or 1.5 syl/s @ 85 Hz), plus presence EQ, compression, loudnorm -16 LUFS.
-- ✅ **VO round 4:** Zefan rejected the time-stretched round 3 ("jangan di slowmo") and wants the **"God" voice = Deep Ray** (`tHX3st5GOLcIi8WJRtqa`). Current approach: each phrase generated separately with eleven_v3 (stability Robust, `[slowly] [deep voice]`; nodes `dZ1dFKCHMpNN6TggEJSa` and `ZtlbkCeNqPFkOtfhzkne`), best-matching pair picked with `tools/audio/vo_pair.py`, joined with a 1.2 s gap by `tools/audio/vo_join.sh` (trim + loudness only, no tempo/pitch change). Best pair G1 = P1 gen `jG3oPMJpM9LNGMMxWWzN` + P2 gen `LQSOJ1MPt3a3jGRnNXgR`. `tools/audio/vo_fix.py` (stretch) is **not** to be used. Backup full takes: Final Boss gens `7iyToxJ569hF7cwmgQ6e`, `Hk62ZZb7Qi9cSSP7HeFO`; Joe (`RsWhJadjwfxA0DsrtYJe`) gen `PTPRnt5E4z0GX0ogZR8g`.
-- ⚠️ **ElevenLabs credits ran out on 4 Dec** (18 left). No more generations until Zefan tops up.
-- ✅ **Audio done (5 Dec):** Zefan picked VO "R2 Deep Ray 3" (round-2 Deep Ray take 1, slowed 10% and ~1 semitone lower) and 7 SFX. Installed in `assets/audio/` with `audio.json`.
+- ✅ PRD v4 done.
+- ✅ **Audio done (5 Dec).** Zefan's picks are installed:
+
+| File | Pick | Generation |
+|---|---|---|
+| `voice/closing.mp3` | "R2 Deep Ray 3": Deep Ray ("Voice of God", `tHX3st5GOLcIi8WJRtqa`), eleven_v4, round-2 take 1 slowed with `asetrate=44100*0.94,atempo=0.904` | `sU3DNYTuPW8liHBFDTaq` |
+| `sfx/ui_click.mp3` | 02 opt 4 | `UaihFaR8tiiq0Pwzywl3` |
+| `sfx/chapter_change.mp3` | 03 opt 4 | `4xIoy47Ld7OfVQN0SuTe` |
+| `sfx/eye_tension_loop.mp3` | 43 opt 1 (new tense Eye ambience, 20 s seamless loop) | `HnresgWwnZWtdD0p7ADY` |
+| `sfx/eye_open.mp3` | 44 opt 1 | `htHhJopuCeyazy4uL5DF` |
+| `sfx/blink.mp3` | 45 opt 4 | `qbEyeUaHmKEJsfc7iUMv` |
+| `sfx/overdrive.mp3` | 46 opt 4 | `7OeJDXuYP9TujWGESut6` |
+| `sfx/pupil_snap.mp3` | 47 opt 3 | `WG3OU5UDFrwAkplZYyoZ` |
+
+  Processing: edge silence trimmed (tails kept), one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS, mp3 128 kbps.
+- ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
 - ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
 
 ## Next steps
 1. Start **Phase 1** (engine + Act I); see CHECKLIST §2.
 2. Stop for Zefan's review at the end of each phase.
 
-## ElevenLabs node map
-| # | Key | Node id |
-|---|---|---|
-| VO-A | Deep Ray (voice `tHX3st5GOLcIi8WJRtqa`) | `BaqvZQhnUBTnRPWSqmmf` |
-| VO-B | Final Boss (voice `d3qrd1ge6zWDvUxIeXiH`) | `ieTEA2kHM6z1RWFyhTjR` |
-| 01 | ui_hover | `LPAKBhz6qBXzOinigmr8` |
-| 02 | ui_click | `ZuYpr4oXIZDNQ9ms2iVt` |
-| 03 | chapter_change | `3Zlmu8zftheO92K02NUX` |
-| 04 | depth_tick | `KRWf18yp7E2DOOc1fjmA` |
-| 05 | lang_toggle | `LHegXbmwtZOmEbLZ06NK` |
-| 06 | flicker | `gimrAPtSaHJRcY612cMC` |
-| 07 | hairline_crack | `B84ijceHfOZjPQi4S3kZ` |
-| 08 | paper_tear | `ojjSAoOC1oBZbzLmkRbK` |
-| 09 | fall_soil | `EpHFFIyKCIGIR0VFxzi2` |
-| 10 | night_stall_loop | `Um9YoSijkkoQMCcz6N9M` |
-| 11 | morning_loop | `SJ4g2PyWYzuK2DSaQSS6` |
-| 12 | conveyor_loop | `pDJNGx3c3mR13gXhCQdC` |
-| 13 | box_correct | `FyRpWWjfbpF6CLudhjXm` |
-| 14 | box_wrong | `iLh2AB5Lvs3z2gTflih3` |
-| 15 | ladder_step | `hqvHBqxi9oFwXoHjD7Ne` |
-| 16 | coffee_pour | `QJ8kcbnWAN5KEeIW6ATw` |
-| 17 | wok_sizzle | `Am3uu9ZUmJx2i0vayoU4` |
-| 18 | garden_loop | `RqI6nPwpDPEJGVB7KH2S` |
-| 19 | sprout_grow | `xCzSD4UHgVdqEGxusvPP` |
-| 20 | chicken | `Fg8z2f0OUlu45kzmWKg5` |
-| 21 | cow | `3URzW1QRLHUlsQ9luf3z` |
-| 22 | still_boil_loop | `mJsmPJwzGl8VQYk1rAeH` |
-| 23 | oil_drip | `UKtsMfo309eCpWV7qXZG` |
-| 24 | page_flip | `Bt3I2useppHw2uwSLFtl` |
-| 25 | pencil | `kCJbX3SQ5g6Nh751CbUw` |
-| 26 | brush_dust | `tYtj9bCyuSiUPuATsaZS` |
-| 27 | fossil_reveal | `1mvZ9QwloQlI7pHu0Nh4` |
-| 28 | river_loop | `F8Qane1YFVzYGEvvSd1M` |
-| 29 | seed_fall | `4OZMcFK80d6eSCLqUyt0` |
-| 30 | typing | `bNr1Fgw5Yu9fFMcrY0ef` |
-| 31 | digital_bloom | `1ZSyLCJGQvDRjJCSPfjF` |
-| 32 | crystal_hum_loop | `tqMdmSI9wUKdnwN8a2yg` |
-| 33 | crystal_ping | `McZIYBVpmN1L0XmU4vwE` |
-| 34 | root_glow | `6NcFe9moQOWzx2yK0sMA` |
-| 35 | shaft_loop | `ykMdeeaYFyimsYTI2KGS` |
-| 36 | slab_open | `wwG4DnXd5vuVvVDtVpcR` |
-| 37 | chamber_locked | `wj8mei0yZjhsblfodGBp` |
-| 38 | static_loop | `vAE9zYUr3g6kDu0xNdP7` |
-| 39 | pressure_groan | `jmWQcRwh22XNTjV4ePyT` |
-| 40 | sonar_ping | `oJgrjSybyK6CqhZ30Kb7` |
-| 41 | mantle_loop | `jgcJL2UifU7dASNhwgcL` |
-| 42 | heartbeat | `UfnK2dWJC9HnTYLuTwEs` |
-| 43 | core_drone_loop | `qPYAUDiR7tXmqdGgT7RU` |
-| 44 | eye_open | `na0WN1pmMwlFFNLkps4y` |
-| 45 | blink | `0rGrimnCIZu1ROT3kbc3` |
-| 46 | overdrive | `b86y15jiMXgiZA3CMBWa` |
-| 47 | pupil_snap | `tH4AFUI1PuuWorlndoik` |
-| 48 | ascend | `q9iiKI1OSKT5jGw3ixd8` |
-| 49 | surface_return | `NXA3Q1I7J15tnO4yqzLh` |
+## Audio history (short)
+1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.
+2. Round 2: all 49 SFX + VO regenerated (`[deep voice] [slowly]`, stability 0.85; options 3–4 slowed by ffmpeg).
+3. Round 3: SFX cut from 49 to 7 + new Eye ambience. VO time-stretched to match phrases → rejected ("jangan di slowmo").
+4. Round 4: raw takes only (God voice per phrase on v3, plus Final Boss / Joe / Obsidian full takes). Credits ran out.
+5. Zefan listened to every take in the archive and chose round-2 Deep Ray option 3.
 
-Ignore node `q4EvShre11rmjarIkKQf` (empty, left over from a cost estimate).
+## ElevenLabs node map (kept sounds only)
+| Key | Node id |
+|---|---|
+| VO · Deep Ray (God) | `BaqvZQhnUBTnRPWSqmmf` (full line), `dZ1dFKCHMpNN6TggEJSa` / `ZtlbkCeNqPFkOtfhzkne` (v3 per phrase) |
+| ui_click | `ZuYpr4oXIZDNQ9ms2iVt` |
+| chapter_change | `3Zlmu8zftheO92K02NUX` |
+| eye_tension_loop | `j9QBQpcAqIr7jOxdqQyH` |
+| eye_open | `na0WN1pmMwlFFNLkps4y` |
+| blink | `0rGrimnCIZu1ROT3kbc3` |
+| overdrive | `b86y15jiMXgiZA3CMBWa` |
+| pupil_snap | `tH4AFUI1PuuWorlndoik` |
+
+The flow also holds nodes for the 42 dropped sounds and the other voices (Final Boss `ieTEA2kHM6z1RWFyhTjR`, Joe `XtBziZSKbJzEhQWisyg1`, Obsidian `inB6JrP50a6LngTa8FlN`); they are unused.
 
 ## Reference
 - The ASCII eye reference is Zefan's video (`crimson_eye.py`, "3D Spherical Ink ASCII"). It is not stored in the repo; key traits are written in PRD §6.

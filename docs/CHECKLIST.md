@@ -2,6 +2,9 @@
 
 Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
+Last updated: 5 Dec 2026
+
+**Progress:** Planning ✅ · Audio ✅ · Phase 1 ⏭ next · Phase 2 – 5 ⏳
 
 ## 0. Planning & decisions
 - [x] Data gathered from `web-porto` + `content/portfolio.json` (zip in this repo)
@@ -31,8 +34,12 @@ Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 - [ ] Resume prompt ("Continue from …?") via localStorage
 - [ ] Skip-to-contact link
 - [ ] EN/ID toggle (remembered)
-- [ ] Sound system: "Sound on" prompt, mute button, per-act lazy load, loop crossfade by depth
-- [ ] I.1 Hello · I.2 About (one letter flickers) · I.3 Now (cursor trail, hairline crack)
+- [ ] Sound system (reads `assets/audio/audio.json`)
+  - [ ] Nothing plays until the visitor taps "Sound on" (or the first click at the Core)
+  - [ ] Mute button always visible, choice remembered (localStorage)
+  - [ ] `ui_click` on interactive elements · `chapter_change` when a chapter starts
+  - [ ] Eye sounds + VO lazy-loaded only when nearing Act VI
+- [ ] I.1 Hello · I.2 About (one letter flickers) · I.3 Now (cursor trail, hairline crack), visual only, no extra sounds
 - [ ] Zefan review ✋
 
 ## 3. Phase 2 — Act II (Soil)
@@ -68,6 +75,8 @@ Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
   - [ ] Follow cursor / touch (+ tilt if allowed)
   - [ ] Idle blinks + saccades
   - [ ] Click → OVERDRIVE (RGB split, scramble, pupil snap, shake)
+  - [ ] Sounds: `eye_tension_loop` fades in at the Core and out on Ascend; `eye_open` on wake, `blink`, `pupil_snap`, `overdrive`
+  - [ ] Closing VO (`voice/closing.mp3`) plays once when the eye is fully open
   - [ ] Terminal HUD (`[ENGINE]`, `[MOUSE] yaw pitch pupil`, `[OVERDRIVE]`)
   - [ ] Adaptive resolution, 60 fps desktop
 - [ ] VI.2 Ascend (rewind to surface)
@@ -89,5 +98,6 @@ Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 - [ ] Act I honestly looks basic; Act VI does not
 - [ ] Full scroll ≈ 10 minutes; minimap, resume, skip work
 - [ ] Eye: follow, blink, wake, overdrive, name, VO + mute
+- [ ] Only the 7 sounds + VO exist; nothing plays before "Sound on"
 - [ ] 60 fps desktop eye; playable on mid-range phone
 - [ ] No horizontal scroll at 360px; no console errors; EN/ID switches all copy
