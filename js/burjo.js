@@ -2,6 +2,7 @@
 // kettle and the bowls, plastic stools, the street and the city behind. Layers move at different speeds as you
 // scroll (2D parallax). The Morning / Night switch turns the same corner into the morning: lamp off, sun up,
 // a phone on the table running the online class. Drawn on a canvas in design units (700 tall, ground at 470).
+import { pocket, trace, rim } from './pocket.js';
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -22,13 +23,7 @@ export function burjo({ section, canvas, copy, toggle }) {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     // wide: the whole picture, right of the copy; tall: the stools reach 60% down, above the copy band
     s = W > H ? H / 700 : H * .6 / 545; cx = W / s * (W > H ? .66 : .5);
-    // the pocket's outline in screen px: jagged soil edges, below the HUD at the top
-    R = 21; edge = [];
-    const top = 64, bot = H - 6, side = 8;
-    for (let x = side; x <= W - side; x += 14) edge.push([x, top + (rnd() - .5) * 12]);
-    for (let y = top; y <= bot; y += 18) edge.push([W - side + (rnd() - .5) * 6, y]);
-    for (let x = W - side; x >= side; x -= 14) edge.push([x, bot + (rnd() - .5) * 8]);
-    for (let y = bot; y >= top; y -= 18) edge.push([side + (rnd() - .5) * 6, y]);
+    edge = pocket(W, H); // jagged soil edges, below the HUD at the top
   }
 
   function frame(now) {
@@ -50,7 +45,7 @@ export function burjo({ section, canvas, copy, toggle }) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = '#604431'; c.fillRect(0, 0, W, H);
     c.save();
-    c.beginPath(); edge.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.clip();
+    trace(c, edge); c.clip();
     c.setTransform(dpr * s, 0, 0, dpr * s, cx * dpr * s, 0);
     const vw = W / s, L = -cx, Rr = vw - cx; // visible design x range
     const lay = k => q * k * 70; // parallax offset per layer
@@ -169,9 +164,8 @@ export function burjo({ section, canvas, copy, toggle }) {
       c.fillStyle = `rgba(250,235,200,${.8 * night})`; c.fillRect(mx, my, 2, 1.5);
     } else { c.fillStyle = 'rgba(255,240,210,.08)'; c.fillRect(L, 0, vw, 1200); }
     c.restore();
-    // the pocket's rim: a soft dark edge on the soil
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.strokeStyle = 'rgba(30,18,10,.85)'; c.lineWidth = 3; c.beginPath(); edge.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.stroke();
+    rim(c, edge);
   }
 
   function steam(c, x, y, T, a, n) {

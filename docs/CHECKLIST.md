@@ -4,7 +4,7 @@ Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅ · II.2 ✅) · Phase 3 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅) · Phase 3 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -50,7 +50,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 ## 3. Phase 2 — Act II (Soil)
 - [x] II.1 The Crack (page tears, fall into soil) · the transition into Act II (PRD §6d) · P2.1
 - [x] II.2 Burjo 2021 (night stall, day/night toggle) · P2.2
-- [ ] II.3 J&T 2024 (package-sorting mini-game, skippable)
+- [x] II.3 J&T 2024 (package-sorting mini-game, skippable) · P2.3
 - [ ] II.4 Little Tiam (scroll ladder, coffee pour)
 - [ ] II.5 Cultivia · Garden (growing plants, measure mini-game, animals)
 - [ ] II.6 Cultivia · The Still (distillation, oil drips)

@@ -52,7 +52,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
-- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.3 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
@@ -142,9 +142,21 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
   - [x] Fix: recorder section offsets like `burjo-300` parsed wrong
   - [x] Preview: `p2-2-burjo.mp4` (22 s, 9:16, with sound: II.1 → Burjo at night → Morning → Night → scroll on → into II.3)
 
+- [x] **P2.3 · II.3 J&T 2024, the parcel-sorting mini-game** (5 Dec) · `js/jnt.js`, `js/pocket.js`, `#jnt` in `index.html` / `css/site.css` · content `jnt.game/hint/parcel/bin/score` in EN/ID
+  - [x] A sorting hall in a pocket of the soil: corrugated wall, steel columns with hazard bands, racks of parcels, fluorescent tubes (one flickers), concrete floor with a lane line; parallax with scroll
+  - [x] Parcels drop out of a hatch with rubber flaps, slide down a chute onto the belt (moving ribs, rollers, red guard) and pass a scanner arch with a sweeping red line; unsorted ones tip into the return slot at the end
+  - [x] Three carts: SLO · Solo (red), KTS · Kartasura (yellow), BYL · Boyolali (blue); each parcel's label shows its code and colour. Right cart: green flash, the parcel drops in and stacks in the cart; wrong cart: red shake, the parcel goes back on the belt
+  - [x] Drag (mouse, pen, touch: parcels take the touch, so dragging never scrolls the page; a swipe anywhere else still does), tap a parcel then a cart, or keyboard (Enter on a parcel, Enter on a cart, Esc lets go)
+  - [x] Score `sorted 6 · wrong 1` appears only after the first try; hint under the carts: "Drag each parcel to the cart with its code. Or just scroll on." Nothing waits for the game (skippable by scrolling)
+  - [x] Reduced motion: the belt stands still, three parcels wait on it, a sorted one is replaced in place. Only runs while on screen
+  - [x] Section 240svh (more pinned time to play than the 200svh scenes); the shared soil-pocket outline moved to `js/pocket.js` (Burjo uses it too, same outline)
+  - [x] Recorder: new `drag` action (`{"t0","t1","drag":"<sel>","to":"<sel with {dest}>"}`) so previews can play the game
+  - [x] Checked: tap-then-cart on a touch phone, keyboard, reduced motion, EN/ID swap (hint, score, aria labels), no sideways scroll at 360 px, no console errors
+  - [x] Preview: `p2-3-jnt.mp4` (22 s, 9:16, with sound: Burjo → J&T → six right sorts and one wrong drop that bounces back → scroll on into II.4)
+
 ## Next steps
 1. **Zefan reviews Phase 1** (P1.1–P1.3 videos, and the Water Table T1–T3). Open questions for him: is a silent Act I right for `chapter_change`? Should the EN/ID and "Skip to contact" links also stay out of preview videos?
-2. **Phase 2** continues: P2.3 J&T (package-sorting mini-game, skippable), then Little Tiam, Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
+2. **Phase 2** continues: P2.4 Little Tiam (scroll ladder, coffee pour), then Cultivia ×3, Fossils; see CHECKLIST §3. From Phase 3 on, each act's transition (PRD §6d) is built with that act: real 3D from the middle down.
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.

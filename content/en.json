@@ -85,7 +85,12 @@
     "title": "Sorting packages",
     "meta": "Freelance package sorter · J&T · Feb – Dec 2024",
     "text": "I spent school holidays, and the long break before finishing SMK, working as a package sorter.",
-    "tags": ["Package sorting", "Logistics operations"]
+    "tags": ["Package sorting", "Logistics operations"],
+    "game": "Parcel sorting mini-game",
+    "hint": "Drag each parcel to the cart with its code. Or just scroll on.",
+    "parcel": "Parcel for {name}",
+    "bin": "Cart for {name}",
+    "score": "sorted {right} · wrong {wrong}"
   },
   "little-tiam": {
     "title": "Four roles in under a year",

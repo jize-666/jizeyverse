@@ -9,6 +9,8 @@
 //   [t0, y0, t1, y1]                  scroll from y0 to y1 (px, or "<section id>" / "<id>+<px>" / "<id>-<px>")
 //   {"t0", "t1", "mouse": [[x,y],…]}  move the mouse along a path
 //   {"t", "click": "<selector>"} · {"t", "hover": "<selector>"} · {"t", "eval": "<js>"}
+//   {"t0", "t1", "drag": "<selector>", "to": "<selector>"}  press on the first match inside the screen, carry it
+//                                     to the target's centre, let go; {key} in "to" = the picked one's data-key
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
@@ -58,6 +60,16 @@ for (const a of actions) if (Array.isArray(a)) scroll.push([a[0], await yOf(a[1]
 await page.evaluate(() => { window.__t0 = performance.now(); window.__start(); });
 log('started');
 const ease = k => (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+const cursor = (x, y) => page.evaluate(([x, y]) => { // headless screenshots have no cursor: draw a plain arrow where it is
+  let c = document.getElementById('__cursor');
+  if (!c) {
+    c = Object.assign(document.createElement('div'), { id: '__cursor' });
+    c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:14px;height:20px';
+    c.innerHTML = '<svg width="14" height="20" viewBox="0 0 14 20"><path d="M1 1v15l4-3.6 2.6 6 2.4-1-2.6-5.9H13z" fill="#000" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+    document.body.append(c);
+  }
+  c.style.transform = `translate(${x - 1}px,${y - 1}px)`;
+}, [x, y]);
 const done = new Set();
 for (let i = 0; i < n; i++) {
   const t = i / fps;
@@ -74,16 +86,25 @@ for (let i = 0; i < n; i++) {
       const k = segs[j] ? Math.min(1, d / segs[j]) : 0, [x0, y0] = pts[j], [x1, y1] = pts[j + 1] || pts[j];
       const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
       await page.mouse.move(x, y);
-      await page.evaluate(([x, y]) => { // headless screenshots have no cursor: draw a plain arrow where it is
-        let c = document.getElementById('__cursor');
-        if (!c) {
-          c = Object.assign(document.createElement('div'), { id: '__cursor' });
-          c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:14px;height:20px';
-          c.innerHTML = '<svg width="14" height="20" viewBox="0 0 14 20"><path d="M1 1v15l4-3.6 2.6 6 2.4-1-2.6-5.9H13z" fill="#000" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-          document.body.append(c);
-        }
-        c.style.transform = `translate(${x - 1}px,${y - 1}px)`;
-      }, [x, y]);
+      await cursor(x, y);
+    } else if (a.drag && t >= a.t0 && t <= a.t1 + 1 / fps) {
+      if (!a.from) { // pick now: the first match whose centre is on screen, and its target
+        const r = await page.evaluate(([sel, to]) => {
+          const el = [...document.querySelectorAll(sel)].find(e => { const b = e.getBoundingClientRect(), x = b.x + b.width / 2;
+            return x > 30 && x < innerWidth - 50 && b.y > 0 && b.y + b.height < innerHeight; });
+          if (!el) return null;
+          const b = el.getBoundingClientRect(), tgt = document.querySelector(to.replace(/\{(\w+)\}/g, (_, k) => el.dataset[k]));
+          const c = tgt.getBoundingClientRect();
+          return [b.x + b.width / 2, b.y + b.height / 2, c.x + c.width / 2, c.y + c.height * .45];
+        }, [a.drag, a.to]);
+        if (!r) { if (t >= a.t1) console.warn(`drag: nothing matched ${a.drag}`); continue; }
+        a.from = r.slice(0, 2); a.dest = r.slice(2); a.ts = t;
+        await page.mouse.move(...a.from); await cursor(...a.from); await page.mouse.down(); continue;
+      }
+      const k = ease(Math.min(1, (t - a.ts) / Math.max(1 / fps, a.t1 - a.ts)));
+      const x = a.from[0] + (a.dest[0] - a.from[0]) * k, y = a.from[1] + (a.dest[1] - a.from[1]) * k - Math.sin(k * Math.PI) * 30;
+      await page.mouse.move(x, y, { steps: 2 }); await cursor(x, y);
+      if (k >= 1 && !a.up) { a.up = true; await page.mouse.up(); }
     } else if (a.t != null && t >= a.t && !done.has(a)) {
       done.add(a);
       if (a.click) await page.click(a.click, { timeout: 5000, force: true }); // force: actionability checks wait on rAF, which the fake clock owns

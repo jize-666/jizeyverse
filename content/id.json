@@ -85,7 +85,12 @@
     "title": "Menyortir paket",
     "meta": "Freelancer sortir paket · J&T · Feb – Des 2024",
     "text": "Mengisi waktu libur sekolah dan libur panjang sebelum lulus SMK dengan bekerja sebagai petugas sortir paket.",
-    "tags": ["Sortir paket", "Operasional logistik"]
+    "tags": ["Sortir paket", "Operasional logistik"],
+    "game": "Mini-game sortir paket",
+    "hint": "Seret tiap paket ke gerobak dengan kodenya. Atau lanjut scroll saja.",
+    "parcel": "Paket untuk {name}",
+    "bin": "Gerobak {name}",
+    "score": "tersortir {right} · salah {wrong}"
   },
   "little-tiam": {
     "title": "Empat peran dalam kurang dari setahun",

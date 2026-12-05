@@ -161,3 +161,31 @@ main{display:block}
 .ascend{display:inline-block;padding:10px 18px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:14px/1.4 "JetBrains Mono",ui-monospace,monospace}
 
 @media (prefers-reduced-motion:reduce){.trail{display:none}}
+/* II.3 J&T: the sorting game sits over the scene (above the copy band on phones, right of the copy column when wide).
+   Only parcels and carts take pointers; parcels take the touch too (dragging one never scrolls the page). */
+.game{height:240svh}
+.sort{position:absolute;inset:0;z-index:2;pointer-events:none;font-family:"JetBrains Mono",ui-monospace,monospace}
+.sort-hint,.sort-score{position:absolute;margin:0;font-size:11px;line-height:1.35;color:#d9e2ea;text-shadow:0 1px 2px #000}
+.sort-hint{opacity:.8}
+.sort-score{text-align:right;opacity:0;transition:opacity .3s}.sort-score.on{opacity:.95}
+.parcel{position:absolute;left:0;top:0;padding:0;border:0;border-radius:2px;pointer-events:auto;touch-action:none;cursor:grab;transform-origin:50% 100%;will-change:transform;
+  background:linear-gradient(90deg,transparent 44%,rgba(236,214,170,.55) 44% 56%,transparent 56%),linear-gradient(#cf9e63,#b5834d);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,235,200,.25),0 3px 4px rgba(0,0,0,.45)}
+.parcel .lbl{position:absolute;right:12%;bottom:14%;width:46%;height:52%;box-sizing:border-box;display:grid;place-items:center;background:#f4f2ec;border-top:3px solid var(--c);border-radius:1px;color:#111;font:700 9px/1 "JetBrains Mono",ui-monospace,monospace}
+.parcel .lbl::after{content:"";position:absolute;left:12%;right:12%;bottom:12%;height:18%;background:repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 2px,#222 2px 4px,transparent 4px 5px)}
+.parcel .lbl b{margin-top:-25%}
+.parcel.held{cursor:grabbing;z-index:3;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 14px 14px rgba(0,0,0,.45)}
+.parcel.sel{outline:2px solid #f1e6d8;outline-offset:3px;z-index:2}
+.parcel:focus-visible{outline:2px solid #f1e6d8;outline-offset:3px}
+.bin{position:absolute;padding:0;pointer-events:auto;cursor:pointer;color:#111;border:2px solid #8e979f;border-top:0;border-radius:0 0 6px 6px;overflow:hidden;
+  background:repeating-linear-gradient(45deg,rgba(170,180,190,.22) 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,rgba(170,180,190,.22) 0 1px,transparent 1px 8px),rgba(16,18,22,.55);
+  transition:border-color .2s,box-shadow .2s}
+.bin .plate{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;padding:4px 2px 3px;background:var(--c);font:700 13px/1.1 "JetBrains Mono",ui-monospace,monospace}
+.bin .plate small{font-size:8.5px;font-weight:600;letter-spacing:.04em;opacity:.8}
+.bin .pile{position:absolute;left:6px;right:6px;bottom:4px;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:2px}
+.bin .pile i{width:14px;height:10px;border-radius:1px;background:linear-gradient(90deg,transparent 42%,rgba(236,214,170,.6) 42% 58%,transparent 58%),#c08f58}
+.bin.hot,.bin:focus-visible{border-color:#f1e6d8;box-shadow:0 0 0 2px var(--c);outline:none}
+.bin.ok{border-color:#6fdc8c;box-shadow:0 0 0 3px rgba(111,220,140,.6)}
+.bin.no{border-color:#ff5a4a;animation:bin-no .35s}
+@keyframes bin-no{25%{translate:-5px 0}50%{translate:4px 0}75%{translate:-2px 0}}
+@media (prefers-reduced-motion:reduce){.bin.no{animation:none}}
