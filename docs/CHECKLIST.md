@@ -14,16 +14,12 @@ Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
 - [x] Mini-games: yes · Phones: full experience · Act I: clean & plain
 
 ## 1. Audio (ElevenLabs)
-- [x] Round 1 (4 VO takes, 49 SFX × 4) generated; rejected: VO had a tempo spike, revise all
-- [x] Round 2: VO regenerated (deep, slow, sharp from the start, even tempo), 2 voices × 4 options
-- [x] Round 2: 49 SFX × 4 options regenerated (#43 `core_drone_loop` has 3)
-- [x] Picker artifact with labelled options per SFX and VO (https://claude.ai/artifact/1nqswWJfeW144RiAZvjUK8)
-- [~] Zefan picks the VO (A1–A4 / B1–B4)
-- [~] Zefan picks one option per SFX (unlisted = option 1, `x` = regenerate)
-- [ ] Re-generate any SFX Zefan rejects
-- [ ] Download chosen SFX → `assets/audio/sfx/<key>.mp3`
-- [ ] Trim / normalise loudness; make loops seamless; compress (mp3 ~96–128 kbps)
-- [ ] Remove round-1 voice takes once VO is chosen
+- [x] Rounds 1–4 of VO and SFX generated and reviewed (archive artifact: https://claude.ai/artifact/GqwaY88E3EU8cEeVrMCVNK)
+- [x] SFX cut to 7 (click, chapter transition, the Eye) plus a new tense Eye ambience
+- [x] Zefan picked: VO "R2 Deep Ray 3"; 02: 4, 03: 4, 43: 1 (eye_tension_loop), 44: 1, 45: 4, 46: 4, 47: 3
+- [x] Chosen files trimmed, normalised and saved to `assets/audio/` (+ `audio.json` with triggers and gains)
+- [x] Round-1 voice takes removed
+- [x] PRD §6b updated to the 7-sound list
 
 ## 2. Phase 1 — Engine + Act I (Surface)
 - [ ] File structure: `index.html`, `css/`, `js/`, `assets/`, `content/en.json`, `content/id.json`

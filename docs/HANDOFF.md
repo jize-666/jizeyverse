@@ -11,7 +11,7 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 | Task list | `docs/CHECKLIST.md` |
 | Data source (read-only) | `portofolio-zefan-codespaces.zip` in this repo → `content/portfolio.json`, `public/assets/` (photo, garden-notes image) |
 | Extra data source (read-only) | `jize-666/web-porto` (only "Surakarta, Indonesia" is used) |
-| Closing VO takes | Round 1 takes in `assets/audio/voice/` are **superseded** (tempo spike). Round 2 options live in the picker artifact |
+| Final audio | `assets/audio/voice/closing.mp3`, `assets/audio/sfx/*.mp3`, manifest `assets/audio/audio.json` |
 | SFX/VO generation ids | `docs/sfx-sessions.txt` (round 2: `key opt session generation`) |
 | Picker (round 2) | Artifact "The Descent — pilih SFX & VO": https://claude.ai/artifact/1nqswWJfeW144RiAZvjUK8 |
 | Cloud environment | personal env **"jizeyverse portfolio"**: allows `elevenlabsusercontent.com` for audio downloads |
@@ -33,14 +33,12 @@ Last updated: 4 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
   - VO round 3: `eleven_multilingual_v2`, speed 0.7, stability 1, style 0, text `You scrolled this deep. <break time="1.2s" /> Still think it's basic.` (period, so no rising end). Each phrase is then time-stretched and pitch-matched with `tools/audio/vo_fix.py` (analysis: `tools/audio/vo_an.py`) (rubberband) to the same syllable rate and f0 (1.8 syl/s @ 95 Hz or 1.5 syl/s @ 85 Hz), plus presence EQ, compression, loudnorm -16 LUFS.
 - ✅ **VO round 4:** Zefan rejected the time-stretched round 3 ("jangan di slowmo") and wants the **"God" voice = Deep Ray** (`tHX3st5GOLcIi8WJRtqa`). Current approach: each phrase generated separately with eleven_v3 (stability Robust, `[slowly] [deep voice]`; nodes `dZ1dFKCHMpNN6TggEJSa` and `ZtlbkCeNqPFkOtfhzkne`), best-matching pair picked with `tools/audio/vo_pair.py`, joined with a 1.2 s gap by `tools/audio/vo_join.sh` (trim + loudness only, no tempo/pitch change). Best pair G1 = P1 gen `jG3oPMJpM9LNGMMxWWzN` + P2 gen `LQSOJ1MPt3a3jGRnNXgR`. `tools/audio/vo_fix.py` (stretch) is **not** to be used. Backup full takes: Final Boss gens `7iyToxJ569hF7cwmgQ6e`, `Hk62ZZb7Qi9cSSP7HeFO`; Joe (`RsWhJadjwfxA0DsrtYJe`) gen `PTPRnt5E4z0GX0ogZR8g`.
 - ⚠️ **ElevenLabs credits ran out on 4 Dec** (18 left). No more generations until Zefan tops up.
-- ⏳ **Waiting on Zefan:** picks from the picker (format `VO: A3` + `03: 2, 10: 4, 17: x`; unlisted = 1, `x` = regenerate).
+- ✅ **Audio done (5 Dec):** Zefan picked VO "R2 Deep Ray 3" (round-2 Deep Ray take 1, slowed 10% and ~1 semitone lower) and 7 SFX. Installed in `assets/audio/` with `audio.json`.
 - ⏳ No site code yet. A first draft from before the concept changed was discarded on purpose.
 
 ## Next steps
-1. When Zefan sends picks: fetch the chosen generation URLs (`creative_get_generations`, up to 4 generation ids per call, ids from `docs/sfx-sessions.txt`), download to `assets/audio/sfx/<key>.mp3` and `assets/audio/voice/closing.mp3`, trim and normalise, delete the old round-1 VO takes, commit. Regenerate anything marked `x`.
-   - Download URL = the generation's `preview_url` path with `content.mp3` (signed; fetch fresh). VO options 3–4 are not in ElevenLabs: rebuild them from takes 1–2 with the ffmpeg line above.
-2. Start **Phase 1** (engine + Act I); see CHECKLIST §2.
-3. Stop for Zefan's review at the end of each phase.
+1. Start **Phase 1** (engine + Act I); see CHECKLIST §2.
+2. Stop for Zefan's review at the end of each phase.
 
 ## ElevenLabs node map
 | # | Key | Node id |

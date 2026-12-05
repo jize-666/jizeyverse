@@ -57,7 +57,7 @@ The site is **not a page, it's a trip**: about **55–65 screens of scroll, ~10 
 | II.8 | Fossils | Education: SD 2012–18, SMP 2018–21, SMK 2021–24 (Kartasura) | Three "fossil" artifacts in the rock, revealed by brushing with the cursor. |
 
 ### Interlude · Water Table
-No text. An underground river of light flows sideways; the sound of water (if sound is on). A breath between the story of work and the story of code.
+No text. An underground river of light flows sideways. A breath between the story of work and the story of code.
 
 ### Act III · Bedrock (`-40 m` → `-2 km`), the turn to digital
 | # | Chapter | Content | Visual / interaction |
@@ -107,66 +107,26 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 | Cursor / finger moves | The eye **follows** (yaw/pitch with easing). The pupil dilates or constricts with distance and speed. On phones it follows touch, and also tilt if the visitor allows it. |
 | Idle | Random natural blinks and small saccades. |
 | Click / tap | **OVERDRIVE**: a glitch, red-cyan split, characters scramble, the pupil snaps small, slight screen shake, about 1 second. |
-| Sound | See §6b: core drone, eye open, blinks, overdrive glitch, pupil snap, and the closing voice line. |
+| Sound | See §6b: tense ambience loop, eye open, blinks, overdrive glitch, pupil snap, and the closing voice line. |
 
 **Quality bar:** desktop at 60 fps; phones run the **full experience** too (Zefan's choice). Rendering resolution adapts to keep frame rate up, but the effect itself is not simplified.
 
 ## 6b. Sound design
-Sound is a core part of the journey. Every sound plays **only after the visitor turns sound on** (one tap on a "Sound on" prompt at the start, or the first click at the Core). A mute button is always visible, and the choice is remembered. Loops crossfade by depth so the soundscape changes as you descend. All audio is generated with **ElevenLabs** (Zefan's credits), exported as compressed files, and lazy-loaded per act.
+Sound is a core part of the journey. Every sound plays **only after the visitor turns sound on** (one tap on a "Sound on" prompt at the start, or the first click at the Core). A mute button is always visible, and the choice is remembered. All audio is generated with **ElevenLabs** (Zefan's credits), exported as compressed files, and lazy-loaded per act.
 
 **Closing voice (VI.1):** *"You scrolled this deep… Still think it's basic?"* in a deep, sharp "voice of God". It plays once when the eye fully opens, and the ASCII text types itself in sync.
 
-| # | Key | Where | Sound |
-|---|---|---|---|
-| 1 | ui_hover | global | very short soft paper tick |
-| 2 | ui_click | global | crisp small mechanical click |
-| 3 | chapter_change | global | low soft whoosh with earthy rumble |
-| 4 | depth_tick | gauge | single soft mechanical counter tick |
-| 5 | lang_toggle | nav | small paper flip |
-| 6 | flicker | I.2 | short fluorescent-light buzz flicker |
-| 7 | hairline_crack | I.3 | thin plaster hairline crack creak |
-| 8 | paper_tear | II.1 | large sheet of paper tearing slowly |
-| 9 | fall_soil | II.1 | falling whoosh ending in a muffled thud into soft dirt |
-| 10 | night_stall_loop | II.2 | night street-food stall: wok sizzle, distant motorbikes, crickets |
-| 11 | morning_loop | II.2 | Indonesian village morning, birdsong, distant rooster |
-| 12 | conveyor_loop | II.3 | warehouse conveyor belt rolling hum |
-| 13 | box_correct | II.3 | cardboard box dropped onto a pile, satisfying thud |
-| 14 | box_wrong | II.3 | short dull low buzzer |
-| 15 | ladder_step | II.4 | footstep on a metal ladder rung |
-| 16 | coffee_pour | II.4 | espresso machine steam and coffee pouring |
-| 17 | wok_sizzle | II.4 | short wok sizzle burst |
-| 18 | garden_loop | II.5 | tropical garden: birds, insects, rustling leaves |
-| 19 | sprout_grow | II.5 | soft organic creak of a growing plant stem |
-| 20 | chicken | II.5 | chickens clucking nearby |
-| 21 | cow | II.5 | distant cow moo |
-| 22 | still_boil_loop | II.6 | liquid bubbling in a copper still, steam hiss |
-| 23 | oil_drip | II.6 | single oil drop into a glass vial, resonant plink |
-| 24 | page_flip | II.7 | notebook page flip |
-| 25 | pencil | II.7 | pencil scribbling on paper |
-| 26 | brush_dust | II.8 | soft bristles brushing dust off stone |
-| 27 | fossil_reveal | II.8 | stone fragment falling away, low resonant tone |
-| 28 | river_loop | Water Table | underground river in a cave, echoey |
-| 29 | seed_fall | III.1 | tiny seed hitting rock with a cave echo |
-| 30 | typing | III.1 | short mechanical keyboard typing burst |
-| 31 | digital_bloom | III.1 | soft rising digital shimmer chime |
-| 32 | crystal_hum_loop | III.2 | resonant glass crystal hum |
-| 33 | crystal_ping | III.2 | glassy crystal tap ping |
-| 34 | root_glow | III.3 | low warm electrical swell |
-| 35 | shaft_loop | IV.1 | mine elevator descending, cable creak, metal rumble |
-| 36 | slab_open | IV.1 | heavy stone slab sliding open |
-| 37 | chamber_locked | IV.2 | heavy metal latch thunk, locked |
-| 38 | static_loop | IV.3 | glitchy digital data static crackle |
-| 39 | pressure_groan | Pressure | deep metal hull groaning under pressure |
-| 40 | sonar_ping | V.1 | deep sonar ping |
-| 41 | mantle_loop | V.2 | roaring rushing wind with deep rumble |
-| 42 | heartbeat | V.2 | slow deep heartbeat |
-| 43 | core_drone_loop | VI.1 | dark low cinematic drone |
-| 44 | eye_open | VI.1 | slow, subtle, wet eyelid opening |
-| 45 | blink | VI.1 | quick soft eyelid blink |
-| 46 | overdrive | VI.1 | harsh digital glitch burst with distortion |
-| 47 | pupil_snap | VI.1 | sharp tight metallic contraction click |
-| 48 | ascend | VI.2 | massive accelerating upward whoosh |
-| 49 | surface_return | VI.2 | calm outdoor wind with birds |
+Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list was too busy). Only clicks, chapter transitions and the Eye make sound. Files and suggested gains: `assets/audio/audio.json`.
+
+| Key | Where | Sound |
+|---|---|---|
+| ui_click | global | crisp small click |
+| chapter_change | global | low soft whoosh when a chapter starts |
+| eye_tension_loop | VI.1 | tense ambience loop: low drone, uneasy swell, thin high tone ("being watched") |
+| eye_open | VI.1 | slow eyelid opening |
+| blink | VI.1 | quick soft blink |
+| overdrive | VI.1 | harsh digital glitch burst on click |
+| pupil_snap | VI.1 | sharp tight contraction click |
 
 ## 7. Content & data sources
 | Data | Source |

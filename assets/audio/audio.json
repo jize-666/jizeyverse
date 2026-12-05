@@ -1,0 +1,16 @@
+{
+  "_note": "Final audio picked by Zefan on 5 Dec 2026. Levels: one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS. 'gain' is the suggested playback volume (0-1) for the engine.",
+  "voice": {
+    "closing": { "file": "voice/closing.mp3", "where": "VI.1 Eye", "trigger": "once, when the eye is fully open; ASCII text types in sync", "gain": 1.0,
+      "source": "Deep Ray (God voice, tHX3st5GOLcIi8WJRtqa), eleven_v4, round 2 take 1 (generation sU3DNYTuPW8liHBFDTaq) slowed with asetrate=44100*0.94,atempo=0.904 (picker label 'R2 Deep Ray 3')" }
+  },
+  "sfx": {
+    "ui_click":         { "file": "sfx/ui_click.mp3",         "where": "global", "trigger": "click on any interactive element", "gain": 0.35, "source": "02 opt4 UaihFaR8tiiq0Pwzywl3" },
+    "chapter_change":   { "file": "sfx/chapter_change.mp3",   "where": "global", "trigger": "entering a new chapter",           "gain": 0.6,  "source": "03 opt4 4xIoy47Ld7OfVQN0SuTe" },
+    "eye_tension_loop": { "file": "sfx/eye_tension_loop.mp3", "where": "VI.1 Eye", "trigger": "loop from arriving at the Core until leaving it; fade in 2 s", "loop": true, "gain": 0.8, "source": "43b opt1 HnresgWwnZWtdD0p7ADY" },
+    "eye_open":         { "file": "sfx/eye_open.mp3",         "where": "VI.1 Eye", "trigger": "eye wakes / opens",              "gain": 0.8,  "source": "44 opt1 htHhJopuCeyazy4uL5DF" },
+    "blink":            { "file": "sfx/blink.mp3",            "where": "VI.1 Eye", "trigger": "each blink",                     "gain": 0.4,  "source": "45 opt4 qbEyeUaHmKEJsfc7iUMv" },
+    "overdrive":        { "file": "sfx/overdrive.mp3",        "where": "VI.1 Eye", "trigger": "click on the eye (overdrive)",   "gain": 0.7,  "source": "46 opt4 7OeJDXuYP9TujWGESut6" },
+    "pupil_snap":       { "file": "sfx/pupil_snap.mp3",       "where": "VI.1 Eye", "trigger": "pupil contracts toward cursor", "gain": 0.5,  "source": "47 opt3 WG3OU5UDFrwAkplZYyoZ" }
+  }
+}
