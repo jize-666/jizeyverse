@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Table · scene</title>
+<link rel="stylesheet" href="../css/ascii.css">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}</style>
+</head>
+<body>
+<canvas class="ascii-bg" id="bg"></canvas>
+<div class="ascii-stats" id="stats"></div>
+<script type="module">
+// Dev page for the Water Table scene: black → dissolve in → stays. Keys: S show, H hide.
+// ?still renders the finished scene at once with no stats line (used to make the no-WebGL still).
+import { AsciiBackground } from '../js/ascii/engine.js';
+import waterTable from '../js/ascii/scenes/water-table.js';
+const still = new URLSearchParams(location.search).has('still');
+const stats = document.getElementById('stats');
+const bg = new AsciiBackground(document.getElementById('bg'), {
+  onStats: still ? null : line => { stats.textContent = line; }
+}).add(waterTable);
+const run = () => (still ? bg.show('water-table', { fast: true }) : setTimeout(() => bg.show('water-table'), 600));
+addEventListener('keydown', e => { if (e.key === 's') bg.show('water-table'); if (e.key === 'h') bg.hide(); });
+if (new URLSearchParams(location.search).has('capture')) window.__start = run; else run();
+</script>
+</body>
+</html>

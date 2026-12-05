@@ -63,7 +63,15 @@ Record with `node tools/preview/record.mjs <dev page> <out.mp4> <seconds> [phone
   - [x] Only one scene renders; the loop stops when nothing shows; fps watchdog lowers resolution after 2 slow seconds
   - [x] Reduced motion: scene frozen, short fades
   - [x] Dev page `dev/ascii-engine.html` (test card, loops in/out; keys S / H) · preview: `t1-ascii-engine.mp4`, phone, 8 s
-- [ ] **T2 · Water Table scene**: underground river of light, dense, stats line, pre-rendered still for no-WebGL
+- [x] **T2 · Water Table scene** (5 Dec) · `js/ascii/scenes/water-table.js`
+  - [x] Cave ceiling with stalactites drawn as `\ v /`; dense rock glyphs `% # @ & 8 $`, lit from below
+  - [x] River of light flowing sideways: streaks `. - ~ =`, white-hot core, sparkles `*`
+  - [x] Drips: a drop swells at a stalactite tip, falls, splashes, and sends a ripple across the river
+  - [x] Cave wall lit by the river with moving caustics, dark recesses (still filled, never empty), motes drifting up
+  - [x] Near bank of pebbles `o O`, lit along the waterline
+  - [x] Stats line with live counts: `water table · drips · ripples · flow · -40 m · fps`
+  - [x] No-WebGL still `assets/ascii/water-table.webp` (1600 px, 320 KB; re-make with `record.mjs "dev/water-table.html?still" assets/ascii/water-table.webp 1.5 desktop`)
+  - [x] Dev page `dev/water-table.html` · previews: `t2-water-table-phone.mp4` (10 s), `t2-water-table-desktop.mp4` (8 s)
 - [ ] **T3 · Chapter reveal on scroll**: black → background → UI one by one; exit in reverse; fast scroll skips; scroll up replays; `chapter_change` sound
 
 ## Next steps

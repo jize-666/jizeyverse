@@ -64,11 +64,12 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
   - [ ] UI reveal after the background, staggered (~100–150 ms); exit in reverse (UI out, then bg to black)
   - [ ] Never blocks reading: text visible within ~2 s; fast scroll skips the reveal; scroll up replays in reverse
   - [ ] Text readability: background dimmed behind text blocks
-  - [ ] Stats line at the bottom (`water table · drops 312 · flow +0.8 · -40 m`)
+  - [x] Stats line at the bottom (`water table · drips · ripples · flow · -40 m · fps`) · T2
   - [x] Performance: one scene renders at a time, the loop stops when nothing shows (and in hidden tabs), resolution drops after 2 slow seconds · T1
   - [x] Reduced motion → still frame + short fades · T1
   - [ ] No WebGL → pre-rendered still
-- [ ] Interlude · Water Table: first ASCII scene (underground river of light, flows sideways; blue/teal)
+- [x] Interlude · Water Table scene: underground river of light, flows sideways, blue/teal, drips + ripples · T2
+- [ ] Interlude · Water Table in the page: reveal on scroll, UI after background · T3
 - [ ] Zefan review ✋
 
 ## 4. Phase 3 — Acts III–IV (Bedrock, Deep)

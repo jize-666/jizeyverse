@@ -2,6 +2,7 @@
 // however slow the renderer is. Usage:
 //   node tools/preview/record.mjs <page path> <out.mp4> <seconds> [phone|desktop] [scroll json]
 // Frames are clean: whatever the page shows, so dev pages carry no buttons (Zefan: only a stats/fps line).
+// An out path ending in .webp saves the last frame as a still instead.
 // The page must expose window.__start() when opened with ?capture. Scroll json: [[t0,y0,t1,y1], ...] in s / px.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -55,7 +56,10 @@ for (let i = 0; i < n; i++) {
   if (i % 30 === 0) log(`frame ${i}/${n}`);
 }
 await browser.close(); server.close();
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'),
+if (/\.webp$/.test(out)) // a still: the last frame, 1600 px wide
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(dir, `f${String(n - 1).padStart(4, '0')}.png`),
+    '-vf', 'scale=1600:-1', '-quality', '72', out]);
+else execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'),
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
 await rm(dir, { recursive: true });
 console.log(out, errors.length ? `errors: ${errors.join(' | ')}` : 'no page errors');
