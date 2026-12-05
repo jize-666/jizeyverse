@@ -1,0 +1,173 @@
+{
+  "_note": "Semua teks Bahasa Indonesia (PRD §4). Sumber: content/portfolio.json di zip. Level jujur saja. {x} menandai huruf yang berkedip di I.2.",
+  "lang": "id",
+  "meta": {
+    "title": "Zefan",
+    "description": "Zefan (Zefanya Abrar Aditya Putra): dari kerja di kebun, F&B, dan logistik, kini belajar web development dan AI sejak 2026."
+  },
+  "ui": {
+    "skip": "Langsung ke kontak",
+    "lang": "EN",
+    "langLabel": "Read in English",
+    "soundOn": "Nyalakan suara",
+    "soundOff": "Bisukan",
+    "soundLabelOn": "Suara menyala. Matikan",
+    "soundLabelOff": "Suara mati. Nyalakan",
+    "depth": "kedalaman",
+    "map": "Peta perjalanan",
+    "interlude": "Jeda",
+    "resume": "Lanjut dari {chapter}?",
+    "resumeYes": "Lanjut",
+    "resumeNo": "Mulai dari atas",
+    "nav": "Situs"
+  },
+  "chapters": {
+    "hello": "Halo",
+    "about": "Tentang",
+    "now": "Sekarang",
+    "crack": "Retakan",
+    "burjo": "Burjo · 2021",
+    "jnt": "J&T · 2024",
+    "little-tiam": "Little Tiam · 2024–25",
+    "garden": "Cultivia · Kebun",
+    "still": "Cultivia · Penyulingan",
+    "ledger": "Cultivia · Buku Lapangan",
+    "fossils": "Fosil",
+    "water-table": "Air Tanah",
+    "seed": "Benih",
+    "crystals": "Kristal",
+    "roots": "Akar",
+    "shaft": "Lubang Tambang",
+    "chambers": "Ruang Tersegel",
+    "method": "Cara Kerja",
+    "pressure": "Tekanan",
+    "signal": "Sinyal",
+    "mantle": "Mantel",
+    "eye": "Sang Mata",
+    "ascend": "Naik"
+  },
+  "hello": {
+    "greeting": "Halo, aku Zefan.",
+    "role": "Web developer & AI founder, belajar web dan AI sejak 2026.",
+    "place": "Surakarta, Indonesia",
+    "photoAlt": "Foto profil Zefan, Zefanya Abrar Aditya Putra",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+  "about": {
+    "title": "Tentang aku",
+    "p1": "Perjalananku tidak dimulai dari baris k{o}de. Aku pernah melayani pelanggan, bekerja di dapur, menyortir paket, dan menangani berbagai pekerjaan kebun. Setiap peran menjadi bagian dari proses belajarku.",
+    "p2": "Sejak Februari 2026, aku mulai mengenal dan menikmati web development serta AI. Aku belajar dari dasar, mencoba lewat project kecil, dan tetap jujur tentang kemampuan yang sedang berkembang."
+  },
+  "now": {
+    "title": "Sekarang",
+    "lead": "Yang sedang aku kerjakan di 2026:",
+    "dayLabel": "Siang:",
+    "day": "staff kebun di Cultivia (sejak Juli 2025). Menanam dan merawat tanaman, mengoperasikan alat suling, mendokumentasikan progres harian, belanja kebutuhan, mencatat kas, mengukur tanaman, serta merawat unggas dan sapi.",
+    "nightLabel": "Malam:",
+    "night": "belajar web development dan AI (sejak Februari 2026). HTML, CSS, JavaScript, Python, dan Three.js, semuanya di level dasar, dicoba lewat project kecil."
+  },
+  "crack": {
+    "title": "Di bawah permukaan",
+    "text": "Sebelum baris kode pertama, ada kerja: shift malam, paket, dapur, dan kebun. Setiap pekerjaan adalah satu lapisan lebih dalam."
+  },
+  "burjo": {
+    "title": "Shift malam, sekolah daring di pagi hari",
+    "meta": "Freelance waiters · Warung Makan (Burjo) · Mei – Agu 2021",
+    "text": "Saat sekolah libur di masa pandemi, aku bekerja shift malam sebagai waiters sambil tetap mengikuti belajar daring pada pagi hari.",
+    "tags": ["Pelayanan pelanggan", "Membagi waktu"]
+  },
+  "jnt": {
+    "title": "Menyortir paket",
+    "meta": "Freelancer sortir paket · J&T · Feb – Des 2024",
+    "text": "Mengisi waktu libur sekolah dan libur panjang sebelum lulus SMK dengan bekerja sebagai petugas sortir paket.",
+    "tags": ["Sortir paket", "Operasional logistik"]
+  },
+  "little-tiam": {
+    "title": "Empat peran dalam kurang dari setahun",
+    "meta": "Crew rumah makan · Little Tiam · Sep 2024 – Jul 2025",
+    "text": "Bertumbuh lewat beberapa peran di operasional rumah makan, hingga menjadi wakil kapten divisi barista dan kitchen dalam kurang dari satu tahun. Sempat ditawari menjadi kapten, tetapi aku sudah resign.",
+    "steps": ["Waiters", "Barista", "Kitchen", "Wakil kapten"],
+    "tags": ["Pelayanan pelanggan", "Operasional F&B", "Kerja tim", "Koordinasi divisi"]
+  },
+  "garden": {
+    "title": "Satu peran, banyak tanggung jawab",
+    "meta": "Staff kebun · Cultivia · sejak Jul 2025",
+    "items": [
+      ["Petani", "Merawat, menanam, dan menjaga tanaman."],
+      ["Sensus & parameter tanaman", "Mengukur, mengamati, dan memperbaiki kondisi tanaman."],
+      ["Peternakan", "Merawat dan mengembangbiakkan unggas, serta merawat sapi."]
+    ]
+  },
+  "still": {
+    "title": "Dari kebun jadi minyak atsiri",
+    "meta": "Operator destilasi · Cultivia",
+    "text": "Menyuling bahan baku dari kebun menjadi minyak atsiri."
+  },
+  "ledger": {
+    "title": "Semua dicatat",
+    "meta": "Dokumenter · belanja kebutuhan · asisten keuangan · Cultivia",
+    "items": [
+      ["Dokumenter", "Memotret dan merekam kegiatan petani, lalu mencatat progres harian aktual (tanaman, hasil panen, dan ketercapaian target) untuk HRD atau kepala cabang."],
+      ["Belanja kebutuhan", "Membeli kebutuhan kebun dan proyek sesuai kondisi, dana, serta kebutuhan; memilih barang, merek, dan nilai manfaatnya."],
+      ["Asisten keuangan", "Mencatat pemasukan dan pengeluaran aktual kebun, harian serta bulanan. Bukan laporan keuangan formal."]
+    ],
+    "case": "Studi kasus: catatan progres harian kebun. Formatnya ditampilkan sebagai template kosong; foto, angka, dan dokumen asli kebun tidak dipublikasikan."
+  },
+  "fossils": {
+    "title": "Sekolah",
+    "items": [
+      ["SMK Muhammadiyah Kartasura", "2021 – 2024"],
+      ["SMP Muhammadiyah 1 Kartasura", "2018 – 2021"],
+      ["SD Mimpk Kartasura", "2012 – 2018"]
+    ]
+  },
+  "seed": {
+    "title": "Februari 2026",
+    "text": "Langkah baru di dunia digital: mengenal AI, mempelajari dasar web development, dan mencoba menerapkannya lewat project kecil."
+  },
+  "crystals": {
+    "title": "Skill, sesuai ukuran aslinya",
+    "items": [
+      ["HTML", "Dasar"], ["CSS", "Dasar"], ["JavaScript", "Dasar"], ["Three.js", "Dasar"], ["Python", "Dasar"], ["AI tools", "Belajar"]
+    ]
+  },
+  "roots": {
+    "title": "Yang diajarkan lapangan",
+    "items": [
+      ["Dokumentasi", "Praktik kerja"], ["Pelayanan pelanggan", "Praktik kerja"], ["Kerja tim", "Praktik kerja"], ["Pencatatan kas", "Praktik kerja"], ["Operasional kebun", "Praktik kerja"]
+    ]
+  },
+  "shaft": {
+    "title": "Project",
+    "items": [
+      ["Portofolio ini", "Dalam pengerjaan", "Dibangun dari nol: HTML, CSS, dan JavaScript biasa, dengan WebGL untuk adegan-adegan di kedalaman."],
+      ["Catatan progres harian kebun", "Studi kasus", "Cara aku mencatat progres harian di tempat kerja, ditampilkan sebagai template kosong (lihat II.7)."]
+    ]
+  },
+  "chambers": {
+    "title": "Tersegel",
+    "text": "Project dan sertifikat baru akan membuka ruang-ruang ini kalau sudah benar-benar ada. Sampai saat itu, ruangnya tetap tertutup."
+  },
+  "method": {
+    "title": "Cara aku bekerja",
+    "items": [
+      ["Dokumentasikan semuanya", "Setiap hari di kebun dicatat: apa yang ditanam, apa yang dipanen, target mana yang tercapai."],
+      ["Angka yang jujur", "Dasar ya dasar. Tidak ada yang dilebih-lebihkan di sini."],
+      ["Tim dulu", "Dapur dan shift malam cuma jalan kalau seluruh kru jalan."]
+    ]
+  },
+  "signal": {
+    "title": "Hubungi aku",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "tiktok": "TikTok"
+  },
+  "eye": {
+    "name": "ZEFAN",
+    "line": "You scrolled this deep. Still think it's basic?"
+  },
+  "ascend": {
+    "button": "Kembali ke permukaan"
+  }
+}

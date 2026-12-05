@@ -2,9 +2,9 @@
 
 Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
-Last updated: 5 Dec 2026 (ASCII backgrounds added)
+Last updated: 5 Dec 2026 (Phase 1 started)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table 🔨 now (pulled forward, 5 Dec) · Phase 1 ⏭ next · Phase 2 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 🔨 now · Phase 2 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
@@ -29,8 +29,8 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [x] PRD §6b updated to the 7-sound list
 
 ## 2. Phase 1 — Engine + Act I (Surface)
-- [ ] File structure: `index.html`, `css/`, `js/`, `assets/`, `content/en.json`, `content/id.json`
-- [ ] Content files (EN + ID) from `portfolio.json`, translated
+- [x] File structure: `index.html`, `css/`, `js/`, `assets/`, `content/en.json`, `content/id.json` · P1.1
+- [x] Content files (EN + ID) from `portfolio.json`, translated · P1.1
 - [ ] Scroll → global `depth` (0–1) engine, chapter registry
 - [ ] Depth gauge (0 m → -6,371 km, appears from Act II)
 - [ ] Chapter marker (`II.4 · Little Tiam`)
@@ -43,7 +43,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
   - [ ] Mute button always visible, choice remembered (localStorage)
   - [ ] `ui_click` on interactive elements · `chapter_change` when a chapter starts
   - [ ] Eye sounds + VO lazy-loaded only when nearing Act VI
-- [ ] I.1 Hello · I.2 About (one letter flickers) · I.3 Now (cursor trail, hairline crack), visual only, no extra sounds
+- [x] I.1 Hello · I.2 About (one letter flickers) · I.3 Now (cursor trail, hairline crack), visual only, no extra sounds · P1.1
 - [ ] Zefan review ✋
 
 ## 3. Phase 2 — Act II (Soil)

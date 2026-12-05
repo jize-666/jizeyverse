@@ -1,0 +1,173 @@
+{
+  "_note": "All English copy (PRD §4). Source: content/portfolio.json in the zip, translated. Honest levels only. {x} marks the letter that flickers in I.2.",
+  "lang": "en",
+  "meta": {
+    "title": "Zefan",
+    "description": "Zefan (Zefanya Abrar Aditya Putra): from garden, F&B and logistics work to learning web development and AI since 2026."
+  },
+  "ui": {
+    "skip": "Skip to contact",
+    "lang": "ID",
+    "langLabel": "Baca dalam Bahasa Indonesia",
+    "soundOn": "Sound on",
+    "soundOff": "Mute",
+    "soundLabelOn": "Sound is on. Turn it off",
+    "soundLabelOff": "Sound is off. Turn it on",
+    "depth": "depth",
+    "map": "Journey map",
+    "interlude": "Interlude",
+    "resume": "Continue from {chapter}?",
+    "resumeYes": "Continue",
+    "resumeNo": "Start at the top",
+    "nav": "Site"
+  },
+  "chapters": {
+    "hello": "Hello",
+    "about": "About",
+    "now": "Now",
+    "crack": "The Crack",
+    "burjo": "Burjo · 2021",
+    "jnt": "J&T · 2024",
+    "little-tiam": "Little Tiam · 2024–25",
+    "garden": "Cultivia · Garden",
+    "still": "Cultivia · The Still",
+    "ledger": "Cultivia · Field Ledger",
+    "fossils": "Fossils",
+    "water-table": "Water Table",
+    "seed": "The Seed",
+    "crystals": "Crystals",
+    "roots": "Roots",
+    "shaft": "The Shaft",
+    "chambers": "Sealed Chambers",
+    "method": "Method",
+    "pressure": "Pressure",
+    "signal": "Signal",
+    "mantle": "Mantle",
+    "eye": "The Eye",
+    "ascend": "Ascend"
+  },
+  "hello": {
+    "greeting": "Hi, I'm Zefan.",
+    "role": "Web developer & AI founder, learning web and AI since 2026.",
+    "place": "Surakarta, Indonesia",
+    "photoAlt": "Portrait of Zefan (Zefanya Abrar Aditya Putra)",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+  "about": {
+    "title": "About me",
+    "p1": "My journey didn't start with c{o}de. I've served customers, worked in a kitchen, sorted packages and handled all kinds of garden work. Every role became part of how I learn.",
+    "p2": "Since February 2026 I've been getting to know web development and AI, and I enjoy it. I'm learning from the basics, trying things out in small projects, and staying honest about skills that are still growing."
+  },
+  "now": {
+    "title": "Now",
+    "lead": "What I'm doing in 2026:",
+    "dayLabel": "By day:",
+    "day": "garden staff at Cultivia (since July 2025). Planting and caring for plants, running the distillation still, documenting daily progress, buying supplies, keeping cash records, measuring plants, and looking after poultry and a cow.",
+    "nightLabel": "By night:",
+    "night": "learning web development and AI (since February 2026). HTML, CSS, JavaScript, Python and Three.js, all at a basic level, tried out in small projects."
+  },
+  "crack": {
+    "title": "Below the surface",
+    "text": "Before the first line of code there was work: night shifts, packages, a kitchen and a garden. Each job is one layer down."
+  },
+  "burjo": {
+    "title": "Night shifts, online school in the morning",
+    "meta": "Freelance waiter · Warung Makan (Burjo) · May – Aug 2021",
+    "text": "When school went online during the pandemic, I worked night shifts as a waiter and still joined online classes every morning.",
+    "tags": ["Customer service", "Managing time"]
+  },
+  "jnt": {
+    "title": "Sorting packages",
+    "meta": "Freelance package sorter · J&T · Feb – Dec 2024",
+    "text": "I spent school holidays, and the long break before finishing SMK, working as a package sorter.",
+    "tags": ["Package sorting", "Logistics operations"]
+  },
+  "little-tiam": {
+    "title": "Four roles in under a year",
+    "meta": "Restaurant crew · Little Tiam · Sep 2024 – Jul 2025",
+    "text": "I grew through several roles in the restaurant's operations, up to vice captain of the barista and kitchen division in under a year. I was offered the captain role, but I had already resigned.",
+    "steps": ["Waiter", "Barista", "Kitchen", "Vice captain"],
+    "tags": ["Customer service", "F&B operations", "Teamwork", "Division coordination"]
+  },
+  "garden": {
+    "title": "One role, many responsibilities",
+    "meta": "Garden staff · Cultivia · since Jul 2025",
+    "items": [
+      ["Farmer", "Planting, caring for and looking after the plants."],
+      ["Plant census & parameters", "Measuring, observing and improving the plants' condition."],
+      ["Livestock", "Caring for and breeding poultry, and looking after a cow."]
+    ]
+  },
+  "still": {
+    "title": "From garden to essential oil",
+    "meta": "Distillation operator · Cultivia",
+    "text": "Distilling raw material from the garden into essential oil."
+  },
+  "ledger": {
+    "title": "Writing it all down",
+    "meta": "Documenter · purchasing · finance assistant · Cultivia",
+    "items": [
+      ["Documenter", "Photographing and filming the farmers' work, then writing down the actual daily progress (plants, harvests, and whether targets were met) for HR or the branch head."],
+      ["Purchasing", "Buying what the garden and its projects need, based on conditions, budget and need; choosing the items, the brands and their value."],
+      ["Finance assistant", "Recording the garden's actual income and spending, daily and monthly. Not formal financial reports."]
+    ],
+    "case": "Case study: daily garden progress notes. The format is shown as a blank template; real garden photos, numbers and documents are never published."
+  },
+  "fossils": {
+    "title": "School",
+    "items": [
+      ["SMK Muhammadiyah Kartasura", "2021 – 2024"],
+      ["SMP Muhammadiyah 1 Kartasura", "2018 – 2021"],
+      ["SD Mimpk Kartasura", "2012 – 2018"]
+    ]
+  },
+  "seed": {
+    "title": "February 2026",
+    "text": "A new step into the digital world: getting to know AI, learning the basics of web development, and trying them out in small projects."
+  },
+  "crystals": {
+    "title": "Skills, at their real size",
+    "items": [
+      ["HTML", "Basic"], ["CSS", "Basic"], ["JavaScript", "Basic"], ["Three.js", "Basic"], ["Python", "Basic"], ["AI tools", "Learning"]
+    ]
+  },
+  "roots": {
+    "title": "What the field taught me",
+    "items": [
+      ["Documentation", "Work practice"], ["Customer service", "Work practice"], ["Teamwork", "Work practice"], ["Cash records", "Work practice"], ["Garden operations", "Work practice"]
+    ]
+  },
+  "shaft": {
+    "title": "Projects",
+    "items": [
+      ["This portfolio", "In progress", "Built from scratch: plain HTML, CSS and JavaScript, with WebGL for the deep scenes."],
+      ["Daily garden progress notes", "Case study", "How I record daily progress at work, shown as a blank template (see II.7)."]
+    ]
+  },
+  "chambers": {
+    "title": "Sealed",
+    "text": "New projects and certificates open these chambers once they're real. Until then they stay closed."
+  },
+  "method": {
+    "title": "How I work",
+    "items": [
+      ["Document everything", "Every day in the garden gets written down: what was planted, what was harvested, which targets were met."],
+      ["Honest numbers", "Basic means basic. Nothing here is inflated."],
+      ["Team first", "A kitchen or a night shift only works when the whole crew does."]
+    ]
+  },
+  "signal": {
+    "title": "Get in touch",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "tiktok": "TikTok"
+  },
+  "eye": {
+    "name": "ZEFAN",
+    "line": "You scrolled this deep. Still think it's basic?"
+  },
+  "ascend": {
+    "button": "Back to the surface"
+  }
+}

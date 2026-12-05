@@ -1,0 +1,81 @@
+/* The Descent: page styles. Act I is plain on purpose (PRD §5: "honestly basic", clean, not cringe). */
+html{background:#000;-webkit-text-size-adjust:100%}
+body{margin:0;color:#111;font:17px/1.6 Arial,Helvetica,sans-serif}
+.js:not(.ready) body{visibility:hidden}
+img{max-width:100%}
+.mono,.kicker,.meta,.tags,.steps{font-family:"JetBrains Mono",ui-monospace,monospace}
+main{display:block}
+.chapter{position:relative;z-index:1}
+
+/* --- the bar: a plain site nav in Act I --- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e6e6e6;font-size:15px}
+.bar .brand{font-weight:bold;color:#111;text-decoration:none}
+.bar-links{display:flex;align-items:center;gap:16px}
+.bar a{color:#1a0dab}
+
+/* --- Act I · Surface --- */
+.plain{background:#fff}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+.plain h1{font-size:34px;line-height:1.2;margin:22px 0 6px}
+.plain h2{font-size:26px;line-height:1.25;margin:0 0 14px}
+.plain p{margin:0 0 14px}
+.plain a{color:#1a0dab}
+.plain ul{padding-left:22px;margin:0}
+.plain li{margin:0 0 12px}
+.muted{color:#666}
+#hello{min-height:100svh;box-sizing:border-box;display:flex;align-items:center;padding:84px 0 40px}
+#hello .wrap{width:100%;box-sizing:border-box}
+.photo{display:block;width:140px;height:140px;object-fit:cover;object-position:50% 22%;border:1px solid #ddd;border-radius:4px}
+#about{padding:72px 0 56px}
+#now{padding:56px 0 34svh}
+/* I.2: the one letter that flickers once */
+.flicker{display:inline-block}
+/* I.3: the hairline crack along the bottom of the page, drawn by scroll */
+.hairline{position:absolute;left:0;bottom:0;width:100%;height:56px;overflow:visible;pointer-events:none}
+.hairline path{fill:none;stroke:#1d1d1d;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+/* I.3: the cursor's faint trail */
+.trail{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+/* --- Act II · Soil: stand-ins until Phase 2 --- */
+.stub{min-height:120svh;box-sizing:border-box;display:grid;align-content:center;padding:96px 24px;color:#f1e6d8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stub-in{width:100%;max-width:36rem;margin:0 auto}
+.stub h2{font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px}
+.stub p{margin:0 0 14px}
+.kicker{font-size:13px;color:#d9b88f;margin:0 0 14px}
+.meta{font-size:13px;color:#c9ad8c}
+.tags,.steps{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+.tags li{border:1px solid rgba(241,230,216,.3);border-radius:3px;padding:2px 8px}
+.steps{margin:0 0 16px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s) ". ";color:#c9ad8c}
+.steps li+li::after{content:""}
+.pairs{list-style:none;padding:0;margin:0}
+.pairs li{margin:0 0 14px}
+.pairs b{display:block}
+.pairs span{display:block;opacity:.82}
+.note{font-size:14px;opacity:.75}
+#crack{background:#6a4c35}#burjo{background:#604431}#jnt{background:#573e2c}#little-tiam{background:#4f3828}
+#garden{background:#473224}#still{background:#3f2d20}#ledger{background:#38281d}#fossils{background:#31231a}
+
+/* --- From the Water Table down: transparent sections over the ASCII background --- */
+.asc{height:150svh;color:#e9f7f6;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.asc.tall{height:200svh}
+.stage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:grid;align-content:center;padding:72px max(24px,9vw) 56px}
+.stage.center{justify-items:center;text-align:center}
+.copy{max-width:min(32rem,100%)}
+.copy h2{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.copy p{margin:0;color:#c3dcdc}
+.copy .pairs span{color:#c3dcdc;opacity:1}
+.pairs.inline li{display:flex;justify-content:space-between;gap:24px;margin:0;padding:7px 0;border-bottom:1px solid rgba(233,247,246,.14)}
+.pairs.inline b,.pairs.inline span{display:inline}
+.pairs.inline span{font:13px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.contact{list-style:none;padding:0;margin:0}
+.contact li{margin:0 0 10px}
+.contact a{color:#e9f7f6;text-decoration:none;display:flex;gap:14px;align-items:baseline}
+.contact b{min-width:5.5em;font-weight:600}
+.contact span{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#9fd0d0}
+.eye-name{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.3em;color:#e0303a}
+.ascend{display:inline-block;padding:10px 18px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:14px/1.4 "JetBrains Mono",ui-monospace,monospace}
+
+@media (prefers-reduced-motion:reduce){.trail{display:none}}

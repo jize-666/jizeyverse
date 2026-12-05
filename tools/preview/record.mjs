@@ -1,9 +1,12 @@
 // Records a dev page into an mp4 preview, frame by frame on a fake clock, so the video plays at true speed
 // however slow the renderer is. Usage:
-//   node tools/preview/record.mjs <page path> <out.mp4> <seconds> [phone|desktop] [scroll json]
+//   node tools/preview/record.mjs <page path> <out.mp4> <seconds> [phone|desktop] [actions json]
 // Frames are clean: whatever the page shows, so dev pages carry no buttons (Zefan: only a stats/fps line).
 // An out path ending in .webp saves the last frame as a still instead.
-// The page must expose window.__start() when opened with ?capture. Scroll json: [[t0,y0,t1,y1], ...] in s / px.
+// The page must expose window.__start() when opened with ?capture. Actions json, times in s:
+//   [t0, y0, t1, y1]                  scroll from y0 to y1 (px, or "<section id>" / "<id>+<px>" / "<id>-<px>")
+//   {"t0", "t1", "mouse": [[x,y],…]}  move the mouse along a path
+//   {"t", "click": "<selector>"} · {"t", "hover": "<selector>"} · {"t", "eval": "<js>"}
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
@@ -27,7 +30,7 @@ const port = server.address().port;
 
 const log = m => process.env.REC_DEBUG && console.log(new Date().toISOString().slice(11, 19), m);
 const vp = mode === 'desktop' ? { width: 1280, height: 720 } : { width: 390, height: 844 };
-const fps = 30, n = Math.round(+secs * fps), scroll = JSON.parse(scrollJson);
+const fps = 30, n = Math.round(+secs * fps), actions = JSON.parse(scrollJson);
 const dir = await mkdtemp(join(tmpdir(), 'rec-'));
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: vp, deviceScaleFactor: 2 });
@@ -42,14 +45,48 @@ for (let i = 0; !(await page.evaluate(() => typeof window.__start === 'function'
   await new Promise(r => setTimeout(r, 100));
 }
 await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+// Scroll targets may name a section: "seed", "seed+200", "seed-100".
+const yOf = v => typeof v === 'number' ? v : page.evaluate(v => {
+  const [, id, sign, px] = v.match(/^([\w-]+)(?:([+-])(\d+))?$/);
+  return document.getElementById(id).offsetTop + (sign === '-' ? -1 : 1) * (+px || 0);
+}, v);
+const scroll = [];
+for (const a of actions) if (Array.isArray(a)) scroll.push([a[0], await yOf(a[1]), a[2], await yOf(a[3])]);
 await page.evaluate(() => { window.__start(); });
 log('started');
 const ease = k => (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+const done = new Set();
 for (let i = 0; i < n; i++) {
   const t = i / fps;
   for (const [t0, y0, t1, y1] of scroll) if (t >= t0 && t <= t1 + 1 / fps) {
     const y = y0 + (y1 - y0) * ease(Math.min(1, (t - t0) / (t1 - t0)));
     await page.evaluate(y => window.scrollTo(0, y), y);
+  }
+  for (const a of actions) {
+    if (Array.isArray(a)) continue;
+    if (a.mouse && t >= a.t0 && t <= a.t1 + 1 / fps) { // constant speed along the path
+      const pts = a.mouse, segs = pts.slice(1).map((p, j) => Math.hypot(p[0] - pts[j][0], p[1] - pts[j][1]));
+      let d = Math.min(1, (t - a.t0) / (a.t1 - a.t0)) * segs.reduce((x, y) => x + y, 0), j = 0;
+      while (j < segs.length - 1 && d > segs[j]) d -= segs[j++];
+      const k = segs[j] ? Math.min(1, d / segs[j]) : 0, [x0, y0] = pts[j], [x1, y1] = pts[j + 1] || pts[j];
+      const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
+      await page.mouse.move(x, y);
+      await page.evaluate(([x, y]) => { // headless screenshots have no cursor: draw a plain arrow where it is
+        let c = document.getElementById('__cursor');
+        if (!c) {
+          c = Object.assign(document.createElement('div'), { id: '__cursor' });
+          c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:14px;height:20px';
+          c.innerHTML = '<svg width="14" height="20" viewBox="0 0 14 20"><path d="M1 1v15l4-3.6 2.6 6 2.4-1-2.6-5.9H13z" fill="#000" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+          document.body.append(c);
+        }
+        c.style.transform = `translate(${x - 1}px,${y - 1}px)`;
+      }, [x, y]);
+    } else if (a.t != null && t >= a.t && !done.has(a)) {
+      done.add(a);
+      if (a.click) await page.click(a.click, { timeout: 5000 });
+      if (a.hover) await page.hover(a.hover, { timeout: 5000 });
+      if (a.eval) await page.evaluate(a.eval);
+    }
   }
   await page.clock.runFor(1000 / fps);
   await page.screenshot({ path: join(dir, `f${String(i).padStart(4, '0')}.png`), timeout: 20000 });

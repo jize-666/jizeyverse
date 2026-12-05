@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zefan</title>
+<meta name="description" content="Zefan (Zefanya Abrar Aditya Putra): from garden, F&amp;B and logistics work to learning web development and AI since 2026.">
+<link rel="stylesheet" href="css/ascii.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- Layers back to front (PRD §6c): ASCII background → sections → cursor trail → bar / HUD. -->
+<canvas class="ascii-bg" id="bg"></canvas>
+<div class="ascii-still" id="still"></div>
+<canvas class="trail" id="trail" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#hello" data-jump>Zefan</a>
+  <nav class="bar-links" data-i18n-attr="aria-label:ui.nav">
+    <a href="#signal" data-jump data-i18n="ui.skip">Skip to contact</a>
+  </nav>
+</header>
+
+<main id="journey">
+<!-- ============ Act I · Surface (0 m): plain on purpose ============ -->
+<section class="chapter plain" id="hello">
+  <div class="wrap">
+    <img class="photo" src="assets/img/profile.webp" width="900" height="1152" data-i18n-attr="alt:hello.photoAlt" alt="">
+    <h1 data-i18n="hello.greeting"></h1>
+    <p data-i18n="hello.role"></p>
+    <p class="muted" data-i18n="hello.place"></p>
+    <p><a href="https://wa.me/6282135902520?s=p" data-i18n="hello.whatsapp"></a> &middot; <a href="mailto:zeyvee116@gmail.com" data-i18n="hello.email"></a></p>
+  </div>
+</section>
+
+<section class="chapter plain" id="about">
+  <div class="wrap">
+    <h2 data-i18n="about.title"></h2>
+    <p data-i18n-html="about.p1"></p>
+    <p data-i18n="about.p2"></p>
+  </div>
+</section>
+
+<section class="chapter plain" id="now">
+  <div class="wrap">
+    <h2 data-i18n="now.title"></h2>
+    <p data-i18n="now.lead"></p>
+    <ul>
+      <li><b data-i18n="now.dayLabel"></b> <span data-i18n="now.day"></span></li>
+      <li><b data-i18n="now.nightLabel"></b> <span data-i18n="now.night"></span></li>
+    </ul>
+  </div>
+  <svg class="hairline" id="hairline" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ Act II · Soil: stand-ins with the real content; their scenes come in Phase 2 ============ -->
+<section class="chapter stub soil" id="crack">
+  <div class="stub-in">
+    <p class="kicker">II.1 · <span data-i18n="chapters.crack"></span></p>
+    <h2 data-i18n="crack.title"></h2>
+    <p data-i18n="crack.text"></p>
+  </div>
+</section>
+<section class="chapter stub soil" id="burjo">
+  <div class="stub-in">
+    <p class="kicker">II.2 · <span data-i18n="chapters.burjo"></span></p>
+    <h2 data-i18n="burjo.title"></h2>
+    <p class="meta" data-i18n="burjo.meta"></p>
+    <p data-i18n="burjo.text"></p>
+    <ul class="tags" data-list="burjo.tags"></ul>
+  </div>
+</section>
+<section class="chapter stub soil" id="jnt">
+  <div class="stub-in">
+    <p class="kicker">II.3 · <span data-i18n="chapters.jnt"></span></p>
+    <h2 data-i18n="jnt.title"></h2>
+    <p class="meta" data-i18n="jnt.meta"></p>
+    <p data-i18n="jnt.text"></p>
+    <ul class="tags" data-list="jnt.tags"></ul>
+  </div>
+</section>
+<section class="chapter stub soil" id="little-tiam">
+  <div class="stub-in">
+    <p class="kicker">II.4 · <span data-i18n="chapters.little-tiam"></span></p>
+    <h2 data-i18n="little-tiam.title"></h2>
+    <p class="meta" data-i18n="little-tiam.meta"></p>
+    <ol class="steps" data-list="little-tiam.steps"></ol>
+    <p data-i18n="little-tiam.text"></p>
+    <ul class="tags" data-list="little-tiam.tags"></ul>
+  </div>
+</section>
+<section class="chapter stub soil" id="garden">
+  <div class="stub-in">
+    <p class="kicker">II.5 · <span data-i18n="chapters.garden"></span></p>
+    <h2 data-i18n="garden.title"></h2>
+    <p class="meta" data-i18n="garden.meta"></p>
+    <ul class="pairs" data-list="garden.items"></ul>
+  </div>
+</section>
+<section class="chapter stub soil" id="still">
+  <div class="stub-in">
+    <p class="kicker">II.6 · <span data-i18n="chapters.still"></span></p>
+    <h2 data-i18n="still.title"></h2>
+    <p class="meta" data-i18n="still.meta"></p>
+    <p data-i18n="still.text"></p>
+  </div>
+</section>
+<section class="chapter stub soil" id="ledger">
+  <div class="stub-in">
+    <p class="kicker">II.7 · <span data-i18n="chapters.ledger"></span></p>
+    <h2 data-i18n="ledger.title"></h2>
+    <p class="meta" data-i18n="ledger.meta"></p>
+    <ul class="pairs" data-list="ledger.items"></ul>
+    <p class="note" data-i18n="ledger.case"></p>
+  </div>
+</section>
+<section class="chapter stub soil" id="fossils">
+  <div class="stub-in">
+    <p class="kicker">II.8 · <span data-i18n="chapters.fossils"></span></p>
+    <h2 data-i18n="fossils.title"></h2>
+    <ul class="pairs" data-list="fossils.items"></ul>
+  </div>
+</section>
+
+<!-- ============ From the Water Table down: ASCII background first, then the UI (PRD §6c) ============ -->
+<!-- data-ascii="" = black until the chapter's scene is built (Phases 3–4). -->
+<section class="chapter asc tall" id="water-table" data-ascii="water-table"></section>
+
+<section class="chapter asc" id="seed" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="seed.title"></h2>
+    <p data-i18n="seed.text"></p>
+  </div></div>
+</section>
+<section class="chapter asc" id="crystals" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="crystals.title"></h2>
+    <ul class="pairs inline" data-list="crystals.items"></ul>
+  </div></div>
+</section>
+<section class="chapter asc" id="roots" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="roots.title"></h2>
+    <ul class="pairs inline" data-list="roots.items"></ul>
+  </div></div>
+</section>
+<section class="chapter asc" id="shaft" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="shaft.title"></h2>
+    <ul class="pairs" data-list="shaft.items"></ul>
+  </div></div>
+</section>
+<section class="chapter asc" id="chambers" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="chambers.title"></h2>
+    <p data-i18n="chambers.text"></p>
+  </div></div>
+</section>
+<section class="chapter asc" id="method" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="method.title"></h2>
+    <ul class="pairs" data-list="method.items"></ul>
+  </div></div>
+</section>
+<section class="chapter asc" id="pressure" data-ascii=""></section>
+<section class="chapter asc" id="signal" data-ascii="">
+  <div class="stage"><div class="copy ascii-text" data-reveal>
+    <h2 data-i18n="signal.title"></h2>
+    <ul class="contact">
+      <li><a href="https://wa.me/6282135902520?s=p"><b data-i18n="signal.whatsapp"></b> <span>+62 821-3590-2520</span></a></li>
+      <li><a href="mailto:zeyvee116@gmail.com"><b data-i18n="signal.email"></b> <span>zeyvee116@gmail.com</span></a></li>
+      <li><a href="https://www.tiktok.com/@tanzuyuuu"><b data-i18n="signal.tiktok"></b> <span>@tanzuyuuu</span></a></li>
+    </ul>
+  </div></div>
+</section>
+<section class="chapter asc tall" id="mantle" data-ascii=""></section>
+<section class="chapter asc" id="eye" data-ascii="">
+  <div class="stage center"><div class="copy ascii-text" data-reveal>
+    <h2 class="eye-name" data-i18n="eye.name"></h2>
+    <p data-i18n="eye.line"></p>
+  </div></div>
+</section>
+<section class="chapter asc" id="ascend" data-ascii="">
+  <div class="stage center"><div data-reveal>
+    <a class="ascend" href="#hello" data-jump data-i18n="ascend.button"></a>
+  </div></div>
+</section>
+</main>
+
+<div class="ascii-stats" id="stats"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

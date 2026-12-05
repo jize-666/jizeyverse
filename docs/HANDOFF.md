@@ -48,12 +48,12 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 
   Processing: edge silence trimmed (tails kept), one-shots peak -3 dBFS, loop -26 LUFS, voice -16 LUFS, mp3 128 kbps.
 - ⚠️ **ElevenLabs credits are almost gone** (18 left on 4 Dec). Any new audio needs a top-up first.
-- 🔨 **Building the ASCII engine and the Water Table first** (Zefan, 5 Dec), before Phase 1. See the build checklist below.
-- ⏳ No other site code yet. A first draft from before the concept changed was discarded on purpose.
+- ✅ **ASCII engine and the Water Table** built first (Zefan, 5 Dec), T1–T3 below.
+- 🔨 **Phase 1 (engine + Act I)** in progress (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below. The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.
-Record with `node tools/preview/record.mjs <dev page> <out.mp4> <seconds> [phone|desktop] [scroll json]` (fake clock, 30 fps, phone = 390×844 @2x). Videos are not kept in git (6–9 MB each); re-record from the dev pages when needed.
+Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|desktop] [actions json]` (fake clock, 30 fps, phone = 390×844 @2x). Actions: `[t0,y0,t1,y1]` scrolls (y may be a section id, `"seed+200"`), `{"t0","t1","mouse":[[x,y],…]}` moves the mouse (a plain arrow is drawn, headless has no cursor), `{"t","click"|"hover"|"eval"}`. Videos are not kept in git; re-record from the pages when needed.
 
 - [x] **T1 · ASCII engine** (5 Dec) · `js/ascii/engine.js`, `css/ascii.css`, `assets/fonts/` (JetBrains Mono, OFL)
   - [x] Two passes in WebGL2: scene shader per character cell → glyph atlas at full resolution
@@ -83,10 +83,19 @@ Record with `node tools/preview/record.mjs <dev page> <out.mp4> <seconds> [phone
   - [x] `onSceneStart` hook for `chapter_change`; it plays once Phase 1's sound system (Sound on / mute) exists
   - [x] Dev page `dev/water-table-flow.html` (II.8 and III.1 are stand-ins; HUD is a stand-in for Phase 1's) · preview: `t3-water-table-scroll.mp4`, phone, 16.5 s
 
+- [x] **P1.1 · Site structure, content EN/ID, Act I** (5 Dec) · `index.html`, `css/site.css`, `js/main.js`, `js/i18n.js`, `js/surface.js`, `content/en.json`, `content/id.json`, `assets/img/profile.webp`
+  - [x] All copy in one file per language; the page holds keys only (`data-i18n`, `data-i18n-html`, `data-i18n-attr`, `data-list`); nothing shows until the copy is in
+  - [x] Translated from `portfolio.json` with honest levels (Basic / Learning / Work practice); no CV, no old-site numbers, no GitHub
+  - [x] I.1 Hello: photo, name, one-line role, Surakarta, two plain links (WhatsApp, Email); a plain white nav bar with "Skip to contact"
+  - [x] I.2 About: the bio; the "o" in "code" flickers once (stutter, then a crimson `#` `%` for two frames), once per visit
+  - [x] I.3 Now: by day (Cultivia) / by night (web & AI); the mouse leaves a faint trail (mouse and pen only); a hairline crack spreads from left of centre to both edges as the page bottom comes up
+  - [x] Every later chapter is already in the page as a stand-in with its real content (Act II on soil browns; from the Water Table down on the ASCII layer, III.1 onward black until their scenes exist); the Water Table runs in `index.html`
+  - [x] Previews: `p1-1-act1-phone.mp4` (18.5 s, phone), `p1-1-act1-desktop.mp4` (12 s, desktop, cursor trail)
+
 ## Next steps
-1. **Zefan reviews the Water Table** (T1–T3 videos).
-2. Then **Phase 1** (engine + Act I); see CHECKLIST §2. Phase 1's scroll/depth engine should take over the section check in `chapters.js` (`check()`), and its sound system should hook `onSceneStart` to `chapter_change`.
-3. Stop for Zefan's review at the end of each phase.
+1. **P1.2:** scroll/depth engine + chapter registry, depth gauge, chapter marker, minimap, skip link; it takes over the section check in `chapters.js` (`check()`).
+2. **P1.3:** resume prompt, EN/ID toggle, sound system (hook `onSceneStart` to `chapter_change`).
+3. Then **Zefan reviews Phase 1** (and the Water Table, T1–T3).
 
 ## Audio history (short)
 1. Round 1: 2 voices on eleven_v4 with emotion tags → rejected, tempo spiked mid-line.
