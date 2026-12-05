@@ -144,6 +144,12 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
     - [x] IV: the block swings up in one long smooth move (power3.inOut, no snap, smaller jolt); the cells crossfade straight into the page title (no second decode over them, so nothing doubles); the rows tilt up softly from a shallow angle (−38°, no push into depth, no overshoot) and settle slowly
     - [x] VI: the name at the Core is now **JIZE ZONE** (EN/ID); its particles land as crisp square cells on a grid (no soft dots, no jitter, about 2.5× more of them) a good half second before the collapse, so the name reads clearly as a mosaic; the disk's dust keeps off the letters as they form; the points go out under the flash and the page name carries on, so there is no blurred double; the halo orbits outside the name, never across it
     - [x] Preview: `t5-type-by-depth-v3.mp4` (40 s at Zefan's ask, so VI is not cut: I.1 → I.2 → II.2 → III.1 → IV.1 → V.1 → VI.1 with the heartbeat)
+  - [x] **Revision 3, the closing line** (Zefan, 5 Dec: "animasi text 'you think it's basic' kurang serem")
+    - [x] After the name lands, a silence (~1 s); then the line is whispered out of the dark word by word at an uneven pace (each word comes up dark red and blurred, then clears; a long pause after the full stop)
+    - [x] The longest pause, then the last word "basic?" cuts in hard: red, bold, big on its own line, an RGB jolt and a screen jerk
+    - [x] It never keeps still again: its letters shiver in small stepped jumps, red ink swells under some letters and drips off, and every few seconds the whole line flickers out like a failing light, one letter showing a wrong glyph for an instant and a red afterimage drifting off
+    - [x] No new sound (sound stays sparse); all of it ends and is removed when the chapter goes; reduced motion: the plain fade
+    - [x] Preview: `t5-core-line.mp4` (24 s, phone, with sound: V.1 → VI.1, the name, the whispered line, "basic?", drips and flickers)
 
 - [x] **P2.1 · II.1 The Crack** (5 Dec) · `js/crack.js`, `#crack` in `index.html` / `css/site.css` · the transition into Act II (PRD §6d)
   - [x] The white page carries on as a sheet of paper (a tall section with a sticky stage, 260svh); the I.3 hairline runs down into it

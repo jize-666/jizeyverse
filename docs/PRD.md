@@ -192,7 +192,7 @@ Text gets livelier the deeper it is: **minimal at the surface, maximal at the Co
 | III · Bedrock | Bits: letters flip up as 0/1 tiles and land as letters; lines rise out of their slots |
 | IV · Deep | Shaft (3D particles): a tunnel of ASCII-cell rings; the title's cells climb the shaft with motion trails and gather into the title, which swings up to face you and lands with a jolt; headlamp sweep; rows hinge up |
 | V · Abyss | Signal (3D particles): an RGB carrier line; static tunes into a wave; torn bands snap into the letters; the red/blue split closes; rows typed behind a cursor; the signal tears now and then |
-| VI · Core | Gravity well (3D particles): a tilted accretion disk spirals in; the name's points fall in on spirals; flash, double shockwave ring knocks the letters out and back; the line is thrown out of the core; heartbeat in a halo |
+| VI · Core | Gravity well (3D particles): a tilted accretion disk spirals in; the name's points fall in on spirals; flash, double shockwave ring knocks the letters out and back; after a silence the line is whispered word by word and its last word ("basic?") cuts in red, then shivers, drips and flickers; heartbeat in a halo |
 
 ## 7. Content & data sources
 | Data | Source |

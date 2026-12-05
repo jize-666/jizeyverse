@@ -16,8 +16,9 @@
 //   VI · Core, "gravity well": a tilted accretion disk of glyph dust spirals into the centre; the name's points
 //        fall in on their own spirals and land as crisp cells; the disk collapses into a white flash (the page name
 //        takes over under it) and a double shockwave ring
-//        that knocks the letters out and back; the line below is thrown out of the core letter by letter; then the
-//        name keeps a heartbeat inside a faint halo of orbiting dust.
+//        that knocks the letters out and back; after a silence the line below is whispered out word by word, and
+//        its last word ("basic?") cuts in red and never keeps still again (it shivers, ink drips off it, the line
+//        flickers out now and then like a failing light); the name keeps a heartbeat inside a faint halo of dust.
 //   Without WebGL (or Three.js) the deep titles fall back to a plain decode.
 // Reduced motion: each block only fades in. A fast skip shows the text at once.
 import { split } from './split.js';
@@ -229,7 +230,6 @@ function core(gsap, el, THREE) {
   const sr = el.parentElement.getBoundingClientRect(), hb = h.getBoundingClientRect();
   const C = { x: hb.left + hb.width / 2, y: hb.top + hb.height / 2 };
   const sp = ps.map(p => split(p, { chars: true })); splits.push(...sp);
-  const pslots = sp.map(s => s.chars.map(c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }));
   const cslots = cs.map(c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   const LAND = 2.9;
   let beat = null;
@@ -261,14 +261,58 @@ function core(gsap, el, THREE) {
   tl.to(cs, { x: i => (cslots[i].x - C.x) * .2 + R(-4, 4), y: i => (cslots[i].y - C.y) * .6 + R(-10, 10), scale: 1.45, color: '#fff', duration: .1, ease: 'power3.out' }, LAND + .02);
   tl.to(cs, { x: 0, y: 0, scale: 1, color: col, duration: 1.1, ease: 'elastic.out(1.1,.32)', stagger: { each: .025, from: 'center' } }, LAND + .12);
   tl.to(el, { keyframes: [{ x: 7, y: -5, duration: .04 }, { x: -6, y: 4, duration: .05 }, { x: 3, y: -2, duration: .05 }, { x: 0, y: 0, duration: .08 }] }, LAND);
-  // the line below is thrown out of the core, letter by letter, decoding as it lands
+  // the line below: after a silence it is whispered out of the dark, word by word and unevenly (each word comes up
+  // dark red and blurred, then clears); a long pause, then the last word ("basic?") cuts in hard, red, with a jolt,
+  // and never keeps still again: its letters shiver, red ink drips off them, and now and then the whole line
+  // flickers out like a failing light, a wrong glyph showing for an instant and a red afterimage drifting off it.
+  const loops = [], extras = [];
   sp.forEach((s, k) => {
-    const c2 = s.chars, sl = pslots[k], at = LAND + .25 + k * .3;
-    tl.from(c2, {
-      x: j => C.x - sl[j].x, y: j => C.y - sl[j].y, scale: 0, rotationZ: () => R(-200, 200), opacity: 0, filter: 'blur(5px)',
-      duration: 1.1, ease: 'expo.out', stagger: { each: .018, from: 'center' }, clearProps: 'filter'
-    }, at);
-    tl.add(decoder(gsap, c2, { set: CORE, starts: c2.map(() => 0), locks: c2.map((_, j) => .5 + Math.abs(j - c2.length / 2) * .02), ramp: true }), at);
+    const p = s.el, words = s.words, last = words[words.length - 1], base = getComputedStyle(p).color;
+    const lastChars = [...last.querySelectorAll('tx-c')];
+    tl.set(words, { opacity: 0 }, 0);
+    let at = LAND + 1.4 + k * 2.4;
+    words.forEach((w, j) => {
+      if (w === last) return;
+      tl.fromTo(w, { opacity: 0, color: '#5a0a12', filter: 'blur(6px)', y: 2 },
+        { opacity: 1, color: base, filter: 'blur(0px)', y: 0, duration: 1.1, ease: 'power2.out', clearProps: 'filter' }, at);
+      at += .26 + Math.random() * .34 + (/[.,]$/.test(w.textContent) ? .75 : 0);
+    });
+    at += 1.05; // the longest pause
+    // on its own line, big: it is the question that stays
+    tl.set(last, { opacity: 1, color: '#ff2a3a', display: 'block', scale: 1.9, transformOrigin: '50% 0%', marginTop: '.15em', fontWeight: 700 }, at);
+    tl.set(lastChars, { width: 'auto', marginRight: 0 }, at); // bolder now: let the letters take their own width
+    tl.add(() => last.classList.add('tx-rgb'), at);
+    tl.fromTo(last, { '--split': 9 }, { '--split': .5, duration: .9, ease: 'expo.out' }, at);
+    tl.from(lastChars, { scale: 1.9, y: -4, duration: .35, ease: 'expo.out', stagger: .025 }, at);
+    tl.to(el, { keyframes: [{ x: -5, duration: .03 }, { x: 4, duration: .04 }, { x: -2, duration: .04 }, { x: 0, duration: .06 }] }, at);
+    tl.to(last, { color: '#e0303a', duration: 1.2 }, at + .3);
+    tl.add(() => {
+      // it shivers: every letter in small stepped jumps, never in the same place twice
+      loops.push(gsap.to(lastChars, { x: () => R(-.9, .9), y: () => R(-.9, .9), rotation: () => R(-2.5, 2.5), duration: .06, ease: 'steps(1)', repeat: -1, repeatRefresh: true }));
+      // ink drips off a few of its letters, swells into a drop, lets go
+      lastChars.filter((_, i) => i % 2 === 1 || i === 0).forEach((c, i) => {
+        c.style.position = 'relative';
+        const d = document.createElement('tx-drip'); d.style.left = `${R(25, 70)}%`; c.append(d); extras.push(d);
+        loops.push(gsap.timeline({ repeat: -1, repeatDelay: R(.6, 2.4), delay: i * .7 + R(0, .8) })
+          .fromTo(d, { scaleY: 0, y: 0, opacity: .95 }, { scaleY: 1, duration: R(1.6, 2.6), ease: 'power1.in' })
+          .to(d, { y: R(14, 26), opacity: 0, duration: .45, ease: 'power2.in' }));
+      });
+      // the failing light
+      const all = [...p.querySelectorAll('tx-c')];
+      const flicker = () => {
+        const c = all[Math.floor(Math.random() * all.length)], ch = c.dataset.ch;
+        const ghost = p.cloneNode(true); ghost.setAttribute('aria-hidden', 'true'); ghost.removeAttribute('aria-label'); ghost.className = 'tx-ghost';
+        Object.assign(ghost.style, { left: `${p.offsetLeft}px`, top: `${p.offsetTop}px`, width: `${p.offsetWidth}px` });
+        el.append(ghost); extras.push(ghost);
+        loops.push(gsap.timeline()
+          .to(p, { keyframes: [{ opacity: .05, duration: .04 }, { opacity: 1, duration: .05 }, { opacity: 0, duration: .07 }, { opacity: 1, duration: .04 }] })
+          .add(() => { if (ch.trim()) c.textContent = NOISE[Math.floor(Math.random() * NOISE.length)]; }, .08)
+          .add(() => { c.textContent = ch; }, .34)
+          .fromTo(ghost, { opacity: .55, x: 0, y: 0, filter: 'blur(0px)' }, { opacity: 0, x: R(-10, 10), y: R(-6, 2), filter: 'blur(3px)', duration: 1.4, ease: 'power2.out', onComplete: () => ghost.remove() }, .05));
+        loops.push(gsap.delayedCall(R(2.6, 5.2), flicker));
+      };
+      loops.push(gsap.delayedCall(R(1.6, 2.6), flicker));
+    }, at + .5);
   });
   // the heartbeat: two beats and a rest, the name and its particles swell together
   tl.add(() => {
@@ -285,8 +329,8 @@ function core(gsap, el, THREE) {
   }, LAND + 1.4);
   return {
     tl, splits, keep: true,
-    kill() { beat?.kill(); },
-    cleanup() { T.stopDrift?.(); T.stop?.(); h.style.opacity = ''; gsap.set(el, { clearProps: 'x,y,transform' }); }
+    kill() { beat?.kill(); loops.forEach(l => l.kill()); },
+    cleanup() { T.stopDrift?.(); T.stop?.(); h.style.opacity = ''; extras.forEach(x => x.remove()); gsap.set(ps, { clearProps: 'opacity' }); gsap.set(el, { clearProps: 'x,y,transform' }); }
   };
 }
 

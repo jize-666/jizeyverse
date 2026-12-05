@@ -282,3 +282,8 @@ tx-cur{position:absolute;left:0;top:0;width:.6em;background:#9fd0d0;pointer-even
 #fossils .hint{font-size:13px;opacity:.75;margin:6px 0 0}
 @media (max-aspect-ratio:1/1){#fossils .pairs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}} /* phones: the tags carry it */
 @media (prefers-reduced-motion:reduce){#fossils .pairs li{opacity:1}}
+
+/* VI closing line (js/type/deep.js core): ink dripping off "basic?", the red afterimage of a flicker */
+tx-drip{position:absolute;top:80%;width:1.6px;height:20px;margin-left:-.8px;background:linear-gradient(#e0303a,#a3121d);border-radius:1px;transform-origin:50% 0;transform:scaleY(0);pointer-events:none}
+tx-drip::after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;height:5px;margin-left:-2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#c81e2b}
+.tx-ghost{position:absolute;margin:0;pointer-events:none;color:#ff2a3a !important;mix-blend-mode:screen}
