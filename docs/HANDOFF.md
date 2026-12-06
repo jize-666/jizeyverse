@@ -150,6 +150,10 @@ Record with `node tools/preview/record.mjs <page> <out.mp4> <seconds> [phone|tal
     - [x] It never keeps still again: its letters shiver in small stepped jumps, red ink swells under some letters and drips off, and every few seconds the whole line flickers out like a failing light, one letter showing a wrong glyph for an instant and a red afterimage drifting off
     - [x] No new sound (sound stays sparse); all of it ends and is removed when the chapter goes; reduced motion: the plain fade
     - [x] Preview: `t5-core-line.mp4` (24 s, phone, with sound: V.1 → VI.1, the name, the whispered line, "basic?", drips and flickers)
+  - [x] **Closing voice added** (Zefan, 6 Dec: "tambahin vo nya") · `voice/closing.mp3` is cued from the text (`createType({ cue })` → `sound.play('closing')`), as the line starts
+    - [x] The words are written in time with the voice: their onsets were read off the file's loudness envelope (You 0 · scrolled .65 · this 1.25 · deep 1.7 · [the voice's own pause] · Still 4.05 · think 4.55 · it's 4.95 · basic? 5.15 s, `VO` in `js/type/deep.js`), so "basic?" cuts in as it is said
+    - [x] Only with sound on (as every sound); if the file is not loaded yet (a jump straight to the Core), the voice starts as soon as it is, from where it should be by then (skipped if more than 1.2 s late); the text keeps the same timing either way
+    - [x] Preview: `t5-core-vo.mp4` (24 s, phone, with sound: V.1 → VI.1, the closing line with its voice)
 
 - [x] **P2.1 · II.1 The Crack** (5 Dec) · `js/crack.js`, `#crack` in `index.html` / `css/site.css` · the transition into Act II (PRD §6d)
   - [x] The white page carries on as a sheet of paper (a tall section with a sticky stage, 260svh); the I.3 hairline runs down into it

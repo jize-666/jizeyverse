@@ -43,11 +43,17 @@ export function createSound({ button, capture = false, forceOn = false }) {
     if (!on) return;
     if (capture) { window.__soundLog.push({ key, t: performance.now() }); return; }
     if (!ctx || ctx.state !== 'running') return;
-    const buf = buffers.get(key);
-    if (!buf) { load(key); return; } // too early for this one; it will be ready next time
-    const c = await config(), src = ctx.createBufferSource(), g = ctx.createGain();
+    const t0 = ctx.currentTime, c = await config();
+    let buf = buffers.get(key);
+    if (!buf) {
+      if (!c.voice[key]) { load(key); return; } // a one-shot that is too early: it will be ready next time
+      buf = await load(key); if (!buf) return; // the voice waits for its file, then starts where it should be by now
+    }
+    const late = Math.max(0, ctx.currentTime - t0);
+    if (late > 1.2) return; // too far behind the words it goes with
+    const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = buf; src.loop = !!entry(c, key).loop; g.gain.value = entry(c, key).gain ?? 1;
-    src.connect(g).connect(master); src.start();
+    src.connect(g).connect(master); src.start(0, late);
     return { src, gain: g };
   }
 

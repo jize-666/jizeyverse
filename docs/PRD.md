@@ -114,7 +114,7 @@ Reference: the video Zefan sent (`crimson_eye.py`, "3D Spherical Ink ASCII").
 ## 6b. Sound design
 Sound is a core part of the journey. Every sound plays **only after the visitor turns sound on** (one tap on a "Sound on" prompt at the start, or the first click at the Core). A mute button is always visible, and the choice is remembered. All audio is generated with **ElevenLabs** (Zefan's credits), exported as compressed files, and lazy-loaded per act.
 
-**Closing voice (VI.1):** *"You scrolled this deep… Still think it's basic?"* in a deep, sharp "voice of God". It plays once when the eye fully opens, and the ASCII text types itself in sync.
+**Closing voice (VI.1):** *"You scrolled this deep… Still think it's basic?"* in a deep, sharp "voice of God". It plays as the closing line is written at the Core (cued from the text since 6 Dec; Phase 4's eye keeps that moment), and the words appear in sync with it.
 
 Sound is kept **sparse on purpose** (Zefan, 5 Dec 2026: the full 49-sound list was too busy). Only clicks, chapter transitions and the Eye make sound. Files and suggested gains: `assets/audio/audio.json`.
 

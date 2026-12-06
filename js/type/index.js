@@ -26,14 +26,14 @@ export function loadGsap() {
 }
 
 // chapters: the registry list; section(id) finds a chapter's section.
-export function createType({ chapters, section, reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches }) {
+export function createType({ chapters, section, cue = () => {}, reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches }) {
   const copyOf = sec => sec.querySelector('.wrap, #crack-copy, .scene-copy, .stub-in');
   const top = chapters.filter(c => c.act <= 2 && section(c.id) && !('ascii' in section(c.id).dataset))
     .map(c => ({ section: section(c.id), copy: copyOf(section(c.id)), act: c.act })).filter(c => c.copy);
   const near = shallow(top, { reducedMotion });
   const actOf = new Map(chapters.map(c => [c.id, c.act]));
   let fx = null;
-  const ready = () => loadGsap().then(g => (fx ??= deep(g, { reducedMotion, three: () => THREE })));
+  const ready = () => loadGsap().then(g => (fx ??= deep(g, { reducedMotion, three: () => THREE, sound: cue })));
   return {
     preload() { ready().catch(() => {}); },
     preload3d() { if (!reducedMotion) loadThree(); },

@@ -97,7 +97,7 @@ Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-
 - [ ] V.2 Mantle (free fall, gauge spins) · ASCII bg: magma rivers, rising embers
 - [ ] VI.1 **The Eye** — WebGL eye → ASCII shader, crimson 3-tone
   - [ ] Sclera + veins, radial iris, pupil + highlight, lids, ASCII skin (= the Core's ASCII background, darkest + densest)
-  - [ ] "JIZE ZONE" + closing line in ASCII, typed in sync with VO
+  - [ ] "JIZE ZONE" + closing line in ASCII, typed in sync with VO (the line already appears in sync with the VO, T5; still to do: in ASCII, with the eye)
   - [ ] Wake on scroll (lids open, focus)
   - [ ] Follow cursor / touch (+ tilt if allowed)
   - [ ] Idle blinks + saccades

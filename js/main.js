@@ -47,7 +47,7 @@ function start() {
   const distil = still({ section: section('still'), canvas: $('still-cv'), copy: $('still-copy') });
   ledger({ section: section('ledger'), canvas: $('ledger-cv'), copy: $('ledger-copy'), duties: $('ledger-duties'), book: $('ledger-book') });
   fossils({ section: section('fossils'), canvas: $('fossils-cv'), copy: $('fossils-copy'), digs: $('fossils-digs'), list: $('fossils-list') });
-  const type = createType({ chapters: CHAPTERS, section }); // text animation by depth (js/type)
+  const type = createType({ chapters: CHAPTERS, section, cue: k => sound.play(k) }); // text animation by depth (js/type); the closing voice is cued from it
   const depth = createDepth(CHAPTERS, { curtain: $('curtain') });
   const hud = createHud({ depth, marker: $('marker'), gaugeValue: $('gauge-value'), map: $('map') });
   const sound = createSound({ button: $('sound'), capture, forceOn: capture && q.has('sound') });

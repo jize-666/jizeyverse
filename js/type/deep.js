@@ -24,6 +24,11 @@
 import { split } from './split.js';
 import { glyphs3d } from './glyphs3d.js';
 
+// sound cues from the text (the closing voice); set by deep()
+let cue = () => {};
+// word onsets (s) in assets/audio/voice/closing.mp3, "You scrolled this deep… Still think it's basic?", read off its
+// loudness envelope: the line is written in time with the voice (the long pause after "deep" is the voice's own)
+const VO = [0, .65, 1.25, 1.7, 4.05, 4.55, 4.95, 5.15];
 const BITS = '01', RAMP = ' .:-=+*#%@', NOISE = '#%&@$*+=<>/\\|~^', CORE = '@%#*+=-:.';
 const R = (a, b) => a + Math.random() * (b - a);
 
@@ -270,14 +275,16 @@ function core(gsap, el, THREE) {
     const p = s.el, words = s.words, last = words[words.length - 1], base = getComputedStyle(p).color;
     const lastChars = [...last.querySelectorAll('tx-c')];
     tl.set(words, { opacity: 0 }, 0);
-    let at = LAND + 1.4 + k * 2.4;
+    const at0 = LAND + 1.4 + k * 6.5, n = words.length;
+    // when word j is spoken (the voice's onsets; another word count is spread over them)
+    const when = j => { const f = n > 1 ? j * (VO.length - 1) / (n - 1) : 0, i = Math.floor(f), r = f - i; return VO[i] + ((VO[i + 1] ?? VO[i]) - VO[i]) * r; };
+    if (k === 0) tl.add(() => cue('closing'), at0);
     words.forEach((w, j) => {
       if (w === last) return;
       tl.fromTo(w, { opacity: 0, color: '#5a0a12', filter: 'blur(6px)', y: 2 },
-        { opacity: 1, color: base, filter: 'blur(0px)', y: 0, duration: 1.1, ease: 'power2.out', clearProps: 'filter' }, at);
-      at += .26 + Math.random() * .34 + (/[.,]$/.test(w.textContent) ? .75 : 0);
+        { opacity: 1, color: base, filter: 'blur(0px)', y: 0, duration: .9, ease: 'power2.out', clearProps: 'filter' }, at0 + when(j) - .04);
     });
-    at += 1.05; // the longest pause
+    const at = at0 + when(n - 1); // "basic?" cuts in as it is said
     // on its own line, big: it is the question that stays
     tl.set(last, { opacity: 1, color: '#ff2a3a', display: 'block', scale: 1.9, transformOrigin: '50% 0%', marginTop: '.15em', fontWeight: 700 }, at);
     tl.set(lastChars, { width: 'auto', marginRight: 0 }, at); // bolder now: let the letters take their own width
@@ -336,7 +343,8 @@ function core(gsap, el, THREE) {
 
 const FX = { 3: bedrock, 4: shaft, 5: signal, 6: core };
 
-export function deep(gsap, { reducedMotion = false, three = () => null } = {}) {
+export function deep(gsap, { reducedMotion = false, three = () => null, sound = () => {} } = {}) {
+  cue = sound;
   const live = new Map();
   function end(el) {
     const a = live.get(el); if (!a) return;
