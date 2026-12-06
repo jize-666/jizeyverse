@@ -1,6 +1,6 @@
 # Handoff — Zefan's Portfolio: *The Descent*
 
-Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLIST.md`](CHECKLIST.md).
+Last updated: 6 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLIST.md`](CHECKLIST.md).
 
 ## Where things are
 | What | Where |
@@ -54,7 +54,7 @@ Last updated: 5 Dec 2026. Read this first, then [`PRD.md`](PRD.md) and [`CHECKLI
 - ✅ **Phase 1 (engine + Act I)** built (Zefan: "oke lanjut", 5 Dec): P1.1–P1.3 below, waiting for Zefan's review.
 - ✅ **T4 · Transition into the Water Table** (Zefan asked, 5 Dec).
 - ✅ **T5 · Text animation by depth** (Zefan asked, 5 Dec): ink → sediment → bits → shaft → signal → gravity well; GSAP from the middle down; IV–VI titles as Three.js 3D particles (revision). Below.
-- 🔨 **Phase 2 (Act II · Soil)** started (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.7 below. The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
+- ✅ **Phase 2 (Act II · Soil)** built (Zefan: "oke lanjut task", 5 Dec): P2.1–P2.8 below, waiting for Zefan's review. Closing VO now plays at the Core in sync with the line (T5, 6 Dec). The plan for every later act transition is PRD §6d (built with each phase). The site is `index.html`; chapters not built yet are stand-ins that show their real content plainly.
 
 ## Build checklist (per task)
 Each task: commit, record a clean preview video, send it to Zefan, tick it here.

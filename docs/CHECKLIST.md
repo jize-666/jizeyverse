@@ -2,9 +2,9 @@
 
 Spec: [`PRD.md`](PRD.md) · Handoff: [`HANDOFF.md`](HANDOFF.md)
 Status legend: `[x]` done · `[ ]` to do · `[~]` waiting on Zefan
-Last updated: 5 Dec 2026 (Phase 1 started)
+Last updated: 6 Dec 2026 (Phase 2 built; Phase 3 next)
 
-**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Text by depth ✅ (T5) · Phase 2 🔨 (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅ · II.6 ✅ · II.7 ✅ · II.8 ✅, ✋ Zefan's review) · Phase 3 – 5 ⏳
+**Progress:** Planning ✅ · Audio ✅ · ASCII engine + Water Table ✅ (pulled forward, 5 Dec) · Phase 1 ✅ built, ✋ Zefan's review · Water Table transition ✅ (T4) · Text by depth ✅ (T5) · Phase 2 ✅ built (II.1 ✅ · II.2 ✅ · II.3 ✅ · II.4 ✅ · II.5 ✅ · II.6 ✅ · II.7 ✅ · II.8 ✅, ✋ Zefan's review) · Phase 3 – 5 ⏳
 
 Per-task log with preview videos: [`HANDOFF.md`](HANDOFF.md#build-checklist-per-task).
 
